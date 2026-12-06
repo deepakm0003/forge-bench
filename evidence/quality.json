@@ -10,6 +10,7 @@
     "weeks"
    ],
    "asserted_messages": 1,
+   "signature_lines_in_instruction": 0,
    "instruction_words": 502,
    "instruction_sections": 5,
    "patch_files": 2,
@@ -27,6 +28,7 @@
     "allow_abbreviations"
    ],
    "asserted_messages": 5,
+   "signature_lines_in_instruction": 0,
    "instruction_words": 388,
    "instruction_sections": 3,
    "patch_files": 1,
@@ -45,6 +47,7 @@
     "section_order"
    ],
    "asserted_messages": 0,
+   "signature_lines_in_instruction": 0,
    "instruction_words": 401,
    "instruction_sections": 4,
    "patch_files": 1,
@@ -62,6 +65,7 @@
     "conflicts_with"
    ],
    "asserted_messages": 7,
+   "signature_lines_in_instruction": 0,
    "instruction_words": 537,
    "instruction_sections": 5,
    "patch_files": 1,
@@ -73,14 +77,13 @@
  "response-file-arguments": {
   "ok": true,
   "errors": [],
-  "warnings": [
-   "instruction repeats 1 solution line(s) (API signatures?)"
-  ],
+  "warnings": [],
   "stats": {
    "new_identifiers": [
     "response_file_prefix"
    ],
    "asserted_messages": 4,
+   "signature_lines_in_instruction": 1,
    "instruction_words": 520,
    "instruction_sections": 5,
    "patch_files": 1,

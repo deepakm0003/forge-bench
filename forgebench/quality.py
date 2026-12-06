@@ -145,11 +145,18 @@ def check(spec: TaskSpec, profile: RepoProfile, repo: Path | None) -> QualityRep
         rep.warnings.append(f"asserted messages not literally in instruction: {unexplained[:5]}")
 
     # --- leakage
-    leaks = [l.strip() for l in added if len(l.strip()) > 30 and l.strip() in instruction]
-    if len(leaks) >= 3:
-        rep.errors.append(f"instruction leaks {len(leaks)} lines of the reference solution")
-    elif leaks:
-        rep.warnings.append(f"instruction repeats {len(leaks)} solution line(s) (API signatures?)")
+    # Signature / parameter-declaration lines are part of the public API and
+    # belong in the instruction; only implementation lines count as leakage.
+    signature = re.compile(r"^(def |class |async def |\w+\s*:\s*[^=]+(=.*)?,?$|\)\s*->|[\w.]+,$|\*\*?\w+)")
+    leaked = sorted({l.strip() for l in added if len(l.strip()) > 30 and l.strip() in instruction})
+    impl_leaks = [l for l in leaked if not signature.match(l)]
+    if len(impl_leaks) >= 3:
+        rep.errors.append(
+            f"instruction leaks {len(impl_leaks)} implementation lines of the reference solution; "
+            f"describe the behaviour instead of the code: {impl_leaks[:6]}")
+    elif impl_leaks:
+        rep.warnings.append(f"instruction repeats implementation line(s): {impl_leaks}")
+    rep.stats["signature_lines_in_instruction"] = len(leaked) - len(impl_leaks)
 
     # --- determinism / safety of tests
     for name, src in spec.test_files.items():
