@@ -13,7 +13,7 @@
 
 **Innodata AI Hackathon 2026 · Track 1: Coding Task Factory · target repository `pallets/click`**
 
-**[Live dashboard](https://creative-selkie-4bc132.netlify.app)** · [Report](evidence/REPORT.md) · [Technical document](docs/TECHNICAL.md) · [Tasks](tasks)
+**[Live dashboard](https://creative-selkie-4bc132.netlify.app)** · **[Demo video](https://drive.google.com/drive/folders/19ElFuSA5HDiBUBxOmVWpHMJWf-WhCY0P?usp=sharing)** · [Deck](docs/ForgeBench_Idea_Submission.pdf) · [Report](evidence/REPORT.md) · [Technical document](docs/TECHNICAL.md) · [Tasks](tasks)
 
 </div>
 
