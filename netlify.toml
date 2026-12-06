@@ -1,0 +1,9 @@
+# Netlify: serve the validation dashboard as a static site (no build needed).
+[build]
+  publish = "evidence"
+  command = "echo 'static site: evidence/dashboard.html'"
+
+[[redirects]]
+  from = "/"
+  to = "/dashboard.html"
+  status = 200
