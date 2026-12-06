@@ -7,3 +7,4 @@ venv/
 jobs/
 .pytest_cache/
 .env
+docs/DEMO_SCRIPT.md
