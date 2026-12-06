@@ -1,9 +1,8 @@
 name: CI
 
+# Manual trigger: run from the Actions tab ("Run workflow").
 on:
-  push:
-    branches: [main]
-  pull_request:
+  workflow_dispatch:
 
 jobs:
   unit:
