@@ -1,0 +1,11 @@
+{
+ "task_id": "duration-param-type",
+ "reviewer": "openai:gemini-3.5-flash",
+ "clarity": 5,
+ "tests_reviewed": 15,
+ "tests_total": 15,
+ "underspecified": [],
+ "ambiguities": [],
+ "summary": "The task instructions are exceptionally clear and fully cover all public APIs, formatting requirements, error messages, and edge cases.",
+ "passed": true
+}

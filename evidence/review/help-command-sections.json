@@ -1,0 +1,11 @@
+{
+ "task_id": "help-command-sections",
+ "reviewer": "openai:gemini-3.5-flash",
+ "clarity": 5,
+ "tests_reviewed": 13,
+ "tests_total": 13,
+ "underspecified": [],
+ "ambiguities": [],
+ "summary": "The instruction is clear, detailed, and completely specifies all APIs, formatting rules, ordering, and edge cases tested.",
+ "passed": true
+}
