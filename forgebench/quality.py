@@ -66,7 +66,28 @@ def new_identifiers(spec: TaskSpec, base_source: str) -> set[str]:
             elif isinstance(node, ast.Call):
                 found.update(kw.arg for kw in node.keywords if kw.arg)
         found -= local_defs | local_names | params
-    return {name for name in found if not re.search(rf"\b{re.escape(name)}\b", base_source)}
+    ambient = _ambient_names()
+    return {name for name in found
+            if name not in ambient and not re.search(rf"\b{re.escape(name)}\b", base_source)}
+
+
+def _ambient_names() -> set[str]:
+    """Attribute names of stdlib / pytest objects that tests commonly use."""
+    import datetime
+    import json as _json
+    import os
+    import pathlib
+    import re as _re
+
+    import pytest
+
+    objs = [pytest, pytest.mark, os, os.path, str, bytes, list, dict, set, tuple, int, float,
+            datetime, datetime.timedelta, datetime.datetime, pathlib.Path, _json, _re]
+    # pytest.mark.* attributes are created dynamically
+    names: set[str] = {"parametrize", "skipif", "xfail", "skip", "usefixtures", "filterwarnings"}
+    for o in objs:
+        names.update(dir(o))
+    return names
 
 
 def check(spec: TaskSpec, profile: RepoProfile, repo: Path | None) -> QualityReport:
@@ -104,8 +125,14 @@ def check(spec: TaskSpec, profile: RepoProfile, repo: Path | None) -> QualityRep
     # exact strings the tests assert on, that look like user-facing messages
     asserted = set()
     for src in spec.test_files.values():
-        for m in re.finditer(r'"((?:Error: )?[A-Z][^"\n{}]{12,}[.?])"', src):
-            asserted.add(m.group(1).removeprefix("Error: "))
+        for node in ast.walk(ast.parse(src)):
+            if not isinstance(node, ast.Assert):
+                continue
+            for sub in ast.walk(node.test):
+                if isinstance(sub, ast.Constant) and isinstance(sub.value, str):
+                    msg = sub.value.strip()
+                    if re.match(r"^(Error: )?[A-Z].{12,}[.?]$", msg) and ("'" in msg or "Error" in msg):
+                        asserted.add(msg.removeprefix("Error: "))
     unexplained = []
     for msg in sorted(asserted):
         # every message must share its literal skeleton with the instruction
