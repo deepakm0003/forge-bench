@@ -160,6 +160,23 @@ Three independent distances are computed for each task pair, each in [0, 1]:
 The pipeline also requires distinct (category, subsystem) labels. The same
 metric serves as the generator's rejection gate (`is_too_similar`).
 
+### 3.9 LLM clarity review (`review.py`, `forge review`)
+SWE-bench Verified used human annotators to decide whether an issue was
+specified well enough to solve. ForgeBench automates that check. A separate
+reviewer call sees **only** `instruction.md` and the hidden tests, never the
+solution. For every test function it answers: could a reasonable
+implementation that follows the instruction fail this test? It returns a
+clarity score from 1 to 5, a verdict per test and a list of concrete
+ambiguities, all written to `evidence/review/<id>.json`. A task passes when
+clarity is at least 4 and no test is flagged as underspecified. This is the
+semantic counterpart of the static identifier and message alignment gates.
+
+### 3.10 Results dashboard (`dashboard.py`)
+`forge report` also renders `evidence/dashboard.html`, a self-contained page
+with no external assets. It shows the KPIs, the validation matrix (nop,
+oracle, mutation score, clarity), any real agent runs, a pairwise variation
+heat map and the reviewed surviving mutants.
+
 ## 4. How the five tasks differ
 
 | | duration | option rules | abbreviations | response files | help sections |
@@ -200,6 +217,16 @@ metric serves as the generator's rejection gate (`is_too_similar`).
   OpenAI-compatible, `claude-code`, `replay`), with a content-addressed cache
   for reproducibility.
 
+## 7a. Real agent run (attempted)
+`help-command-sections` was run through Harbor with the stock `gemini-cli`
+agent (v0.72.0, `gemini-3.5-flash`), using
+`harbor run -p tasks/help-command-sections -a gemini-cli -m gemini/gemini-3.5-flash`.
+After 83 s the agent was stopped by the Gemini free tier's
+`ApiRateLimitError`. Harbor's verifier still ran on the untouched worktree
+and scored it **0.0**: all 13 F2P tests failed and P2P stayed intact. This
+shows the package works end to end with a third-party agent. It is not a
+difficulty measurement (`evidence/agent_results.json`).
+
 ## 8. Limitations and next steps
 - The surface miner is Python-specific. Support for zod (TypeScript) and
   jsoncpp (C++) would need a tree-sitter front end and a profile per
@@ -207,5 +234,6 @@ metric serves as the generator's rejection gate (`is_too_similar`).
   language-agnostic.
 - Equivalent mutants are reviewed by hand (listed in the report). An LLM
   judge could label them automatically.
-- Next step: run real agents (`harbor run -a claude-code`, `-a codex`, ...)
-  over the tasks to calibrate difficulty.
+- Difficulty calibration needs paid-tier agent runs (`-a claude-code`,
+  `-a codex`, `-a gemini-cli`), with k attempts per task. The free tier rate
+  limit stopped the one run we tried (section 7a).

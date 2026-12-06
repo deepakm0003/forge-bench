@@ -19,6 +19,8 @@ claim about it is backed by evidence you can rerun.
 | Hidden tests | 128 fail-to-pass tests · 2434 pass-to-pass regression tests per task, derived empirically |
 | Test strength | mutation score **0.99 mean** (4 tasks at 1.00) over the code the solution adds |
 | Variation | minimum pairwise combined distance 0.80, mean 0.90 (code, behaviour and text signals) |
+| Dashboard | [`evidence/dashboard.html`](evidence/dashboard.html), one self-contained page with every metric |
+| Third-party agent | `gemini-cli` ran through Harbor on our package and was graded end to end ([`evidence/agent_results.json`](evidence/agent_results.json)) |
 
 ## Why it is different
 
@@ -47,7 +49,11 @@ as a claim to be proven, and puts every candidate through these gates:
 6. **Diversity gate.** Each candidate is measured against the accepted tasks
    on code footprint, the API its tests exercise and instruction text, and is
    rejected if it is too close to one of them.
-7. **Anti-tamper verifier.** Before grading, `tests/test.sh` restores the
+7. **LLM clarity review.** A separate reviewer model sees only the
+   instruction and the hidden tests, never the solution. It flags any test
+   that a faithful implementation could still fail (`forge review`), which
+   automates the "SWE-bench Verified" annotation step.
+8. **Anti-tamper verifier.** Before grading, `tests/test.sh` restores the
    repository's own `tests/` and `pyproject.toml` to the base commit, so an
    agent cannot pass by editing the regression suite.
 
@@ -72,7 +78,7 @@ package    Harbor packages -> tasks/<id>/
 harbor     harbor run -a nop / -a oracle for every task (expects 0.0 / 1.0)
 mutate     mutation testing of hidden tests
 diversity  pairwise variation metrics
-report     evidence/REPORT.md + evidence/summary.json
+report     evidence/REPORT.md + summary.json + dashboard.html (visual summary)
 ```
 
 Validate a single task by hand with the official commands:
@@ -156,6 +162,8 @@ tests/                 unit tests for ForgeBench itself
 - **Claude Opus 5.5** (`claude-opus-5-5`), used through Claude Code, served
   as the generator model for the five shipped specs (planner and author
   stages). It also helped build this codebase.
+- **Gemini 3.5 Flash** (OpenAI-compatible endpoint) for live generation
+  runs, the clarity reviewer and the `gemini-cli` agent run.
 - No other models. Deterministic stages use only the Python standard library
   plus Click.
 
