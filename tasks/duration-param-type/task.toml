@@ -22,10 +22,14 @@ tags = ["types", "parsing", "regex", "validation", "introspection"]
 fail_to_pass_count = 46
 pass_to_pass_count = 2434
 generator = "forgebench 1.0.0"
-spec_sha256 = "1870c364e65ecaa96cc512e9322ce5785a3a833cacb1fcc02062e31ec56f99d5"
+spec_sha256 = "92f07945d96032f2707af9e98fceb01782af093b66e4bfe727e806311d644e5b"
 
 [verifier]
 timeout_sec = 900.0
+# SWE-style task: the verifier must grade the agent's modified repository,
+# so it shares the agent sandbox. tests/test.sh restores the protected
+# test-suite paths to base_commit before grading (anti-tamper).
+environment_mode = "shared"
 
 [agent]
 timeout_sec = 3600.0

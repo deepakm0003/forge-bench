@@ -8,6 +8,7 @@
  "tests/test_forge_response_files.py::test_directory_is_usage_error",
  "tests/test_forge_response_files.py::test_disabled_by_default",
  "tests/test_forge_response_files.py::test_double_dash_inside_file_stops_expansion",
+ "tests/test_forge_response_files.py::test_double_dash_itself_reaches_the_parser",
  "tests/test_forge_response_files.py::test_double_dash_stops_expansion",
  "tests/test_forge_response_files.py::test_doubled_prefix_escapes_literal",
  "tests/test_forge_response_files.py::test_group_expands_whole_command_line_once",

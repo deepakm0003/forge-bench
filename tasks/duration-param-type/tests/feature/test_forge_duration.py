@@ -65,6 +65,8 @@ def test_non_string_values():
     assert d.convert(td, None, None) is td
     assert d.convert(5, None, None) == timedelta(seconds=5)
     assert d.convert(1.5, None, None) == timedelta(seconds=1.5)
+    assert d.convert(0, None, None) == timedelta(0)
+    assert d.convert(0.5, None, None) == timedelta(milliseconds=500)
 
 
 @pytest.mark.parametrize(

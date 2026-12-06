@@ -26,6 +26,10 @@ spec_sha256 = "a96b24427ec18f0cc6ec70056388fee49e8d5fef3f99307a1e5456923eb5b261"
 
 [verifier]
 timeout_sec = 900.0
+# SWE-style task: the verifier must grade the agent's modified repository,
+# so it shares the agent sandbox. tests/test.sh restores the protected
+# test-suite paths to base_commit before grading (anti-tamper).
+environment_mode = "shared"
 
 [agent]
 timeout_sec = 3600.0

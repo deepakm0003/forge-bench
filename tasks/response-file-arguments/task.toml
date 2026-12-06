@@ -19,13 +19,17 @@ category = "input-preprocessing"
 subsystem = "core.context-and-argv"
 difficulty = "hard"
 tags = ["context", "argv", "filesystem", "recursion", "escaping", "groups"]
-fail_to_pass_count = 22
+fail_to_pass_count = 23
 pass_to_pass_count = 2434
 generator = "forgebench 1.0.0"
-spec_sha256 = "a2e6d30e3f9563b8f152f3ffaf85b9f8b0c24dfca68d9d4ce3fe049413788321"
+spec_sha256 = "1d038996bd827dd2fcf92914507a983e907905ccf11cee13b48522dd1105e344"
 
 [verifier]
 timeout_sec = 900.0
+# SWE-style task: the verifier must grade the agent's modified repository,
+# so it shares the agent sandbox. tests/test.sh restores the protected
+# test-suite paths to base_commit before grading (anti-tamper).
+environment_mode = "shared"
 
 [agent]
 timeout_sec = 3600.0

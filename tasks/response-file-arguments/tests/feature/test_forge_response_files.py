@@ -216,3 +216,12 @@ def test_resilient_parsing_does_not_expand(runner):
     cli = _echo_cli()
     ctx = cli.make_context("cli", ["@missing.txt"], resilient_parsing=True)
     assert ctx.params["items"] == ("@missing.txt",)
+
+
+def test_double_dash_itself_reaches_the_parser(runner):
+    # "--" is passed through, so a following "-v" is a positional argument
+    # rather than the --verbose flag.
+    _write("a.txt", "--\n-v\n")
+    result = runner.invoke(_echo_cli(), ["@a.txt"])
+    assert result.exit_code == 0, result.output
+    assert result.output == "name=[] verbose=False items=['-v']\n"
