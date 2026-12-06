@@ -60,7 +60,7 @@ Team: Deepak Meena (IIIT Delhi) · github.com/deepakm0003/forge-bench
 - 5 distinct categories and 5 distinct subsystems.
 - Three distance signals per pair: code symbols touched, API exercised by
   the tests, and instruction text (TF-IDF).
-- Minimum pairwise combined distance ≥ 0.7. Insert the matrix from
+- Minimum pairwise combined distance 0.80, mean 0.90; max instruction text similarity 0.25. Insert the matrix from
   REPORT.md.
 
 ## Slide 8: The gates caught real bugs

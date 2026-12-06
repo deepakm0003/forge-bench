@@ -14,9 +14,9 @@ claim about it is backed by evidence you can rerun.
 |---|---|
 | Tasks shipped | 5 feature tasks in 5 different subsystems ([`tasks/`](tasks)) |
 | Harbor matrix | every task: **nop = 0.0**, **oracle = 1.0** ([`evidence/REPORT.md`](evidence/REPORT.md)) |
-| Hidden tests | 120+ fail-to-pass tests · 2434 pass-to-pass regression tests per task, derived empirically |
-| Test strength | mutation score **0.99 mean** over the code the solution adds |
-| Variation | pairwise combined distance ≥ 0.7 (code, behaviour and text signals) |
+| Hidden tests | 128 fail-to-pass tests · 2434 pass-to-pass regression tests per task, derived empirically |
+| Test strength | mutation score **0.99 mean** (4 tasks at 1.00) over the code the solution adds |
+| Variation | minimum pairwise combined distance 0.80, mean 0.90 (code, behaviour and text signals) |
 
 ## Why it is different
 
