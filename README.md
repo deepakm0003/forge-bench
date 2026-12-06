@@ -1,5 +1,7 @@
 # ForgeBench
 
+[![CI](https://github.com/deepakm0003/forge-bench/actions/workflows/ci.yml/badge.svg)](https://github.com/deepakm0003/forge-bench/actions/workflows/ci.yml) ![Harbor](https://img.shields.io/badge/harbor-0.25-blue) ![License](https://img.shields.io/badge/license-MIT-green)
+
 **A self-validating coding task factory for Harbor.**
 ForgeBench reads a real repository and produces realistic feature-development
 tasks for evaluating AI coding agents. Each task comes with a requirement

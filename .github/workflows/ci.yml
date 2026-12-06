@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  unit:
+    name: Unit tests + static gates
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e . pytest
+      - run: python -m pytest tests -q
+      - name: Static quality gates on shipped specs
+        run: forge quality
+      - name: Diversity metrics
+        run: forge diversity
+
+  harbor:
+    name: Harbor nop/oracle matrix
+    runs-on: ubuntu-latest
+    needs: unit
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[harbor]"
+      - run: forge doctor
+      - name: Probe (empirical F2P/P2P) + Harbor validation
+        run: |
+          forge probe
+          forge package
+          forge harbor -j 2
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: harbor-evidence
+          path: evidence/
