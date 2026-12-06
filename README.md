@@ -43,43 +43,28 @@ evidence is committed and can be rerun with one command.
 ## 🏗️ Architecture
 
 ```mermaid
-flowchart LR
-    R[("pallets/click<br/>@ base_commit")]:::repo
+flowchart TB
+    R[("pallets/click @ base_commit")]:::repo
 
     subgraph G["① Generate · model-driven"]
-        direction TB
-        M["Mine<br/><sub>AST surface map<br/>65 extension points</sub>"]
-        P["Plan<br/><sub>novelty filter +<br/>max-min diversity</sub>"]
-        A["Author<br/><sub>instruction → patch → tests<br/>contract-first</sub>"]
-        M --> P --> A
+        direction LR
+        M["Mine<br/><sub>AST surface map<br/>65 extension points</sub>"] --> P["Plan<br/><sub>novelty filter +<br/>max-min diversity</sub>"] --> A["Author<br/><sub>instruction → patch → tests<br/>contract-first</sub>"]
     end
 
-    S[["specs/&lt;id&gt;/<br/><sub>instruction · patch · tests</sub>"]]:::spec
+    S[["specs/&lt;id&gt;/ · instruction · patch · tests"]]:::spec
 
-    subgraph V["② Prove · deterministic"]
-        direction TB
-        PR["Probe<br/><sub>full suite ×2 base<br/>×2 solution · Docker</sub>"]
-        Q["Static gates<br/><sub>alignment · leakage<br/>determinism · scope</sub>"]
-        CR["Clarity review<br/><sub>independent LLM judge</sub>"]
-        MU["Mutation<br/><sub>AST mutants on<br/>added lines</sub>"]
-        D["Diversity<br/><sub>code · behaviour · text</sub>"]
-        PR --> Q --> CR --> MU --> D
+    subgraph V["② Prove · deterministic, no model needed"]
+        direction LR
+        PR["Probe<br/><sub>suite ×2 base, ×2 solution<br/>in Docker</sub>"] --> Q["Static gates<br/><sub>alignment · leakage<br/>determinism · scope</sub>"] --> CR["Clarity review<br/><sub>independent<br/>LLM judge</sub>"] --> MU["Mutation<br/><sub>AST mutants on<br/>added lines</sub>"] --> D["Diversity<br/><sub>code · behaviour<br/>· text</sub>"]
     end
 
     subgraph SH["③ Ship"]
-        direction TB
-        PK["Harbor package<br/><sub>task.toml · Dockerfile<br/>solution · tests</sub>"]
-        H["Harbor matrix<br/><sub>nop 0.0 · oracle 1.0</sub>"]
-        E["Evidence<br/><sub>REPORT · JSON · dashboard</sub>"]
-        PK --> H --> E
+        direction LR
+        PK["Harbor package<br/><sub>task.toml · Dockerfile<br/>solution · tests</sub>"] --> H["Harbor matrix<br/><sub>nop 0.0 · oracle 1.0</sub>"] --> E["Evidence<br/><sub>REPORT · JSON<br/>dashboard</sub>"]
     end
 
-    R --> M
-    A --> S --> PR
-    D --> PK
-    PR -. findings .-> A
-    Q -. findings .-> A
-    MU -. survivors .-> A
+    R --> G --> S --> V --> SH
+    V -. "findings · surviving mutants → repair / harden" .-> G
 
     classDef repo fill:#1b2a6b,color:#fff,stroke:#1b2a6b
     classDef spec fill:#fff4e6,stroke:#e8590c,color:#7a2e00
