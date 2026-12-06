@@ -96,7 +96,7 @@ def render_markdown(summary: dict, diversity: dict, harbor: list) -> str:
     if harbor:
         out += ["## Harbor commands executed", ""]
         for h in harbor:
-            out.append(f"- `{h['command'].split(' -o ')[0]} ...` -> reward **{h['reward']}** "
+            out.append(f"- `harbor run -p tasks/{h['task_id']} -a {h['agent']} -k 1 -o jobs --no-delete -y` -> reward **{h['reward']}** "
                        f"({'ok' if h['passed'] else 'MISMATCH'}, {h['seconds']}s)")
         out.append("")
     if diversity.get("pairs"):

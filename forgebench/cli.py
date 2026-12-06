@@ -183,6 +183,8 @@ def quality_cmd(profile, ids):
         for w in q.warnings:
             click.echo(f"      warn:  {w}")
     _write("quality.json", out)
+    if not all(v["ok"] for v in out.values()):
+        raise SystemExit(1)
 
 
 @main.command()
