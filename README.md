@@ -4,11 +4,11 @@
 
 ### A self-validating coding task factory for Harbor
 
-[![CI](https://github.com/deepakm0003/forge-bench/actions/workflows/ci.yml/badge.svg)](https://github.com/deepakm0003/forge-bench/actions/workflows/ci.yml)
 ![Harbor](https://img.shields.io/badge/harbor-0.25-3b5bdb)
 ![Python](https://img.shields.io/badge/python-3.11%2B-3776ab)
 ![Tasks](https://img.shields.io/badge/tasks-5%2F5%20harbor--valid-14804a)
 ![Mutation](https://img.shields.io/badge/mutation%20score-0.99-14804a)
+![Clarity](https://img.shields.io/badge/clarity%20review-5%2F5-14804a)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
 **Innodata AI Hackathon 2026 · Track 1: Coding Task Factory · target repository `pallets/click`**
@@ -30,9 +30,9 @@ evidence is committed and can be rerun with one command.
 
 <div align="center">
 
-| ✅ Harbor matrix | 🧪 Hidden tests | 🛡️ Regression guard | 🧬 Mutation score | 🔀 Task variation |
-|:---:|:---:|:---:|:---:|:---:|
-| **5 / 5**<br><sub>nop = 0.0 · oracle = 1.0</sub> | **128**<br><sub>fail-to-pass</sub> | **2,434**<br><sub>pass-to-pass per task</sub> | **0.99**<br><sub>4 of 5 tasks at 1.00</sub> | **0.90**<br><sub>mean pairwise distance</sub> |
+| ✅ Harbor matrix | 🧪 Hidden tests | 🛡️ Regression guard | 🧬 Mutation score | 🔍 Clarity review | 🔀 Task variation |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| **5 / 5**<br><sub>nop = 0.0 · oracle = 1.0</sub> | **128**<br><sub>fail-to-pass</sub> | **2,434**<br><sub>pass-to-pass per task</sub> | **0.99**<br><sub>4 of 5 tasks at 1.00</sub> | **5.0 / 5**<br><sub>0 of 90 tests underspecified</sub> | **0.90**<br><sub>mean pairwise distance</sub> |
 
 </div>
 
@@ -130,13 +130,13 @@ flowchart TD
 
 ## 🧩 The five tasks
 
-| Task | Kind of change | Where in click | F2P | Mutation |
-|------|----------------|----------------|----:|:-------:|
-| [`duration-param-type`](tasks/duration-param-type/instruction.md) | **New type**: `click.Duration` parses `1h30m`, `500ms`, `2d` into `timedelta`, with inclusive bounds | `types.ParamType` family | 46 | 0.96 |
-| [`option-dependency-rules`](tasks/option-dependency-rules/instruction.md) | **Validation**: `Option(requires=…, conflicts_with=…)`, aware of `ParameterSource` (env and prompt count, defaults don't) | `Command.parse_args` | 21 | 1.00 |
-| [`group-command-abbreviations`](tasks/group-command-abbreviations/instruction.md) | **Dispatch**: `Group(allow_abbreviations=True)`; unique prefixes resolve, ambiguous ones list candidates | `Group.resolve_command` | 25 | 1.00 |
-| [`response-file-arguments`](tasks/response-file-arguments/instruction.md) | **Input preprocessing**: `@file` expansion with nesting, `@@` escapes, `--` terminator, cycle detection | `Context` + `make_context` | 23 | 1.00 |
-| [`help-command-sections`](tasks/help-command-sections/instruction.md) | **Help rendering**: `Command(help_section=…)`, `Group(section_order=…)` | `Group.format_commands` | 13 | 1.00 |
+| Task | Kind of change | Where in click | F2P | Mutation | Clarity |
+|------|----------------|----------------|----:|:-------:|:------:|
+| [`duration-param-type`](tasks/duration-param-type/instruction.md) | **New type**: `click.Duration` parses `1h30m`, `500ms`, `2d` into `timedelta`, with inclusive bounds | `types.ParamType` family | 46 | 0.96 | 5/5 |
+| [`option-dependency-rules`](tasks/option-dependency-rules/instruction.md) | **Validation**: `Option(requires=…, conflicts_with=…)`, aware of `ParameterSource` (env and prompt count, defaults don't) | `Command.parse_args` | 21 | 1.00 | 5/5 |
+| [`group-command-abbreviations`](tasks/group-command-abbreviations/instruction.md) | **Dispatch**: `Group(allow_abbreviations=True)`; unique prefixes resolve, ambiguous ones list candidates | `Group.resolve_command` | 25 | 1.00 | 5/5 |
+| [`response-file-arguments`](tasks/response-file-arguments/instruction.md) | **Input preprocessing**: `@file` expansion with nesting, `@@` escapes, `--` terminator, cycle detection | `Context` + `make_context` | 23 | 1.00 | 5/5 |
+| [`help-command-sections`](tasks/help-command-sections/instruction.md) | **Help rendering**: `Command(help_section=…)`, `Group(section_order=…)` | `Group.format_commands` | 13 | 1.00 | 5/5 |
 
 Five categories in five subsystems, and a minimum pairwise distance of 0.80.
 Each folder follows the Harbor layout:
@@ -240,7 +240,7 @@ forgebench/              the pipeline (python package, `forge` CLI)
 └── verifier/            forge_report.py (pytest plugin) + grade.py (reward rules)
 specs/                   task specs (source of truth for packaging)
 tasks/                   Harbor task packages (sample outputs)
-evidence/                dashboard, REPORT.md, summary.json, harbor logs, mutation reports
+evidence/                dashboard, REPORT.md, summary.json, harbor logs, mutation + review reports
 docs/TECHNICAL.md        design decisions, assumptions, models and tools used
 tests/                   unit tests for ForgeBench itself
 ```

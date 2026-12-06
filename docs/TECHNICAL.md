@@ -171,6 +171,10 @@ ambiguities, all written to `evidence/review/<id>.json`. A task passes when
 clarity is at least 4 and no test is flagged as underspecified. This is the
 semantic counterpart of the static identifier and message alignment gates.
 
+Results (reviewer `gemini-3.5-flash`): all five tasks scored **clarity 5/5**,
+with **0 of 90** test functions flagged as underspecified and no ambiguities
+reported (`evidence/review/*.json`).
+
 ### 3.10 Results dashboard (`dashboard.py`)
 `forge report` also renders `evidence/dashboard.html`, a self-contained page
 with no external assets. It shows the KPIs, the validation matrix (nop,
