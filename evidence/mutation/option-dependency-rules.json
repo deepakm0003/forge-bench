@@ -1,0 +1,353 @@
+{
+ "tests": [
+  "tests/test_forge_option_rules.py"
+ ],
+ "files": [
+  "src/click/core.py"
+ ],
+ "control": {
+  "solution_passes": true,
+  "unparse_roundtrip_passes": true
+ },
+ "mutants": [
+  {
+   "id": 0,
+   "file": "src/click/core.py",
+   "line": 975,
+   "operator": "COND",
+   "description": "negate condition",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_option_rules.py::test_attributes_are_normalized_to_tuples",
+   "seconds": 0.63,
+   "source_line": "if names is None:"
+  },
+  {
+   "id": 1,
+   "file": "src/click/core.py",
+   "line": 975,
+   "operator": "CMP",
+   "description": "Is->IsNot [0]",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_option_rules.py::test_attributes_are_normalized_to_tuples",
+   "seconds": 0.66,
+   "source_line": "if names is None:"
+  },
+  {
+   "id": 2,
+   "file": "src/click/core.py",
+   "line": 976,
+   "operator": "RET",
+   "description": "return None",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_option_rules.py::test_attributes_are_normalized_to_tuples",
+   "seconds": 0.64,
+   "source_line": "return ()"
+  },
+  {
+   "id": 3,
+   "file": "src/click/core.py",
+   "line": 978,
+   "operator": "COND",
+   "description": "negate condition",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_option_rules.py::test_attributes_are_normalized_to_tuples",
+   "seconds": 0.66,
+   "source_line": "if isinstance(names, str):"
+  },
+  {
+   "id": 4,
+   "file": "src/click/core.py",
+   "line": 979,
+   "operator": "RET",
+   "description": "return None",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_option_rules.py::test_attributes_are_normalized_to_tuples",
+   "seconds": 0.68,
+   "source_line": "return (names,)"
+  },
+  {
+   "id": 5,
+   "file": "src/click/core.py",
+   "line": 981,
+   "operator": "RET",
+   "description": "return None",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_option_rules.py::test_attributes_are_normalized_to_tuples",
+   "seconds": 0.64,
+   "source_line": "return tuple(names)"
+  },
+  {
+   "id": 6,
+   "file": "src/click/core.py",
+   "line": 992,
+   "operator": "CMP",
+   "description": "IsNot->Is [0]",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_option_rules.py::test_no_options_is_fine",
+   "seconds": 0.68,
+   "source_line": "by_name = {param.name: param for param in params if param.name is not None}"
+  },
+  {
+   "id": 7,
+   "file": "src/click/core.py",
+   "line": 995,
+   "operator": "RET",
+   "description": "return None",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_option_rules.py::test_requires_violated_default_does_not_count",
+   "seconds": 0.67,
+   "source_line": "return ctx.get_parameter_source(name) in _EXPLICIT_SOURCES"
+  },
+  {
+   "id": 8,
+   "file": "src/click/core.py",
+   "line": 995,
+   "operator": "CMP",
+   "description": "In->NotIn [0]",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_option_rules.py::test_no_options_is_fine",
+   "seconds": 0.71,
+   "source_line": "return ctx.get_parameter_source(name) in _EXPLICIT_SOURCES"
+  },
+  {
+   "id": 9,
+   "file": "src/click/core.py",
+   "line": 1001,
+   "operator": "COND",
+   "description": "negate condition",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_option_rules.py::test_no_options_is_fine",
+   "seconds": 0.63,
+   "source_line": "if name not in by_name:"
+  },
+  {
+   "id": 10,
+   "file": "src/click/core.py",
+   "line": 1001,
+   "operator": "CMP",
+   "description": "NotIn->In [0]",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_option_rules.py::test_no_options_is_fine",
+   "seconds": 0.69,
+   "source_line": "if name not in by_name:"
+  },
+  {
+   "id": 11,
+   "file": "src/click/core.py",
+   "line": 1002,
+   "operator": "RAISE",
+   "description": "raise -> pass",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_option_rules.py::test_unknown_parameter_name_raises_type_error",
+   "seconds": 0.82,
+   "source_line": "raise TypeError("
+  },
+  {
+   "id": 12,
+   "file": "src/click/core.py",
+   "line": 1003,
+   "operator": "CONST",
+   "description": "'Option '->''",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_option_rules.py::test_unknown_parameter_name_raises_type_error",
+   "seconds": 0.7,
+   "source_line": "f\"Option {option.name!r} references unknown parameter {name!r}.\""
+  },
+  {
+   "id": 13,
+   "file": "src/click/core.py",
+   "line": 1003,
+   "operator": "CONST",
+   "description": "' references unknown '->''",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_option_rules.py::test_unknown_parameter_name_raises_type_error",
+   "seconds": 0.65,
+   "source_line": "f\"Option {option.name!r} references unknown parameter {name!r}.\""
+  },
+  {
+   "id": 14,
+   "file": "src/click/core.py",
+   "line": 1003,
+   "operator": "CONST",
+   "description": "'.'->''",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_option_rules.py::test_unknown_parameter_name_raises_type_error",
+   "seconds": 0.7,
+   "source_line": "f\"Option {option.name!r} references unknown parameter {name!r}.\""
+  },
+  {
+   "id": 15,
+   "file": "src/click/core.py",
+   "line": 1007,
+   "operator": "COND",
+   "description": "negate condition",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_option_rules.py::test_no_options_is_fine",
+   "seconds": 0.69,
+   "source_line": "if param.name is None or not provided(param.name):"
+  },
+  {
+   "id": 16,
+   "file": "src/click/core.py",
+   "line": 1007,
+   "operator": "BOOL",
+   "description": "Or swap",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_option_rules.py::test_no_options_is_fine",
+   "seconds": 0.64,
+   "source_line": "if param.name is None or not provided(param.name):"
+  },
+  {
+   "id": 17,
+   "file": "src/click/core.py",
+   "line": 1007,
+   "operator": "CMP",
+   "description": "Is->IsNot [0]",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_option_rules.py::test_requires_violated_default_does_not_count",
+   "seconds": 0.67,
+   "source_line": "if param.name is None or not provided(param.name):"
+  },
+  {
+   "id": 18,
+   "file": "src/click/core.py",
+   "line": 1007,
+   "operator": "NOT",
+   "description": "drop not",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_option_rules.py::test_no_options_is_fine",
+   "seconds": 0.7,
+   "source_line": "if param.name is None or not provided(param.name):"
+  },
+  {
+   "id": 19,
+   "file": "src/click/core.py",
+   "line": 1008,
+   "operator": "LOOP",
+   "description": "continue->break",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_option_rules.py::test_conflicts_violated[--verbose]",
+   "seconds": 0.67,
+   "source_line": "continue"
+  },
+  {
+   "id": 20,
+   "file": "src/click/core.py",
+   "line": 1011,
+   "operator": "COND",
+   "description": "negate condition",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_option_rules.py::test_requires_satisfied",
+   "seconds": 0.64,
+   "source_line": "if not provided(name):"
+  },
+  {
+   "id": 21,
+   "file": "src/click/core.py",
+   "line": 1011,
+   "operator": "NOT",
+   "description": "drop not",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_option_rules.py::test_requires_satisfied",
+   "seconds": 0.77,
+   "source_line": "if not provided(name):"
+  },
+  {
+   "id": 22,
+   "file": "src/click/core.py",
+   "line": 1012,
+   "operator": "RAISE",
+   "description": "raise -> pass",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_option_rules.py::test_requires_violated_default_does_not_count",
+   "seconds": 0.67,
+   "source_line": "raise UsageError("
+  },
+  {
+   "id": 23,
+   "file": "src/click/core.py",
+   "line": 1013,
+   "operator": "CONST",
+   "description": "'{option} cannot be u'->''",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_option_rules.py::test_requires_violated_default_does_not_count",
+   "seconds": 0.64,
+   "source_line": "_(\"{option} cannot be used without {other}.\").format("
+  },
+  {
+   "id": 24,
+   "file": "src/click/core.py",
+   "line": 1021,
+   "operator": "COND",
+   "description": "negate condition",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_option_rules.py::test_conflicts_violated[--verbose]",
+   "seconds": 0.69,
+   "source_line": "if provided(name):"
+  },
+  {
+   "id": 25,
+   "file": "src/click/core.py",
+   "line": 1022,
+   "operator": "RAISE",
+   "description": "raise -> pass",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_option_rules.py::test_conflicts_violated[--verbose]",
+   "seconds": 0.69,
+   "source_line": "raise UsageError("
+  },
+  {
+   "id": 26,
+   "file": "src/click/core.py",
+   "line": 1023,
+   "operator": "CONST",
+   "description": "'{option} cannot be u'->''",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_option_rules.py::test_conflicts_violated[--verbose]",
+   "seconds": 0.76,
+   "source_line": "_(\"{option} cannot be used together with {other}.\").format("
+  },
+  {
+   "id": 27,
+   "file": "src/click/core.py",
+   "line": 1458,
+   "operator": "COND",
+   "description": "negate condition",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_option_rules.py::test_requires_violated_default_does_not_count",
+   "seconds": 0.69,
+   "source_line": "if not ctx.resilient_parsing:"
+  },
+  {
+   "id": 28,
+   "file": "src/click/core.py",
+   "line": 1458,
+   "operator": "NOT",
+   "description": "drop not",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_option_rules.py::test_requires_violated_default_does_not_count",
+   "seconds": 0.65,
+   "source_line": "if not ctx.resilient_parsing:"
+  },
+  {
+   "id": 29,
+   "file": "src/click/core.py",
+   "line": 1459,
+   "operator": "CALL",
+   "description": "drop call statement",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_option_rules.py::test_requires_violated_default_does_not_count",
+   "seconds": 0.64,
+   "source_line": "_check_option_relations(ctx, self.get_params(ctx))"
+  }
+ ],
+ "total_sites": 30,
+ "summary": {
+  "mutants": 30,
+  "killed": 30,
+  "survived": 0,
+  "score": 1.0
+ },
+ "task_id": "option-dependency-rules",
+ "seconds": 25.5
+}

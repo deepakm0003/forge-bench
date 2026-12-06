@@ -1,0 +1,36 @@
+schema_version = "1.4"
+
+[task]
+name = "forgebench/click-option-dependency-rules"
+version = "1.0.0"
+description = "Declarative requires / conflicts_with rules between options - Options gain requires= and conflicts_with= rules, enforced after parameter processing using ParameterSource (command line, env, prompt count; defaults do not)."
+keywords = ["click", "python", "feature", "validation-rule"]
+
+[metadata]
+repo = "pallets/click"
+repo_url = "https://github.com/pallets/click"
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+base_tag = "8.5.1"
+language = "python"
+test_runner = "pytest"
+license = "BSD-3-Clause"
+task_type = "feature"
+category = "validation-rule"
+subsystem = "core.parameter-processing"
+difficulty = "hard"
+tags = ["options", "parameter-source", "usage-errors", "ordering", "envvar", "prompt"]
+fail_to_pass_count = 21
+pass_to_pass_count = 2434
+generator = "forgebench 1.0.0"
+spec_sha256 = "a96b24427ec18f0cc6ec70056388fee49e8d5fef3f99307a1e5456923eb5b261"
+
+[verifier]
+timeout_sec = 900.0
+
+[agent]
+timeout_sec = 3600.0
+
+[environment]
+build_timeout_sec = 900.0
+cpus = 2
+memory_mb = 4096

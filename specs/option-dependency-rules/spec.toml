@@ -1,0 +1,13 @@
+[task]
+id = "option-dependency-rules"
+title = "Declarative requires / conflicts_with rules between options"
+summary = "Options gain requires= and conflicts_with= rules, enforced after parameter processing using ParameterSource (command line, env, prompt count; defaults do not)."
+category = "validation-rule"
+subsystem = "core.parameter-processing"
+difficulty = "hard"
+tags = ["options", "parameter-source", "usage-errors", "ordering", "envvar", "prompt"]
+
+[provenance]
+generator = "forgebench.generate (author stage)"
+model = "claude-opus-5-5 (via Claude Code)"
+extension_point = "click.core.Option.__init__ + Command.parse_args post-processing hook"

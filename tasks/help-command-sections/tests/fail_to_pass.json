@@ -1,0 +1,15 @@
+[
+ "tests/test_forge_help_sections.py::test_attribute_defaults",
+ "tests/test_forge_help_sections.py::test_columns_are_aligned_per_section",
+ "tests/test_forge_help_sections.py::test_command_collection_uses_sections",
+ "tests/test_forge_help_sections.py::test_custom_list_commands_order_is_respected",
+ "tests/test_forge_help_sections.py::test_decorators_forward_help_section",
+ "tests/test_forge_help_sections.py::test_default_section_cannot_be_reordered",
+ "tests/test_forge_help_sections.py::test_default_section_first_then_first_appearance",
+ "tests/test_forge_help_sections.py::test_default_section_omitted_when_every_command_has_a_section",
+ "tests/test_forge_help_sections.py::test_help_text_is_still_shown_in_sections",
+ "tests/test_forge_help_sections.py::test_hidden_commands_are_excluded_and_empty_sections_dropped",
+ "tests/test_forge_help_sections.py::test_section_order_controls_custom_sections",
+ "tests/test_forge_help_sections.py::test_section_order_partial_and_unknown_names",
+ "tests/test_forge_help_sections.py::test_subgroups_can_have_sections_and_their_own_order"
+]

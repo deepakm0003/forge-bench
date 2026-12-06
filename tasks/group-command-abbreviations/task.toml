@@ -1,0 +1,36 @@
+schema_version = "1.4"
+
+[task]
+name = "forgebench/click-group-command-abbreviations"
+version = "1.0.0"
+description = "Unambiguous subcommand abbreviations for click.Group - Opt-in Group(allow_abbreviations=True): unique prefixes of visible subcommands resolve to the full name; ambiguous prefixes raise a sorted 'Could be:' usage error."
+keywords = ["click", "python", "feature", "dispatch"]
+
+[metadata]
+repo = "pallets/click"
+repo_url = "https://github.com/pallets/click"
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+base_tag = "8.5.1"
+language = "python"
+test_runner = "pytest"
+license = "BSD-3-Clause"
+task_type = "feature"
+category = "dispatch"
+subsystem = "core.group-resolution"
+difficulty = "medium"
+tags = ["group", "resolve_command", "chain", "lazy-loading", "token-normalization", "hidden-commands"]
+fail_to_pass_count = 25
+pass_to_pass_count = 2434
+generator = "forgebench 1.0.0"
+spec_sha256 = "e785b9d108a98673d028d9099ba6f247703aad169a9099e5eeed17692eb0ae93"
+
+[verifier]
+timeout_sec = 900.0
+
+[agent]
+timeout_sec = 3600.0
+
+[environment]
+build_timeout_sec = 900.0
+cpus = 2
+memory_mb = 4096

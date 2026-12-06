@@ -1,0 +1,13 @@
+[task]
+id = "duration-param-type"
+title = "Add a click.Duration parameter type"
+summary = "New ParamType that parses human-friendly durations (90s, 1h30m, 2d) into datetime.timedelta with inclusive min/max bounds."
+category = "new-type"
+subsystem = "types"
+difficulty = "medium"
+tags = ["types", "parsing", "regex", "validation", "introspection"]
+
+[provenance]
+generator = "forgebench.generate (author stage)"
+model = "claude-opus-5-5 (via Claude Code)"
+extension_point = "click.types.ParamType subclasses (DateTime, FloatRange) + click/__init__ exports"

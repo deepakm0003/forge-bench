@@ -1,0 +1,108 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..15a4bf0 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -984,6 +984,12 @@ class Command:
+                         indicating that the command is deprecated and highlights
+                         its deprecation in --help. The message can be customized
+                         by using a string as the value.
++    :param help_section: The heading of the section this command is listed
++        under in its parent group's help page. ``None`` lists it under the
++        default "Commands" section.
++
++    .. versionchanged:: 8.6
++        Added the ``help_section`` parameter.
+ 
+     .. versionchanged:: 8.2
+         This is the base class for all commands, not ``BaseCommand``.
+@@ -1032,6 +1038,7 @@ class Command:
+     no_args_is_help: bool
+     hidden: bool
+     deprecated: bool | str
++    help_section: str | None
+ 
+     def __init__(
+         self,
+@@ -1047,6 +1054,7 @@ class Command:
+         no_args_is_help: bool = False,
+         hidden: bool = False,
+         deprecated: bool | str = False,
++        help_section: str | None = None,
+     ) -> None:
+         #: the name the command thinks it has.  Upon registering a command
+         #: on a :class:`Group` the group will default the command name
+@@ -1076,6 +1084,11 @@ class Command:
+         self.no_args_is_help = no_args_is_help
+         self.hidden = hidden
+         self.deprecated = deprecated
++        #: The heading this command is listed under in the parent group's
++        #: help page, or ``None`` for the default "Commands" section.
++        #:
++        #: .. versionadded:: 8.6
++        self.help_section = help_section
+ 
+     def to_info_dict(self, ctx: Context) -> dict[str, t.Any]:
+         return {
+@@ -1689,8 +1702,14 @@ class Group(Command):
+         all the commands. If ``invoke_without_command`` is enabled, the value
+         will be the value returned by the group's callback, or an empty list if
+         ``chain`` is enabled.
++    :param section_order: Names of help sections, in the order they should be
++        listed after the default "Commands" section. Sections that are not
++        named here follow in order of first appearance.
+     :param kwargs: Other arguments passed to :class:`Command`.
+ 
++    .. versionchanged:: 8.6
++        Added the ``section_order`` parameter.
++
+     .. versionchanged:: 8.0
+         The ``commands`` argument can be a list of command objects.
+ 
+@@ -1738,10 +1757,16 @@ class Group(Command):
+         subcommand_metavar: str | None = None,
+         chain: bool = False,
+         result_callback: t.Callable[..., t.Any] | None = None,
++        section_order: cabc.Sequence[str] | None = None,
+         **kwargs: t.Any,
+     ) -> None:
+         super().__init__(name, **kwargs)
+ 
++        #: Preferred order of the help sections of the subcommands.
++        #:
++        #: .. versionadded:: 8.6
++        self.section_order: tuple[str, ...] = tuple(section_order or ())
++
+         if commands is None:
+             commands = {}
+         elif isinstance(commands, abc.Sequence):
+@@ -1994,13 +2019,26 @@ class Group(Command):
+         if len(commands):
+             limit = formatter.width - 6 - max(len(cmd[0]) for cmd in commands)
+ 
+-            rows = []
++            # Commands without a section come first under the default
++            # heading, then each custom section in order of first appearance.
++            sections: dict[str | None, list[tuple[str, str]]] = {None: []}
++
+             for subcommand, cmd in commands:
+                 help = cmd.get_short_help_str(limit)
+-                rows.append((subcommand, help))
++                section = getattr(cmd, "help_section", None)
++                sections.setdefault(section, []).append((subcommand, help))
++
++            ordered = [None]
++            ordered.extend(name for name in self.section_order if name in sections)
++            ordered.extend(name for name in sections if name not in ordered)
++
++            for section in ordered:
++                rows = sections[section]
++
++                if not rows:
++                    continue
+ 
+-            if rows:
+-                with formatter.section(_("Commands")):
++                with formatter.section(_("Commands") if section is None else section):
+                     formatter.write_dl(rows)
+ 
+     def parse_args(self, ctx: Context, args: list[str]) -> list[str]:

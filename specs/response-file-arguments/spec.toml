@@ -1,0 +1,13 @@
+[task]
+id = "response-file-arguments"
+title = "Response files: read command-line arguments from @file"
+summary = "Context(response_file_prefix='@') expands @file tokens at the top-level context before parsing: nested files, @@ escapes, -- terminator, cycle detection and read errors."
+category = "input-preprocessing"
+subsystem = "core.context-and-argv"
+difficulty = "hard"
+tags = ["context", "argv", "filesystem", "recursion", "escaping", "groups"]
+
+[provenance]
+generator = "forgebench.generate (author stage)"
+model = "claude-opus-5-5 (via Claude Code)"
+extension_point = "click.core.Context.__init__ settings + Command.make_context"

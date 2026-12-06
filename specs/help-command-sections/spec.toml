@@ -1,0 +1,13 @@
+[task]
+id = "help-command-sections"
+title = "Group subcommands into named sections in help output"
+summary = "Command(help_section=...) and Group(section_order=...) organise a group's help page into headed sections with deterministic ordering, hidden-command handling and per-section alignment."
+category = "help-output"
+subsystem = "core.help-formatting"
+difficulty = "medium"
+tags = ["help", "formatting", "ordering", "groups", "command-collection"]
+
+[provenance]
+generator = "forgebench.generate (author stage)"
+model = "claude-opus-5-5 (via Claude Code)"
+extension_point = "click.core.Command.__init__ + Group.format_commands"

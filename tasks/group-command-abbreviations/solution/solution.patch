@@ -1,0 +1,86 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..f8fe2ae 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1689,8 +1689,13 @@ class Group(Command):
+         all the commands. If ``invoke_without_command`` is enabled, the value
+         will be the value returned by the group's callback, or an empty list if
+         ``chain`` is enabled.
++    :param allow_abbreviations: Allow a subcommand to be invoked by any prefix of
++        its name that matches exactly one visible subcommand.
+     :param kwargs: Other arguments passed to :class:`Command`.
+ 
++    .. versionchanged:: 8.6
++        Added the ``allow_abbreviations`` parameter.
++
+     .. versionchanged:: 8.0
+         The ``commands`` argument can be a list of command objects.
+ 
+@@ -1738,10 +1743,14 @@ class Group(Command):
+         subcommand_metavar: str | None = None,
+         chain: bool = False,
+         result_callback: t.Callable[..., t.Any] | None = None,
++        allow_abbreviations: bool = False,
+         **kwargs: t.Any,
+     ) -> None:
+         super().__init__(name, **kwargs)
+ 
++        #: Whether unambiguous prefixes of subcommand names are accepted.
++        self.allow_abbreviations = allow_abbreviations
++
+         if commands is None:
+             commands = {}
+         elif isinstance(commands, abc.Sequence):
+@@ -2099,6 +2108,22 @@ class Group(Command):
+             cmd_name = ctx.token_normalize_func(cmd_name)
+             cmd = self.get_command(ctx, cmd_name)
+ 
++        # If abbreviations are allowed, try to expand an unambiguous prefix
++        # of a visible subcommand name.
++        if cmd is None and self.allow_abbreviations and cmd_name:
++            matches = self._match_abbreviation(ctx, cmd_name)
++
++            if len(matches) == 1:
++                cmd_name = matches[0]
++                cmd = self.get_command(ctx, cmd_name)
++            elif len(matches) > 1 and not ctx.resilient_parsing:
++                raise UsageError(
++                    _("Ambiguous command {name!r}. Could be: {matches}.").format(
++                        name=make_str(args[0]), matches=", ".join(sorted(matches))
++                    ),
++                    ctx,
++                )
++
+         # If we don't find the command we want to show an error message
+         # to the user that it was not provided.  However, there is
+         # something else we should do: if the first argument looks like
+@@ -2111,6 +2136,29 @@ class Group(Command):
+             raise NoSuchCommand(cmd_name, possibilities=self.commands, ctx=ctx)
+         return cmd_name if cmd else None, cmd, args[1:]
+ 
++    def _match_abbreviation(self, ctx: Context, prefix: str) -> list[str]:
++        """Return the names of the visible subcommands that start with
++        ``prefix``. If the context has a ``token_normalize_func``, it is
++        applied to the subcommand names before comparing.
++
++        .. versionadded:: 8.6
++        """
++        normalize = ctx.token_normalize_func
++        matches = []
++
++        for name in self.list_commands(ctx):
++            cmd = self.get_command(ctx, name)
++
++            if cmd is None or cmd.hidden:
++                continue
++
++            candidate = normalize(name) if normalize is not None else name
++
++            if candidate.startswith(prefix):
++                matches.append(name)
++
++        return matches
++
+     def shell_complete(self, ctx: Context, incomplete: str) -> list[CompletionItem]:
+         """Return a list of completions for the incomplete value. Looks
+         at the names of options, subcommands, and chained

@@ -1,0 +1,166 @@
+{
+ "tests": [
+  "tests/test_forge_help_sections.py"
+ ],
+ "files": [
+  "src/click/core.py"
+ ],
+ "control": {
+  "solution_passes": true,
+  "unparse_roundtrip_passes": true
+ },
+ "mutants": [
+  {
+   "id": 0,
+   "file": "src/click/core.py",
+   "line": 1768,
+   "operator": "BOOL",
+   "description": "Or swap",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_help_sections.py::test_attribute_defaults",
+   "seconds": 0.57,
+   "source_line": "self.section_order: tuple[str, ...] = tuple(section_order or ())"
+  },
+  {
+   "id": 1,
+   "file": "src/click/core.py",
+   "line": 2028,
+   "operator": "CONST",
+   "description": "'help_section'->''",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_help_sections.py::test_default_section_first_then_first_appearance",
+   "seconds": 0.55,
+   "source_line": "section = getattr(cmd, \"help_section\", None)"
+  },
+  {
+   "id": 2,
+   "file": "src/click/core.py",
+   "line": 2029,
+   "operator": "CALL",
+   "description": "drop call statement",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_help_sections.py::test_default_section_first_then_first_appearance",
+   "seconds": 0.54,
+   "source_line": "sections.setdefault(section, []).append((subcommand, help))"
+  },
+  {
+   "id": 3,
+   "file": "src/click/core.py",
+   "line": 2032,
+   "operator": "CALL",
+   "description": "drop call statement",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_help_sections.py::test_section_order_controls_custom_sections",
+   "seconds": 0.54,
+   "source_line": "ordered.extend(name for name in self.section_order if name in sections)"
+  },
+  {
+   "id": 4,
+   "file": "src/click/core.py",
+   "line": 2032,
+   "operator": "CMP",
+   "description": "In->NotIn [0]",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_help_sections.py::test_section_order_controls_custom_sections",
+   "seconds": 0.56,
+   "source_line": "ordered.extend(name for name in self.section_order if name in sections)"
+  },
+  {
+   "id": 5,
+   "file": "src/click/core.py",
+   "line": 2033,
+   "operator": "CALL",
+   "description": "drop call statement",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_help_sections.py::test_default_section_first_then_first_appearance",
+   "seconds": 0.58,
+   "source_line": "ordered.extend(name for name in sections if name not in ordered)"
+  },
+  {
+   "id": 6,
+   "file": "src/click/core.py",
+   "line": 2033,
+   "operator": "CMP",
+   "description": "NotIn->In [0]",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_help_sections.py::test_default_section_first_then_first_appearance",
+   "seconds": 0.59,
+   "source_line": "ordered.extend(name for name in sections if name not in ordered)"
+  },
+  {
+   "id": 7,
+   "file": "src/click/core.py",
+   "line": 2038,
+   "operator": "COND",
+   "description": "negate condition",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_help_sections.py::test_default_section_first_then_first_appearance",
+   "seconds": 0.55,
+   "source_line": "if not rows:"
+  },
+  {
+   "id": 8,
+   "file": "src/click/core.py",
+   "line": 2038,
+   "operator": "NOT",
+   "description": "drop not",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_help_sections.py::test_default_section_first_then_first_appearance",
+   "seconds": 0.6,
+   "source_line": "if not rows:"
+  },
+  {
+   "id": 9,
+   "file": "src/click/core.py",
+   "line": 2039,
+   "operator": "LOOP",
+   "description": "continue->break",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_help_sections.py::test_default_section_omitted_when_every_command_has_a_section",
+   "seconds": 0.58,
+   "source_line": "continue"
+  },
+  {
+   "id": 10,
+   "file": "src/click/core.py",
+   "line": 2041,
+   "operator": "COND",
+   "description": "negate condition",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_help_sections.py::test_default_section_first_then_first_appearance",
+   "seconds": 0.58,
+   "source_line": "with formatter.section(_(\"Commands\") if section is None else section):"
+  },
+  {
+   "id": 11,
+   "file": "src/click/core.py",
+   "line": 2041,
+   "operator": "CMP",
+   "description": "Is->IsNot [0]",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_help_sections.py::test_default_section_first_then_first_appearance",
+   "seconds": 0.57,
+   "source_line": "with formatter.section(_(\"Commands\") if section is None else section):"
+  },
+  {
+   "id": 12,
+   "file": "src/click/core.py",
+   "line": 2041,
+   "operator": "CONST",
+   "description": "'Commands'->''",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_help_sections.py::test_default_section_first_then_first_appearance",
+   "seconds": 0.61,
+   "source_line": "with formatter.section(_(\"Commands\") if section is None else section):"
+  }
+ ],
+ "total_sites": 13,
+ "summary": {
+  "mutants": 13,
+  "killed": 13,
+  "survived": 0,
+  "score": 1.0
+ },
+ "task_id": "help-command-sections",
+ "seconds": 10.4
+}

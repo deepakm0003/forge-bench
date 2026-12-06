@@ -1,0 +1,13 @@
+[task]
+id = "group-command-abbreviations"
+title = "Unambiguous subcommand abbreviations for click.Group"
+summary = "Opt-in Group(allow_abbreviations=True): unique prefixes of visible subcommands resolve to the full name; ambiguous prefixes raise a sorted 'Could be:' usage error."
+category = "dispatch"
+subsystem = "core.group-resolution"
+difficulty = "medium"
+tags = ["group", "resolve_command", "chain", "lazy-loading", "token-normalization", "hidden-commands"]
+
+[provenance]
+generator = "forgebench.generate (author stage)"
+model = "claude-opus-5-5 (via Claude Code)"
+extension_point = "click.core.Group.resolve_command"

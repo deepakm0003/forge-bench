@@ -1,0 +1,529 @@
+{
+ "tests": [
+  "tests/test_forge_response_files.py"
+ ],
+ "files": [
+  "src/click/core.py"
+ ],
+ "control": {
+  "solution_passes": true,
+  "unparse_roundtrip_passes": true
+ },
+ "mutants": [
+  {
+   "id": 0,
+   "file": "src/click/core.py",
+   "line": 520,
+   "operator": "COND",
+   "description": "negate condition",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_response_files.py::test_context_attribute_defaults_to_none",
+   "seconds": 0.49,
+   "source_line": "if response_file_prefix is None and parent is not None:"
+  },
+  {
+   "id": 1,
+   "file": "src/click/core.py",
+   "line": 520,
+   "operator": "BOOL",
+   "description": "And swap",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_response_files.py::test_context_attribute_defaults_to_none",
+   "seconds": 0.5,
+   "source_line": "if response_file_prefix is None and parent is not None:"
+  },
+  {
+   "id": 2,
+   "file": "src/click/core.py",
+   "line": 520,
+   "operator": "CMP",
+   "description": "Is->IsNot [0]",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_response_files.py::test_child_context_inherits_prefix",
+   "seconds": 0.47,
+   "source_line": "if response_file_prefix is None and parent is not None:"
+  },
+  {
+   "id": 3,
+   "file": "src/click/core.py",
+   "line": 520,
+   "operator": "CMP",
+   "description": "IsNot->Is [0]",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_response_files.py::test_context_attribute_defaults_to_none",
+   "seconds": 0.49,
+   "source_line": "if response_file_prefix is None and parent is not None:"
+  },
+  {
+   "id": 4,
+   "file": "src/click/core.py",
+   "line": 994,
+   "operator": "CONST",
+   "description": "False->True",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_response_files.py::test_basic_expansion_one_argument_per_line",
+   "seconds": 0.48,
+   "source_line": "stopped = False"
+  },
+  {
+   "id": 5,
+   "file": "src/click/core.py",
+   "line": 1000,
+   "operator": "COND",
+   "description": "negate condition",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_response_files.py::test_basic_expansion_one_argument_per_line",
+   "seconds": 0.48,
+   "source_line": "if stopped:"
+  },
+  {
+   "id": 6,
+   "file": "src/click/core.py",
+   "line": 1001,
+   "operator": "CALL",
+   "description": "drop call statement",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_response_files.py::test_double_dash_stops_expansion",
+   "seconds": 0.48,
+   "source_line": "result.append(token)"
+  },
+  {
+   "id": 7,
+   "file": "src/click/core.py",
+   "line": 1002,
+   "operator": "LOOP",
+   "description": "continue->break",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_response_files.py::test_double_dash_stops_expansion",
+   "seconds": 0.48,
+   "source_line": "continue"
+  },
+  {
+   "id": 8,
+   "file": "src/click/core.py",
+   "line": 1004,
+   "operator": "COND",
+   "description": "negate condition",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_response_files.py::test_basic_expansion_one_argument_per_line",
+   "seconds": 0.47,
+   "source_line": "if token == \"--\":"
+  },
+  {
+   "id": 9,
+   "file": "src/click/core.py",
+   "line": 1004,
+   "operator": "CMP",
+   "description": "Eq->NotEq [0]",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_response_files.py::test_basic_expansion_one_argument_per_line",
+   "seconds": 0.5,
+   "source_line": "if token == \"--\":"
+  },
+  {
+   "id": 10,
+   "file": "src/click/core.py",
+   "line": 1004,
+   "operator": "CONST",
+   "description": "'--'->''",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_response_files.py::test_double_dash_stops_expansion",
+   "seconds": 0.47,
+   "source_line": "if token == \"--\":"
+  },
+  {
+   "id": 11,
+   "file": "src/click/core.py",
+   "line": 1005,
+   "operator": "CONST",
+   "description": "True->False",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_response_files.py::test_double_dash_stops_expansion",
+   "seconds": 0.48,
+   "source_line": "stopped = True"
+  },
+  {
+   "id": 12,
+   "file": "src/click/core.py",
+   "line": 1006,
+   "operator": "CALL",
+   "description": "drop call statement",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_response_files.py::test_double_dash_itself_reaches_the_parser",
+   "seconds": 0.5,
+   "source_line": "result.append(token)"
+  },
+  {
+   "id": 13,
+   "file": "src/click/core.py",
+   "line": 1007,
+   "operator": "LOOP",
+   "description": "continue->break",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_response_files.py::test_double_dash_stops_expansion",
+   "seconds": 0.48,
+   "source_line": "continue"
+  },
+  {
+   "id": 14,
+   "file": "src/click/core.py",
+   "line": 1009,
+   "operator": "COND",
+   "description": "negate condition",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_response_files.py::test_basic_expansion_one_argument_per_line",
+   "seconds": 0.47,
+   "source_line": "if token.startswith(prefix * 2):"
+  },
+  {
+   "id": 15,
+   "file": "src/click/core.py",
+   "line": 1009,
+   "operator": "ARITH",
+   "description": "Mult->Div",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_response_files.py::test_basic_expansion_one_argument_per_line",
+   "seconds": 0.48,
+   "source_line": "if token.startswith(prefix * 2):"
+  },
+  {
+   "id": 16,
+   "file": "src/click/core.py",
+   "line": 1009,
+   "operator": "CONST",
+   "description": "2->3",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_response_files.py::test_doubled_prefix_escapes_literal",
+   "seconds": 0.48,
+   "source_line": "if token.startswith(prefix * 2):"
+  },
+  {
+   "id": 17,
+   "file": "src/click/core.py",
+   "line": 1010,
+   "operator": "CALL",
+   "description": "drop call statement",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_response_files.py::test_doubled_prefix_escapes_literal",
+   "seconds": 0.48,
+   "source_line": "result.append(token[len(prefix) :])"
+  },
+  {
+   "id": 18,
+   "file": "src/click/core.py",
+   "line": 1011,
+   "operator": "LOOP",
+   "description": "continue->break",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_response_files.py::test_doubled_prefix_escapes_literal",
+   "seconds": 0.48,
+   "source_line": "continue"
+  },
+  {
+   "id": 19,
+   "file": "src/click/core.py",
+   "line": 1013,
+   "operator": "COND",
+   "description": "negate condition",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_response_files.py::test_basic_expansion_one_argument_per_line",
+   "seconds": 0.47,
+   "source_line": "if not token.startswith(prefix) or token == prefix:"
+  },
+  {
+   "id": 20,
+   "file": "src/click/core.py",
+   "line": 1013,
+   "operator": "BOOL",
+   "description": "Or swap",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_response_files.py::test_basic_expansion_one_argument_per_line",
+   "seconds": 0.48,
+   "source_line": "if not token.startswith(prefix) or token == prefix:"
+  },
+  {
+   "id": 21,
+   "file": "src/click/core.py",
+   "line": 1013,
+   "operator": "NOT",
+   "description": "drop not",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_response_files.py::test_basic_expansion_one_argument_per_line",
+   "seconds": 0.5,
+   "source_line": "if not token.startswith(prefix) or token == prefix:"
+  },
+  {
+   "id": 22,
+   "file": "src/click/core.py",
+   "line": 1013,
+   "operator": "CMP",
+   "description": "Eq->NotEq [0]",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_response_files.py::test_basic_expansion_one_argument_per_line",
+   "seconds": 0.48,
+   "source_line": "if not token.startswith(prefix) or token == prefix:"
+  },
+  {
+   "id": 23,
+   "file": "src/click/core.py",
+   "line": 1014,
+   "operator": "CALL",
+   "description": "drop call statement",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_response_files.py::test_basic_expansion_one_argument_per_line",
+   "seconds": 0.49,
+   "source_line": "result.append(token)"
+  },
+  {
+   "id": 24,
+   "file": "src/click/core.py",
+   "line": 1015,
+   "operator": "LOOP",
+   "description": "continue->break",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_response_files.py::test_basic_expansion_one_argument_per_line",
+   "seconds": 0.48,
+   "source_line": "continue"
+  },
+  {
+   "id": 25,
+   "file": "src/click/core.py",
+   "line": 1020,
+   "operator": "COND",
+   "description": "negate condition",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_response_files.py::test_basic_expansion_one_argument_per_line",
+   "seconds": 0.48,
+   "source_line": "if real_path in active:"
+  },
+  {
+   "id": 26,
+   "file": "src/click/core.py",
+   "line": 1020,
+   "operator": "CMP",
+   "description": "In->NotIn [0]",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_response_files.py::test_basic_expansion_one_argument_per_line",
+   "seconds": 0.5,
+   "source_line": "if real_path in active:"
+  },
+  {
+   "id": 27,
+   "file": "src/click/core.py",
+   "line": 1021,
+   "operator": "RAISE",
+   "description": "raise -> pass",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_response_files.py::test_recursion_is_detected",
+   "seconds": 0.56,
+   "source_line": "raise UsageError("
+  },
+  {
+   "id": 28,
+   "file": "src/click/core.py",
+   "line": 1022,
+   "operator": "CONST",
+   "description": "'Response file {path!'->''",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_response_files.py::test_recursion_is_detected",
+   "seconds": 0.5,
+   "source_line": "_(\"Response file {path!r} includes itself recursively.\").format("
+  },
+  {
+   "id": 29,
+   "file": "src/click/core.py",
+   "line": 1029,
+   "operator": "CONST",
+   "description": "'utf-8'->''",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_response_files.py::test_basic_expansion_one_argument_per_line",
+   "seconds": 0.48,
+   "source_line": "with open(path, encoding=\"utf-8\") as f:"
+  },
+  {
+   "id": 30,
+   "file": "src/click/core.py",
+   "line": 1032,
+   "operator": "RAISE",
+   "description": "raise -> pass",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_response_files.py::test_missing_file_is_usage_error",
+   "seconds": 0.49,
+   "source_line": "raise UsageError("
+  },
+  {
+   "id": 31,
+   "file": "src/click/core.py",
+   "line": 1033,
+   "operator": "CONST",
+   "description": "'Could not read respo'->''",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_response_files.py::test_missing_file_is_usage_error",
+   "seconds": 0.49,
+   "source_line": "_(\"Could not read response file {path!r}.\").format(path=path),"
+  },
+  {
+   "id": 32,
+   "file": "src/click/core.py",
+   "line": 1042,
+   "operator": "COND",
+   "description": "negate condition",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_response_files.py::test_basic_expansion_one_argument_per_line",
+   "seconds": 0.52,
+   "source_line": "if line and not line.startswith(\"#\"):"
+  },
+  {
+   "id": 33,
+   "file": "src/click/core.py",
+   "line": 1042,
+   "operator": "BOOL",
+   "description": "And swap",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_response_files.py::test_blank_lines_comments_and_whitespace",
+   "seconds": 0.5,
+   "source_line": "if line and not line.startswith(\"#\"):"
+  },
+  {
+   "id": 34,
+   "file": "src/click/core.py",
+   "line": 1042,
+   "operator": "NOT",
+   "description": "drop not",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_response_files.py::test_basic_expansion_one_argument_per_line",
+   "seconds": 0.49,
+   "source_line": "if line and not line.startswith(\"#\"):"
+  },
+  {
+   "id": 35,
+   "file": "src/click/core.py",
+   "line": 1042,
+   "operator": "CONST",
+   "description": "'#'->''",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_response_files.py::test_basic_expansion_one_argument_per_line",
+   "seconds": 0.48,
+   "source_line": "if line and not line.startswith(\"#\"):"
+  },
+  {
+   "id": 36,
+   "file": "src/click/core.py",
+   "line": 1043,
+   "operator": "CALL",
+   "description": "drop call statement",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_response_files.py::test_basic_expansion_one_argument_per_line",
+   "seconds": 0.48,
+   "source_line": "lines.append(line)"
+  },
+  {
+   "id": 37,
+   "file": "src/click/core.py",
+   "line": 1045,
+   "operator": "CALL",
+   "description": "drop call statement",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_response_files.py::test_basic_expansion_one_argument_per_line",
+   "seconds": 0.48,
+   "source_line": "active.append(real_path)"
+  },
+  {
+   "id": 38,
+   "file": "src/click/core.py",
+   "line": 1046,
+   "operator": "CALL",
+   "description": "drop call statement",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_response_files.py::test_basic_expansion_one_argument_per_line",
+   "seconds": 0.5,
+   "source_line": "expand(lines)"
+  },
+  {
+   "id": 39,
+   "file": "src/click/core.py",
+   "line": 1047,
+   "operator": "CALL",
+   "description": "drop call statement",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_response_files.py::test_same_file_may_be_used_twice",
+   "seconds": 0.49,
+   "source_line": "active.pop()"
+  },
+  {
+   "id": 40,
+   "file": "src/click/core.py",
+   "line": 1049,
+   "operator": "CALL",
+   "description": "drop call statement",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_response_files.py::test_basic_expansion_one_argument_per_line",
+   "seconds": 0.5,
+   "source_line": "expand(args)"
+  },
+  {
+   "id": 41,
+   "file": "src/click/core.py",
+   "line": 1050,
+   "operator": "RET",
+   "description": "return None",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_response_files.py::test_basic_expansion_one_argument_per_line",
+   "seconds": 0.49,
+   "source_line": "return result"
+  },
+  {
+   "id": 42,
+   "file": "src/click/core.py",
+   "line": 1456,
+   "operator": "COND",
+   "description": "negate condition",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_response_files.py::test_disabled_by_default",
+   "seconds": 0.49,
+   "source_line": "if parent is None and ctx.response_file_prefix and not ctx.resilient_parsing:"
+  },
+  {
+   "id": 43,
+   "file": "src/click/core.py",
+   "line": 1456,
+   "operator": "BOOL",
+   "description": "And swap",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_response_files.py::test_disabled_by_default",
+   "seconds": 0.57,
+   "source_line": "if parent is None and ctx.response_file_prefix and not ctx.resilient_parsing:"
+  },
+  {
+   "id": 44,
+   "file": "src/click/core.py",
+   "line": 1456,
+   "operator": "CMP",
+   "description": "Is->IsNot [0]",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_response_files.py::test_basic_expansion_one_argument_per_line",
+   "seconds": 0.61,
+   "source_line": "if parent is None and ctx.response_file_prefix and not ctx.resilient_parsing:"
+  },
+  {
+   "id": 45,
+   "file": "src/click/core.py",
+   "line": 1456,
+   "operator": "NOT",
+   "description": "drop not",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_response_files.py::test_basic_expansion_one_argument_per_line",
+   "seconds": 0.51,
+   "source_line": "if parent is None and ctx.response_file_prefix and not ctx.resilient_parsing:"
+  }
+ ],
+ "total_sites": 46,
+ "summary": {
+  "mutants": 46,
+  "killed": 46,
+  "survived": 0,
+  "score": 1.0
+ },
+ "task_id": "response-file-arguments",
+ "seconds": 27.8
+}

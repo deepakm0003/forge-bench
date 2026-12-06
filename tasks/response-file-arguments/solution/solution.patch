@@ -1,0 +1,142 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..f0337e4 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -280,6 +280,14 @@ class Context:
+         value is not set, it defaults to the value from the parent
+         context. ``Command.show_default`` overrides this default for the
+         specific command.
++    :param response_file_prefix: If set (for example to ``"@"``), command
++        line tokens starting with this prefix are replaced by the arguments
++        read from the named file before parsing. Only the top-level
++        context expands response files. If this value is not set, it
++        defaults to the value from the parent context.
++
++    .. versionchanged:: 8.6
++        Added the ``response_file_prefix`` parameter.
+ 
+     .. versionchanged:: 8.2
+         The ``protected_args`` attribute is deprecated and will be removed in
+@@ -336,6 +344,7 @@ class Context:
+     auto_envvar_prefix: str | None
+     color: bool | None
+     show_default: bool | None
++    response_file_prefix: str | None
+     _close_callbacks: list[t.Callable[[], t.Any]]
+     _depth: int
+     _parameter_source: dict[str, ParameterSource]
+@@ -360,6 +369,7 @@ class Context:
+         token_normalize_func: t.Callable[[str], str] | None = None,
+         color: bool | None = None,
+         show_default: bool | None = None,
++        response_file_prefix: str | None = None,
+     ) -> None:
+         #: the parent context or `None` if none exists.
+         self.parent = parent
+@@ -507,6 +517,15 @@ class Context:
+         #: Show option default values when formatting help text.
+         self.show_default = show_default
+ 
++        if response_file_prefix is None and parent is not None:
++            response_file_prefix = parent.response_file_prefix
++
++        #: The prefix that marks a command line token as a response file,
++        #: or ``None`` if response files are disabled.
++        #:
++        #: .. versionadded:: 8.6
++        self.response_file_prefix = response_file_prefix
++
+         self._close_callbacks = []
+         self._depth = 0
+         self._parameter_source = {}
+@@ -957,6 +976,80 @@ class Context:
+         return self._parameter_source.get(name)
+ 
+ 
++def _expand_response_files(
++    ctx: Context, args: cabc.Sequence[str], prefix: str
++) -> list[str]:
++    """Replace response file tokens (``<prefix><path>``) in ``args`` with
++    the arguments read from those files.
++
++    Each non-empty line of a response file that does not start with ``#`` is
++    one argument, with surrounding whitespace removed. Response files may
++    reference other response files. A doubled prefix escapes a literal token,
++    and expansion stops at the first ``--`` token.
++
++    .. versionadded:: 8.6
++    """
++    result: list[str] = []
++    active: list[str] = []
++    stopped = False
++
++    def expand(tokens: cabc.Iterable[str]) -> None:
++        nonlocal stopped
++
++        for token in tokens:
++            if stopped:
++                result.append(token)
++                continue
++
++            if token == "--":
++                stopped = True
++                result.append(token)
++                continue
++
++            if token.startswith(prefix * 2):
++                result.append(token[len(prefix) :])
++                continue
++
++            if not token.startswith(prefix) or token == prefix:
++                result.append(token)
++                continue
++
++            path = token[len(prefix) :]
++            real_path = os.path.realpath(path)
++
++            if real_path in active:
++                raise UsageError(
++                    _("Response file {path!r} includes itself recursively.").format(
++                        path=path
++                    ),
++                    ctx=ctx,
++                )
++
++            try:
++                with open(path, encoding="utf-8") as f:
++                    content = f.read()
++            except OSError:
++                raise UsageError(
++                    _("Could not read response file {path!r}.").format(path=path),
++                    ctx=ctx,
++                ) from None
++
++            lines = []
++
++            for line in content.splitlines():
++                line = line.strip()
++
++                if line and not line.startswith("#"):
++                    lines.append(line)
++
++            active.append(real_path)
++            expand(lines)
++            active.pop()
++
++    expand(args)
++    return result
++
++
+ class Command:
+     """Commands are the basic building block of command line interfaces in
+     Click.  A basic command handles command line parsing and might dispatch
+@@ -1360,6 +1453,9 @@ class Command:
+ 
+         ctx = self.context_class(self, info_name=info_name, parent=parent, **extra)
+ 
++        if parent is None and ctx.response_file_prefix and not ctx.resilient_parsing:
++            args = _expand_response_files(ctx, args, ctx.response_file_prefix)
++
+         with ctx.scope(cleanup=False):
+             self.parse_args(ctx, args)
+         return ctx

@@ -1,0 +1,23 @@
+[
+ "tests/test_forge_option_rules.py::test_attributes_are_normalized_to_tuples",
+ "tests/test_forge_option_rules.py::test_callback_not_invoked_on_violation",
+ "tests/test_forge_option_rules.py::test_conflict_reported_regardless_of_command_line_order",
+ "tests/test_forge_option_rules.py::test_conflict_with_environment_variable",
+ "tests/test_forge_option_rules.py::test_conflicts_violated[--debug]",
+ "tests/test_forge_option_rules.py::test_conflicts_violated[--verbose]",
+ "tests/test_forge_option_rules.py::test_first_violation_in_declaration_order_is_reported",
+ "tests/test_forge_option_rules.py::test_help_is_still_available",
+ "tests/test_forge_option_rules.py::test_no_options_is_fine",
+ "tests/test_forge_option_rules.py::test_non_conflicting_combination_allowed",
+ "tests/test_forge_option_rules.py::test_prompted_value_counts_as_provided",
+ "tests/test_forge_option_rules.py::test_requires_an_argument_uses_its_error_hint",
+ "tests/test_forge_option_rules.py::test_requires_checked_before_conflicts_for_same_option",
+ "tests/test_forge_option_rules.py::test_requires_not_satisfied_by_default_map",
+ "tests/test_forge_option_rules.py::test_requires_satisfied",
+ "tests/test_forge_option_rules.py::test_requires_satisfied_by_environment_variable",
+ "tests/test_forge_option_rules.py::test_requires_violated_default_does_not_count",
+ "tests/test_forge_option_rules.py::test_resilient_parsing_skips_checks",
+ "tests/test_forge_option_rules.py::test_rules_in_group_subcommand",
+ "tests/test_forge_option_rules.py::test_unknown_name_detected_even_when_option_not_given",
+ "tests/test_forge_option_rules.py::test_unknown_parameter_name_raises_type_error"
+]

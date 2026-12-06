@@ -1,0 +1,130 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..8413971 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -957,6 +957,77 @@ class Context:
+         return self._parameter_source.get(name)
+ 
+ 
++_EXPLICIT_SOURCES = frozenset(
++    {
++        ParameterSource.COMMANDLINE,
++        ParameterSource.ENVIRONMENT,
++        ParameterSource.PROMPT,
++    }
++)
++
++
++def _normalize_param_names(
++    names: str | cabc.Sequence[str] | None,
++) -> tuple[str, ...]:
++    """Normalize the ``requires`` / ``conflicts_with`` argument of
++    :class:`Option` to a tuple of parameter names.
++    """
++    if names is None:
++        return ()
++
++    if isinstance(names, str):
++        return (names,)
++
++    return tuple(names)
++
++
++def _check_option_relations(ctx: Context, params: list[Parameter]) -> None:
++    """Enforce the ``requires`` and ``conflicts_with`` rules of the options
++    of a command after all parameters have been processed.
++
++    A parameter counts as provided if its value came from the command line,
++    an environment variable or an interactive prompt. Options are checked in
++    declaration order and the first violated rule is reported.
++    """
++    by_name = {param.name: param for param in params if param.name is not None}
++
++    def provided(name: str) -> bool:
++        return ctx.get_parameter_source(name) in _EXPLICIT_SOURCES
++
++    options = [param for param in params if isinstance(param, Option)]
++
++    for option in options:
++        for name in (*option.requires, *option.conflicts_with):
++            if name not in by_name:
++                raise TypeError(
++                    f"Option {option.name!r} references unknown parameter {name!r}."
++                )
++
++    for param in options:
++        if param.name is None or not provided(param.name):
++            continue
++
++        for name in param.requires:
++            if not provided(name):
++                raise UsageError(
++                    _("{option} cannot be used without {other}.").format(
++                        option=param.get_error_hint(ctx),
++                        other=by_name[name].get_error_hint(ctx),
++                    ),
++                    ctx=ctx,
++                )
++
++        for name in param.conflicts_with:
++            if provided(name):
++                raise UsageError(
++                    _("{option} cannot be used together with {other}.").format(
++                        option=param.get_error_hint(ctx),
++                        other=by_name[name].get_error_hint(ctx),
++                    ),
++                    ctx=ctx,
++                )
++
++
+ class Command:
+     """Commands are the basic building block of command line interfaces in
+     Click.  A basic command handles command line parsing and might dispatch
+@@ -1384,6 +1455,9 @@ class Command:
+             if value is UNSET:
+                 ctx.params[name] = None
+ 
++        if not ctx.resilient_parsing:
++            _check_option_relations(ctx, self.get_params(ctx))
++
+         if args and not ctx.allow_extra_args and not ctx.resilient_parsing:
+             ctx.fail(
+                 ngettext(
+@@ -2932,8 +3006,17 @@ class Option(Parameter):
+                                context.
+     :param help: the help string.
+     :param hidden: hide this option from help outputs.
++    :param requires: The name (or a sequence of names) of other parameters of
++        the same command that must also be provided whenever this option is
++        provided.
++    :param conflicts_with: The name (or a sequence of names) of other
++        parameters of the same command that must not be provided together
++        with this option.
+     :param attrs: Other command arguments described in :class:`Parameter`.
+ 
++    .. versionchanged:: 8.6
++        Added the ``requires`` and ``conflicts_with`` parameters.
++
+     .. versionchanged:: 8.4.0
+         Non-basic ``flag_value`` types (not ``str``, ``int``, ``float``, or
+         ``bool``) are passed through unchanged instead of being stringified.
+@@ -2999,6 +3082,8 @@ class Option(Parameter):
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        requires: str | cabc.Sequence[str] | None = None,
++        conflicts_with: str | cabc.Sequence[str] | None = None,
+         **attrs: t.Any,
+     ) -> None:
+         super().__init__(
+@@ -3053,6 +3138,10 @@ class Option(Parameter):
+         self.show_default = show_default
+         self.show_choices = show_choices
+         self.show_envvar = show_envvar
++        self.requires: tuple[str, ...] = _normalize_param_names(requires)
++        self.conflicts_with: tuple[str, ...] = _normalize_param_names(
++            conflicts_with
++        )
+ 
+         # Phase 5: validate. Raises on illegal kwarg combinations.
+         self._validate(prompt, deprecated)

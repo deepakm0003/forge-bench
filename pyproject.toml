@@ -1,0 +1,27 @@
+[project]
+name = "forgebench"
+version = "1.0.0"
+description = "ForgeBench: an automated, self-validating task factory that turns a real codebase into Harbor feature-development tasks."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = [
+    "click>=8.1",
+]
+
+[project.optional-dependencies]
+harbor = ["harbor==0.25.*"]
+llm = ["anthropic>=0.40", "openai>=1.50"]
+
+[project.scripts]
+forge = "forgebench.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["forgebench*"]
+
+[tool.setuptools.package-data]
+forgebench = ["verifier/*.py", "templates/*"]

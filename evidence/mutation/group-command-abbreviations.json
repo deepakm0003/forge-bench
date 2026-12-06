@@ -1,0 +1,309 @@
+{
+ "tests": [
+  "tests/test_forge_abbreviations.py"
+ ],
+ "files": [
+  "src/click/core.py"
+ ],
+ "control": {
+  "solution_passes": true,
+  "unparse_roundtrip_passes": true
+ },
+ "mutants": [
+  {
+   "id": 0,
+   "file": "src/click/core.py",
+   "line": 1746,
+   "operator": "CONST",
+   "description": "False->True",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_abbreviations.py::test_default_is_disabled",
+   "seconds": 0.56,
+   "source_line": "allow_abbreviations: bool = False,"
+  },
+  {
+   "id": 1,
+   "file": "src/click/core.py",
+   "line": 2113,
+   "operator": "COND",
+   "description": "negate condition",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_abbreviations.py::test_disabled_group_does_not_expand_prefixes",
+   "seconds": 0.54,
+   "source_line": "if cmd is None and self.allow_abbreviations and cmd_name:"
+  },
+  {
+   "id": 2,
+   "file": "src/click/core.py",
+   "line": 2113,
+   "operator": "BOOL",
+   "description": "And swap",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_abbreviations.py::test_disabled_group_does_not_expand_prefixes",
+   "seconds": 0.55,
+   "source_line": "if cmd is None and self.allow_abbreviations and cmd_name:"
+  },
+  {
+   "id": 3,
+   "file": "src/click/core.py",
+   "line": 2113,
+   "operator": "CMP",
+   "description": "Is->IsNot [0]",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_abbreviations.py::test_unique_prefix_resolves_to_full_name[l-list]",
+   "seconds": 0.56,
+   "source_line": "if cmd is None and self.allow_abbreviations and cmd_name:"
+  },
+  {
+   "id": 4,
+   "file": "src/click/core.py",
+   "line": 2116,
+   "operator": "COND",
+   "description": "negate condition",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_abbreviations.py::test_unique_prefix_resolves_to_full_name[l-list]",
+   "seconds": 0.57,
+   "source_line": "if len(matches) == 1:"
+  },
+  {
+   "id": 5,
+   "file": "src/click/core.py",
+   "line": 2116,
+   "operator": "CMP",
+   "description": "Eq->NotEq [0]",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_abbreviations.py::test_unique_prefix_resolves_to_full_name[l-list]",
+   "seconds": 0.59,
+   "source_line": "if len(matches) == 1:"
+  },
+  {
+   "id": 6,
+   "file": "src/click/core.py",
+   "line": 2116,
+   "operator": "CONST",
+   "description": "1->2",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_abbreviations.py::test_unique_prefix_resolves_to_full_name[l-list]",
+   "seconds": 0.63,
+   "source_line": "if len(matches) == 1:"
+  },
+  {
+   "id": 7,
+   "file": "src/click/core.py",
+   "line": 2117,
+   "operator": "CONST",
+   "description": "0->1",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_abbreviations.py::test_unique_prefix_resolves_to_full_name[l-list]",
+   "seconds": 0.59,
+   "source_line": "cmd_name = matches[0]"
+  },
+  {
+   "id": 8,
+   "file": "src/click/core.py",
+   "line": 2119,
+   "operator": "COND",
+   "description": "negate condition",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_abbreviations.py::test_ambiguous_prefix_is_a_usage_error[s-start,",
+   "seconds": 0.6,
+   "source_line": "elif len(matches) > 1 and not ctx.resilient_parsing:"
+  },
+  {
+   "id": 9,
+   "file": "src/click/core.py",
+   "line": 2119,
+   "operator": "BOOL",
+   "description": "And swap",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_abbreviations.py::test_no_match_keeps_no_such_command_error",
+   "seconds": 0.58,
+   "source_line": "elif len(matches) > 1 and not ctx.resilient_parsing:"
+  },
+  {
+   "id": 10,
+   "file": "src/click/core.py",
+   "line": 2119,
+   "operator": "CMP",
+   "description": "Gt->LtE [0]",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_abbreviations.py::test_ambiguous_prefix_is_a_usage_error[s-start,",
+   "seconds": 0.63,
+   "source_line": "elif len(matches) > 1 and not ctx.resilient_parsing:"
+  },
+  {
+   "id": 11,
+   "file": "src/click/core.py",
+   "line": 2119,
+   "operator": "CONST",
+   "description": "1->2",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_abbreviations.py::test_ambiguous_prefix_is_a_usage_error[sta-start,",
+   "seconds": 0.61,
+   "source_line": "elif len(matches) > 1 and not ctx.resilient_parsing:"
+  },
+  {
+   "id": 12,
+   "file": "src/click/core.py",
+   "line": 2119,
+   "operator": "NOT",
+   "description": "drop not",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_abbreviations.py::test_ambiguous_prefix_is_a_usage_error[s-start,",
+   "seconds": 0.66,
+   "source_line": "elif len(matches) > 1 and not ctx.resilient_parsing:"
+  },
+  {
+   "id": 13,
+   "file": "src/click/core.py",
+   "line": 2120,
+   "operator": "RAISE",
+   "description": "raise -> pass",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_abbreviations.py::test_ambiguous_prefix_is_a_usage_error[s-start,",
+   "seconds": 0.65,
+   "source_line": "raise UsageError("
+  },
+  {
+   "id": 14,
+   "file": "src/click/core.py",
+   "line": 2121,
+   "operator": "CONST",
+   "description": "'Ambiguous command {n'->''",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_abbreviations.py::test_ambiguous_prefix_is_a_usage_error[s-start,",
+   "seconds": 0.68,
+   "source_line": "_(\"Ambiguous command {name!r}. Could be: {matches}.\").format("
+  },
+  {
+   "id": 15,
+   "file": "src/click/core.py",
+   "line": 2122,
+   "operator": "CONST",
+   "description": "0->1",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_abbreviations.py::test_ambiguous_prefix_is_a_usage_error[s-start,",
+   "seconds": 0.65,
+   "source_line": "name=make_str(args[0]), matches=\", \".join(sorted(matches))"
+  },
+  {
+   "id": 16,
+   "file": "src/click/core.py",
+   "line": 2122,
+   "operator": "CONST",
+   "description": "', '->''",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_abbreviations.py::test_ambiguous_prefix_is_a_usage_error[s-start,",
+   "seconds": 0.63,
+   "source_line": "name=make_str(args[0]), matches=\", \".join(sorted(matches))"
+  },
+  {
+   "id": 17,
+   "file": "src/click/core.py",
+   "line": 2152,
+   "operator": "COND",
+   "description": "negate condition",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_abbreviations.py::test_unique_prefix_resolves_to_full_name[l-list]",
+   "seconds": 0.66,
+   "source_line": "if cmd is None or cmd.hidden:"
+  },
+  {
+   "id": 18,
+   "file": "src/click/core.py",
+   "line": 2152,
+   "operator": "BOOL",
+   "description": "Or swap",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_abbreviations.py::test_ambiguous_prefix_is_a_usage_error[s-start,",
+   "seconds": 0.63,
+   "source_line": "if cmd is None or cmd.hidden:"
+  },
+  {
+   "id": 19,
+   "file": "src/click/core.py",
+   "line": 2152,
+   "operator": "CMP",
+   "description": "Is->IsNot [0]",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_abbreviations.py::test_unique_prefix_resolves_to_full_name[l-list]",
+   "seconds": 0.65,
+   "source_line": "if cmd is None or cmd.hidden:"
+  },
+  {
+   "id": 20,
+   "file": "src/click/core.py",
+   "line": 2153,
+   "operator": "LOOP",
+   "description": "continue->break",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_abbreviations.py::test_unique_prefix_resolves_to_full_name[star-start]",
+   "seconds": 0.65,
+   "source_line": "continue"
+  },
+  {
+   "id": 21,
+   "file": "src/click/core.py",
+   "line": 2155,
+   "operator": "COND",
+   "description": "negate condition",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_abbreviations.py::test_unique_prefix_resolves_to_full_name[l-list]",
+   "seconds": 0.71,
+   "source_line": "candidate = normalize(name) if normalize is not None else name"
+  },
+  {
+   "id": 22,
+   "file": "src/click/core.py",
+   "line": 2155,
+   "operator": "CMP",
+   "description": "IsNot->Is [0]",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_abbreviations.py::test_unique_prefix_resolves_to_full_name[l-list]",
+   "seconds": 0.62,
+   "source_line": "candidate = normalize(name) if normalize is not None else name"
+  },
+  {
+   "id": 23,
+   "file": "src/click/core.py",
+   "line": 2157,
+   "operator": "COND",
+   "description": "negate condition",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_abbreviations.py::test_unique_prefix_resolves_to_full_name[l-list]",
+   "seconds": 0.75,
+   "source_line": "if candidate.startswith(prefix):"
+  },
+  {
+   "id": 24,
+   "file": "src/click/core.py",
+   "line": 2158,
+   "operator": "CALL",
+   "description": "drop call statement",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_abbreviations.py::test_unique_prefix_resolves_to_full_name[l-list]",
+   "seconds": 0.67,
+   "source_line": "matches.append(name)"
+  },
+  {
+   "id": 25,
+   "file": "src/click/core.py",
+   "line": 2160,
+   "operator": "RET",
+   "description": "return None",
+   "outcome": "killed",
+   "killed_by": "tests/test_forge_abbreviations.py::test_unique_prefix_resolves_to_full_name[l-list]",
+   "seconds": 0.62,
+   "source_line": "return matches"
+  }
+ ],
+ "total_sites": 26,
+ "summary": {
+  "mutants": 26,
+  "killed": 26,
+  "survived": 0,
+  "score": 1.0
+ },
+ "task_id": "group-command-abbreviations",
+ "seconds": 20.6
+}
