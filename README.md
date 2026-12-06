@@ -1,65 +1,171 @@
-# ForgeBench
+<div align="center">
 
-[![CI](https://github.com/deepakm0003/forge-bench/actions/workflows/ci.yml/badge.svg)](https://github.com/deepakm0003/forge-bench/actions/workflows/ci.yml) ![Harbor](https://img.shields.io/badge/harbor-0.25-blue) ![License](https://img.shields.io/badge/license-MIT-green)
+# ⚒️ ForgeBench
 
-**A self-validating coding task factory for Harbor.**
-ForgeBench reads a real repository and produces realistic feature-development
-tasks for evaluating AI coding agents. Each task comes with a requirement
-document, a reference implementation, hidden tests and a Harbor 0.25 package.
-No task is published until it passes a series of automated gates, and every
-claim about it is backed by evidence you can rerun.
+### A self-validating coding task factory for Harbor
 
-> Innodata AI Hackathon 2026 · Track 1 (Coding Task Factory) · repository: **pallets/click**
-> @ `cf19179e8e2fd54c601378cec9e0d21bb12b6fb1` (release tag `8.5.1`, where all 2434 existing tests pass)
+[![CI](https://github.com/deepakm0003/forge-bench/actions/workflows/ci.yml/badge.svg)](https://github.com/deepakm0003/forge-bench/actions/workflows/ci.yml)
+![Harbor](https://img.shields.io/badge/harbor-0.25-3b5bdb)
+![Python](https://img.shields.io/badge/python-3.11%2B-3776ab)
+![Tasks](https://img.shields.io/badge/tasks-5%2F5%20harbor--valid-14804a)
+![Mutation](https://img.shields.io/badge/mutation%20score-0.99-14804a)
+![License](https://img.shields.io/badge/license-MIT-green)
 
-| | |
-|---|---|
-| Tasks shipped | 5 feature tasks in 5 different subsystems ([`tasks/`](tasks)) |
-| Harbor matrix | every task: **nop = 0.0**, **oracle = 1.0** ([`evidence/REPORT.md`](evidence/REPORT.md)) |
-| Hidden tests | 128 fail-to-pass tests · 2434 pass-to-pass regression tests per task, derived empirically |
-| Test strength | mutation score **0.99 mean** (4 tasks at 1.00) over the code the solution adds |
-| Variation | minimum pairwise combined distance 0.80, mean 0.90 (code, behaviour and text signals) |
-| Dashboard | [`evidence/dashboard.html`](evidence/dashboard.html), one self-contained page with every metric |
-| Third-party agent | `gemini-cli` ran through Harbor on our package and was graded end to end ([`evidence/agent_results.json`](evidence/agent_results.json)) |
+**Innodata AI Hackathon 2026 · Track 1: Coding Task Factory · target repository `pallets/click`**
 
-## Why it is different
+[Dashboard](evidence/dashboard.html) · [Report](evidence/REPORT.md) · [Technical document](docs/TECHNICAL.md) · [Tasks](tasks)
 
-Most task generators stop at "the oracle passes". ForgeBench treats each task
-as a claim to be proven, and puts every candidate through these gates:
+</div>
 
-1. **Contract first.** `instruction.md` is written before the code and fixes
-   the exact API, the ordering rules and the error-message formats. The hidden
-   tests check exactly that contract.
-2. **Empirical test lists.** `fail_to_pass` and `pass_to_pass` are never
-   written by hand. The probe runs the full suite twice on the base commit and
-   twice with the solution, inside the task's own Docker image, then classifies
-   each test from what it observed. Flaky tests are filtered out, and
-   regressions or non-discriminating tests reject the task.
-3. **Official Harbor matrix.** `harbor run -a nop` must give 0.0 and
-   `-a oracle` must give 1.0, using the commands from the hackathon guide.
-4. **Mutation testing.** Only the lines the reference solution adds are
-   mutated with AST operators. If a broken implementation passes the hidden
-   tests, the tests get hardened (see [`evidence/generation_log.md`](evidence/generation_log.md)).
-   Two control runs check the mutation harness itself: the solution must pass,
-   and an `ast.unparse` round-trip must not change the result.
-5. **Static quality gates.** Every new identifier the tests use must appear
-   in the instruction. The instruction must not leak solution code. Tests may
-   not sleep, use randomness or touch the network. Imports must follow click's
-   import policy. Harbor's own `harbor lint` is run too.
-6. **Diversity gate.** Each candidate is measured against the accepted tasks
-   on code footprint, the API its tests exercise and instruction text, and is
-   rejected if it is too close to one of them.
-7. **LLM clarity review.** A separate reviewer model sees only the
-   instruction and the hidden tests, never the solution. It flags any test
-   that a faithful implementation could still fail (`forge review`), which
-   automates the "SWE-bench Verified" annotation step.
-8. **Anti-tamper verifier.** Before grading, `tests/test.sh` restores the
-   repository's own `tests/` and `pyproject.toml` to the base commit, so an
-   agent cannot pass by editing the regression suite.
+---
 
-## Quick start
+ForgeBench reads a real repository and produces **feature-development tasks** for
+evaluating AI coding agents. Each task includes a requirement document, a
+reference implementation, hidden tests and a ready-to-run **Harbor 0.25**
+package. Nothing ships on trust. Every task is **proven** by execution, by
+mutation testing and by an independent clarity review, and all of that
+evidence is committed and can be rerun with one command.
 
-Requirements: Python ≥ 3.11, Git, Docker (running) and the Harbor CLI 0.25.x.
+## 📊 Results at a glance
+
+<div align="center">
+
+| ✅ Harbor matrix | 🧪 Hidden tests | 🛡️ Regression guard | 🧬 Mutation score | 🔀 Task variation |
+|:---:|:---:|:---:|:---:|:---:|
+| **5 / 5**<br><sub>nop = 0.0 · oracle = 1.0</sub> | **128**<br><sub>fail-to-pass</sub> | **2,434**<br><sub>pass-to-pass per task</sub> | **0.99**<br><sub>4 of 5 tasks at 1.00</sub> | **0.90**<br><sub>mean pairwise distance</sub> |
+
+</div>
+
+> Base commit `cf19179e8e2fd54c601378cec9e0d21bb12b6fb1` (click release `8.5.1`).
+> All 2,434 existing tests pass there, inside the task's own Docker image.
+> Open [`evidence/dashboard.html`](evidence/dashboard.html) for the visual report.
+
+## 🏗️ Architecture
+
+```mermaid
+flowchart LR
+    R[("pallets/click<br/>@ base_commit")]:::repo
+
+    subgraph G["① Generate · model-driven"]
+        direction TB
+        M["Mine<br/><sub>AST surface map<br/>65 extension points</sub>"]
+        P["Plan<br/><sub>novelty filter +<br/>max-min diversity</sub>"]
+        A["Author<br/><sub>instruction → patch → tests<br/>contract-first</sub>"]
+        M --> P --> A
+    end
+
+    S[["specs/&lt;id&gt;/<br/><sub>instruction · patch · tests</sub>"]]:::spec
+
+    subgraph V["② Prove · deterministic"]
+        direction TB
+        PR["Probe<br/><sub>full suite ×2 base<br/>×2 solution · Docker</sub>"]
+        Q["Static gates<br/><sub>alignment · leakage<br/>determinism · scope</sub>"]
+        CR["Clarity review<br/><sub>independent LLM judge</sub>"]
+        MU["Mutation<br/><sub>AST mutants on<br/>added lines</sub>"]
+        D["Diversity<br/><sub>code · behaviour · text</sub>"]
+        PR --> Q --> CR --> MU --> D
+    end
+
+    subgraph SH["③ Ship"]
+        direction TB
+        PK["Harbor package<br/><sub>task.toml · Dockerfile<br/>solution · tests</sub>"]
+        H["Harbor matrix<br/><sub>nop 0.0 · oracle 1.0</sub>"]
+        E["Evidence<br/><sub>REPORT · JSON · dashboard</sub>"]
+        PK --> H --> E
+    end
+
+    R --> M
+    A --> S --> PR
+    D --> PK
+    PR -. findings .-> A
+    Q -. findings .-> A
+    MU -. survivors .-> A
+
+    classDef repo fill:#1b2a6b,color:#fff,stroke:#1b2a6b
+    classDef spec fill:#fff4e6,stroke:#e8590c,color:#7a2e00
+    style G fill:#eef2ff,stroke:#3b5bdb
+    style V fill:#e6fcf5,stroke:#0c8599
+    style SH fill:#f3f0ff,stroke:#7048e8
+```
+
+The **spec** is the hand-off between the two halves. Generation needs a model,
+but everything after the spec is deterministic. That means `forge validate`
+reproduces every number in this README **without any model access**.
+
+### Inside the verifier (what Harbor runs for each trial)
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant H as Harbor
+    participant C as Task container
+    participant T as tests/test.sh
+    participant G as grade.py
+    H->>C: build image (python:3.12, depth-1 fetch of base_commit)
+    H->>C: agent works on /app (nop, oracle or any agent)
+    H->>T: copy hidden tests, run verifier
+    T->>C: git checkout base -- tests/ pyproject.toml (anti-tamper)
+    T->>C: pytest full suite + hidden feature tests (node-id reporter)
+    T->>G: report.json + fail_to_pass.json + pass_to_pass.json
+    G-->>H: reward.txt = 0 if any P2P breaks, else F2P pass share
+```
+
+### How a candidate task earns its place
+
+```mermaid
+flowchart TD
+    C([candidate from planner]) --> I[write instruction.md: exact API + messages]
+    I --> S[reference patch] --> T[hidden tests]
+    T --> P{"probe: fails on base,<br/>passes with patch,<br/>no regressions?"}
+    P -- no --> F[findings → repair] --> S
+    P -- yes --> Q{"static gates +<br/>clarity review?"}
+    Q -- no --> F
+    Q -- yes --> M{"mutation score<br/>≥ 0.8?"}
+    M -- no --> HD["harden tests<br/>against survivors"] --> P
+    M -- yes --> D{"distinct from<br/>accepted tasks?"}
+    D -- no --> X([discarded])
+    D -- yes --> OK([✅ accepted → Harbor package])
+    style OK fill:#e3f5ea,stroke:#14804a
+```
+
+## 🧩 The five tasks
+
+| Task | Kind of change | Where in click | F2P | Mutation |
+|------|----------------|----------------|----:|:-------:|
+| [`duration-param-type`](tasks/duration-param-type/instruction.md) | **New type**: `click.Duration` parses `1h30m`, `500ms`, `2d` into `timedelta`, with inclusive bounds | `types.ParamType` family | 46 | 0.96 |
+| [`option-dependency-rules`](tasks/option-dependency-rules/instruction.md) | **Validation**: `Option(requires=…, conflicts_with=…)`, aware of `ParameterSource` (env and prompt count, defaults don't) | `Command.parse_args` | 21 | 1.00 |
+| [`group-command-abbreviations`](tasks/group-command-abbreviations/instruction.md) | **Dispatch**: `Group(allow_abbreviations=True)`; unique prefixes resolve, ambiguous ones list candidates | `Group.resolve_command` | 25 | 1.00 |
+| [`response-file-arguments`](tasks/response-file-arguments/instruction.md) | **Input preprocessing**: `@file` expansion with nesting, `@@` escapes, `--` terminator, cycle detection | `Context` + `make_context` | 23 | 1.00 |
+| [`help-command-sections`](tasks/help-command-sections/instruction.md) | **Help rendering**: `Command(help_section=…)`, `Group(section_order=…)` | `Group.format_commands` | 13 | 1.00 |
+
+Five categories in five subsystems, and a minimum pairwise distance of 0.80.
+Each folder follows the Harbor layout:
+
+```
+tasks/<id>/
+├── instruction.md          requirement document given to the agent
+├── task.toml               [metadata] base_commit = 40-char SHA, timeouts, resources
+├── environment/Dockerfile  python:3.12-slim + click @ base_commit (no tests baked in)
+├── solution/               solve.sh + solution.patch (the oracle)
+└── tests/                  test.sh · fail_to_pass.json · pass_to_pass.json · hidden tests · grader
+```
+
+## 🛡️ Why the tasks can be trusted
+
+| Gate | What it guarantees |
+|------|--------------------|
+| **Contract first** | `instruction.md` is written before the code and fixes the exact API, the ordering rules and the error messages. The tests check that contract and nothing else. |
+| **Empirical F2P / P2P** | Test lists are never hand-written. Four full-suite runs in the task image classify every test, and flaky tests are removed automatically. |
+| **Official Harbor matrix** | `harbor run -a nop` gives **0.0** and `-a oracle` gives **1.0** for every task, using the hackathon guide's exact commands. |
+| **Mutation testing** | 10 AST operators mutate only the lines the solution adds. Two control runs show that each kill comes from the mutation, not the harness. |
+| **Static gates** | Every new identifier the tests use appears in the instruction. There is no solution leakage. Tests are deterministic and offline. Imports follow click's own policy. |
+| **Clarity review** | An independent reviewer model sees only the instruction and the tests, and flags anything a faithful implementation could fail. This automates the "SWE-bench Verified" annotation step. |
+| **Diversity** | Three distance signals (code footprint, exercised API, instruction text) reject near-duplicates. |
+| **Anti-tamper verifier** | The repository's own `tests/` and `pyproject.toml` are restored to the base commit before grading, so editing the suite earns nothing. |
+
+## 🚀 Quick start
+
+Requirements: Python ≥ 3.11, Git, Docker (running), Harbor CLI 0.25.x.
 
 ```bash
 git clone https://github.com/deepakm0003/forge-bench && cd forge-bench
@@ -69,19 +175,18 @@ forge doctor                     # checks python / git / docker / harbor
 forge validate                   # full deterministic pipeline, ~10 min
 ```
 
-`forge validate` runs these stages and writes everything to `evidence/`:
+| Stage | Command | Output |
+|-------|---------|--------|
+| probe | `forge probe` | empirical fail_to_pass / pass_to_pass (2 runs per side, in Docker) |
+| quality | `forge quality` | static gates |
+| package | `forge package` | Harbor packages → `tasks/<id>/` |
+| harbor | `forge harbor` | `harbor run -a nop / -a oracle` per task |
+| mutate | `forge mutate` | mutation reports → `evidence/mutation/` |
+| review | `forge review` | clarity review → `evidence/review/` (needs a model) |
+| diversity | `forge diversity` | pairwise variation metrics |
+| report | `forge report` | `REPORT.md`, `summary.json`, **`dashboard.html`** |
 
-```
-probe      empirical fail_to_pass / pass_to_pass in Docker (2 runs per side)
-quality    static gates
-package    Harbor packages -> tasks/<id>/
-harbor     harbor run -a nop / -a oracle for every task (expects 0.0 / 1.0)
-mutate     mutation testing of hidden tests
-diversity  pairwise variation metrics
-report     evidence/REPORT.md + summary.json + dashboard.html (visual summary)
-```
-
-Validate a single task by hand with the official commands:
+Validate one task by hand with the official commands:
 
 ```bash
 harbor run -p tasks/duration-param-type -a nop    -k 1 -o jobs --no-delete -y   # reward 0.0
@@ -90,7 +195,7 @@ harbor run -p tasks/duration-param-type -a oracle -k 1 -o jobs --no-delete -y   
 
 ### Generating new tasks
 
-Put credentials in a git-ignored `.env` file in the repo root (loaded automatically), e.g. for Gemini:
+Put credentials in a git-ignored `.env` in the repo root (loaded automatically):
 
 ```
 FORGE_BACKEND=openai
@@ -100,19 +205,17 @@ FORGE_MODEL=gemini-3.5-flash
 ```
 
 ```bash
-export ANTHROPIC_API_KEY=...                      # or use .env as above
 forge mine                                        # feature surface map -> evidence/surface.json
-forge generate -n 5 --backend anthropic           # plan -> author -> repair -> gates -> specs/
+forge generate -n 5                               # plan -> author -> repair -> gates -> specs/
 forge validate                                    # package + prove the new specs
 ```
 
-Supported backends: `anthropic`, `openai` (any OpenAI-compatible endpoint:
-OpenAI, Gemini, OpenRouter, vLLM, Ollama), `claude-code` (headless Claude Code,
-which can edit the worktree itself), and `replay` (cache only, so a previous
-generation run reproduces exactly). Every model call is cached in
-`.work/llm-cache/`.
+Backends: `anthropic`, `openai` (any OpenAI-compatible endpoint: OpenAI,
+Gemini, OpenRouter, vLLM, Ollama), `claude-code` (headless Claude Code editing
+the worktree itself) and `replay` (cache only, so a previous run reproduces
+exactly). Every model call is cached in `.work/llm-cache/`.
 
-### Running in a container (standardised judge environment)
+### Standardised judge environment
 
 ```bash
 docker build -t forgebench .
@@ -120,52 +223,39 @@ docker run --rm -v /var/run/docker.sock:/var/run/docker.sock \
   -v "$PWD:$PWD" -w "$PWD" forgebench validate
 ```
 
-The repository is mounted at the same absolute path, so the sandbox can
-bind-mount staging folders through the host Docker daemon.
-
-## The five tasks
-
-| Task | Kind of change | Where in click | F2P tests |
-|------|----------------|----------------|----------:|
-| [`duration-param-type`](tasks/duration-param-type/instruction.md) | **new type**: `click.Duration` parses `1h30m`, `500ms`, `2d` into `timedelta`, with inclusive bounds | `types.ParamType` family | 46 |
-| [`option-dependency-rules`](tasks/option-dependency-rules/instruction.md) | **validation rule**: `Option(requires=…, conflicts_with=…)` using `ParameterSource` (env and prompt count, defaults don't) | `Command.parse_args` post-processing | 21 |
-| [`group-command-abbreviations`](tasks/group-command-abbreviations/instruction.md) | **dispatch**: `Group(allow_abbreviations=True)`, unique prefixes resolve, ambiguous ones list candidates | `Group.resolve_command` | 25 |
-| [`response-file-arguments`](tasks/response-file-arguments/instruction.md) | **input preprocessing**: `@file` expansion with nesting, `@@` escapes, `--` terminator, cycle detection | `Context` + `Command.make_context` | 23 |
-| [`help-command-sections`](tasks/help-command-sections/instruction.md) | **help output**: `Command(help_section=…)`, `Group(section_order=…)` | `Group.format_commands` | 13 |
-
-Each folder follows the Harbor layout: `instruction.md`, `task.toml` (with
-`[metadata] base_commit`), `environment/Dockerfile`, `solution/`
-(`solve.sh` + `solution.patch`) and `tests/` (`test.sh`, `fail_to_pass.json`,
-`pass_to_pass.json`, the hidden feature tests and the grading harness).
-
-## Repository layout
+## 📁 Repository layout
 
 ```
-forgebench/            the pipeline (python package, `forge` CLI)
-  surface.py           AST mining -> feature surface map + ranked extension points
-  generate/            planner, author agent, repair/harden loops, LLM backends, edit protocol
-  probe.py             empirical F2P/P2P classification in Docker
-  quality.py           static gates          diversity.py   variation metrics
-  package.py           Harbor emitter        harbor_runner.py  nop/oracle matrix
-  mutation.py, container/mutate.py           mutation testing
-  verifier/            forge_report.py (pytest plugin) + grade.py (reward rules)
-specs/                 generated task specs (source of truth for packaging)
-tasks/                 Harbor task packages (sample outputs)
-evidence/              REPORT.md, summary.json, harbor logs, mutation reports, generation log
-docs/TECHNICAL.md      design decisions, assumptions, models and tools used
-tests/                 unit tests for ForgeBench itself
+forgebench/              the pipeline (python package, `forge` CLI)
+├── surface.py           AST mining → feature surface map + ranked extension points
+├── generate/            planner, author agent, repair/harden loops, LLM backends, edit protocol
+├── probe.py             empirical F2P/P2P classification in Docker
+├── quality.py           static gates
+├── review.py            independent LLM clarity review
+├── mutation.py          mutation testing driver (container/mutate.py runs in the sandbox)
+├── diversity.py         three-signal variation metrics
+├── package.py           Harbor 0.25 emitter
+├── harbor_runner.py     nop / oracle matrix
+├── dashboard.py         evidence/dashboard.html
+└── verifier/            forge_report.py (pytest plugin) + grade.py (reward rules)
+specs/                   task specs (source of truth for packaging)
+tasks/                   Harbor task packages (sample outputs)
+evidence/                dashboard, REPORT.md, summary.json, harbor logs, mutation reports
+docs/TECHNICAL.md        design decisions, assumptions, models and tools used
+tests/                   unit tests for ForgeBench itself
 ```
 
-## Tools and models declared
+## 🔧 Tools and models
 
 - **Harbor 0.25.0** (task format, nop/oracle agents, `harbor lint`), **Docker**, **pytest 8.4.1**.
-- **Claude Opus 5.5** (`claude-opus-5-5`), used through Claude Code, served
-  as the generator model for the five shipped specs (planner and author
-  stages). It also helped build this codebase.
-- **Gemini 3.5 Flash** (OpenAI-compatible endpoint) for live generation
-  runs, the clarity reviewer and the `gemini-cli` agent run.
-- No other models. Deterministic stages use only the Python standard library
-  plus Click.
+- **Claude Opus 5.5** (`claude-opus-5-5`), via Claude Code, was the generator model for the
+  five shipped specs (planner and author stages). It also helped build this codebase.
+- **Gemini 3.5 Flash** (OpenAI-compatible endpoint) for live pipeline runs and the clarity reviewer.
+- Deterministic stages use only the Python standard library plus Click.
 
-See [`docs/TECHNICAL.md`](docs/TECHNICAL.md) for design decisions, and
+See [`docs/TECHNICAL.md`](docs/TECHNICAL.md) for design decisions and
 [`evidence/REPORT.md`](evidence/REPORT.md) for the numbers.
+
+## License
+
+MIT, see [LICENSE](LICENSE). The target repository, click, is BSD-3-Clause.
