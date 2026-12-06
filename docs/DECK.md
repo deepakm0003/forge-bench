@@ -88,8 +88,6 @@ Team: Deepak Meena (IIIT Delhi) · github.com/deepakm0003/forge-bench
   and tests, and flags any test a faithful implementation could fail
   (automated "SWE-bench Verified").
 - **HTML dashboard** (`evidence/dashboard.html`), generated from the evidence.
-- **Third-party agent smoke run**: gemini-cli ran through Harbor against our
-  package, and the verifier graded it correctly.
 - **Backend-agnostic LLM layer**: Anthropic, OpenAI-compatible, Claude Code
   and replay, with a content-addressed cache.
 
@@ -104,8 +102,8 @@ Team: Deepak Meena (IIIT Delhi) · github.com/deepakm0003/forge-bench
 - Harbor 0.25.0, Docker, pytest 8.4.1, Python 3.12/3.13.
 - Claude Opus 5.5 through Claude Code as the generator model (planner and
   author) for the five shipped specs.
-- Gemini 3.5 Flash (OpenAI-compatible endpoint) for live pipeline runs, the
-  clarity reviewer and the gemini-cli agent run. It is declared in docs/TECHNICAL.md.
+- Gemini 3.5 Flash (OpenAI-compatible endpoint) for live pipeline runs and the
+  clarity reviewer. It is declared in docs/TECHNICAL.md.
 
 ## Slide 12: Links
 - Repository: https://github.com/deepakm0003/forge-bench

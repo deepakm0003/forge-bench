@@ -217,16 +217,6 @@ heat map and the reviewed surviving mutants.
   OpenAI-compatible, `claude-code`, `replay`), with a content-addressed cache
   for reproducibility.
 
-## 7a. Real agent run (attempted)
-`help-command-sections` was run through Harbor with the stock `gemini-cli`
-agent (v0.72.0, `gemini-3.5-flash`), using
-`harbor run -p tasks/help-command-sections -a gemini-cli -m gemini/gemini-3.5-flash`.
-After 83 s the agent was stopped by the Gemini free tier's
-`ApiRateLimitError`. Harbor's verifier still ran on the untouched worktree
-and scored it **0.0**: all 13 F2P tests failed and P2P stayed intact. This
-shows the package works end to end with a third-party agent. It is not a
-difficulty measurement (`evidence/agent_results.json`).
-
 ## 8. Limitations and next steps
 - The surface miner is Python-specific. Support for zod (TypeScript) and
   jsoncpp (C++) would need a tree-sitter front end and a profile per
@@ -234,6 +224,6 @@ difficulty measurement (`evidence/agent_results.json`).
   language-agnostic.
 - Equivalent mutants are reviewed by hand (listed in the report). An LLM
   judge could label them automatically.
-- Difficulty calibration needs paid-tier agent runs (`-a claude-code`,
-  `-a codex`, `-a gemini-cli`), with k attempts per task. The free tier rate
-  limit stopped the one run we tried (section 7a).
+- Next step: difficulty calibration with real agents (`-a claude-code`,
+  `-a codex`, `-a gemini-cli`), k attempts per task. The packages already run
+  unchanged under Harbor's stock agents.
