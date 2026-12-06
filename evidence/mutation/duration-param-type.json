@@ -19,7 +19,7 @@
    "description": "'duration'->''",
    "outcome": "killed",
    "killed_by": "tests/test_forge_duration.py::test_exported_from_package_and_types_module",
-   "seconds": 0.56,
+   "seconds": 0.77,
    "source_line": "name = \"duration\""
   },
   {
@@ -30,7 +30,7 @@
    "description": "'(\\\\d+(?:\\\\.\\\\d+)?)'->''",
    "outcome": "killed",
    "killed_by": "tests/test_forge_duration.py::test_component_strings[90s-expected0]",
-   "seconds": 0.55,
+   "seconds": 0.69,
    "source_line": "_NUMBER = r\"(\\d+(?:\\.\\d+)?)\""
   },
   {
@@ -41,7 +41,7 @@
    "description": "'^\\\\s*(?:'->''",
    "outcome": "killed",
    "killed_by": "error",
-   "seconds": 0.54,
+   "seconds": 0.65,
    "source_line": "r\"^\\s*\""
   },
   {
@@ -52,7 +52,7 @@
    "description": "'w\\\\s*)?(?:'->''",
    "outcome": "killed",
    "killed_by": "tests/test_forge_duration.py::test_component_strings[2d-expected2]",
-   "seconds": 0.58,
+   "seconds": 0.72,
    "source_line": "rf\"(?:{_NUMBER}w\\s*)?\""
   },
   {
@@ -63,7 +63,7 @@
    "description": "'d\\\\s*)?(?:'->''",
    "outcome": "killed",
    "killed_by": "tests/test_forge_duration.py::test_component_strings[1h30m-expected1]",
-   "seconds": 0.58,
+   "seconds": 0.7,
    "source_line": "rf\"(?:{_NUMBER}d\\s*)?\""
   },
   {
@@ -74,7 +74,7 @@
    "description": "'h\\\\s*)?(?:'->''",
    "outcome": "killed",
    "killed_by": "tests/test_forge_duration.py::test_component_strings[1h30m-expected1]",
-   "seconds": 0.6,
+   "seconds": 0.71,
    "source_line": "rf\"(?:{_NUMBER}h\\s*)?\""
   },
   {
@@ -85,7 +85,7 @@
    "description": "'m(?!s)\\\\s*)?(?:'->''",
    "outcome": "killed",
    "killed_by": "tests/test_forge_duration.py::test_component_strings[90s-expected0]",
-   "seconds": 0.6,
+   "seconds": 0.68,
    "source_line": "rf\"(?:{_NUMBER}m(?!s)\\s*)?\""
   },
   {
@@ -96,7 +96,7 @@
    "description": "'s\\\\s*)?(?:'->''",
    "outcome": "killed",
    "killed_by": "tests/test_forge_duration.py::test_component_strings[90s-expected0]",
-   "seconds": 0.62,
+   "seconds": 0.72,
    "source_line": "rf\"(?:{_NUMBER}s\\s*)?\""
   },
   {
@@ -107,7 +107,7 @@
    "description": "'ms\\\\s*)?$'->''",
    "outcome": "killed",
    "killed_by": "error",
-   "seconds": 0.62,
+   "seconds": 0.67,
    "source_line": "rf\"(?:{_NUMBER}ms\\s*)?\""
   },
   {
@@ -118,7 +118,7 @@
    "description": "'^\\\\s*'->''",
    "outcome": "killed",
    "killed_by": "tests/test_forge_duration.py::test_plain_numbers_are_seconds[",
-   "seconds": 0.6,
+   "seconds": 0.68,
    "source_line": "_PLAIN_SECONDS = re.compile(rf\"^\\s*{_NUMBER}\\s*$\")"
   },
   {
@@ -129,7 +129,7 @@
    "description": "'\\\\s*$'->''",
    "outcome": "killed",
    "killed_by": "tests/test_forge_duration.py::test_component_strings[1h30m-expected1]",
-   "seconds": 0.58,
+   "seconds": 0.68,
    "source_line": "_PLAIN_SECONDS = re.compile(rf\"^\\s*{_NUMBER}\\s*$\")"
   },
   {
@@ -140,7 +140,7 @@
    "description": "'weeks'->''",
    "outcome": "killed",
    "killed_by": "tests/test_forge_duration.py::test_component_strings[1w-expected3]",
-   "seconds": 0.62,
+   "seconds": 0.74,
    "source_line": "_UNIT_KWARGS = (\"weeks\", \"days\", \"hours\", \"minutes\", \"seconds\", \"milliseconds\")"
   },
   {
@@ -151,7 +151,7 @@
    "description": "'days'->''",
    "outcome": "killed",
    "killed_by": "tests/test_forge_duration.py::test_component_strings[2d-expected2]",
-   "seconds": 0.61,
+   "seconds": 0.72,
    "source_line": "_UNIT_KWARGS = (\"weeks\", \"days\", \"hours\", \"minutes\", \"seconds\", \"milliseconds\")"
   },
   {
@@ -162,7 +162,7 @@
    "description": "'hours'->''",
    "outcome": "killed",
    "killed_by": "tests/test_forge_duration.py::test_component_strings[1h30m-expected1]",
-   "seconds": 0.65,
+   "seconds": 0.8,
    "source_line": "_UNIT_KWARGS = (\"weeks\", \"days\", \"hours\", \"minutes\", \"seconds\", \"milliseconds\")"
   },
   {
@@ -173,7 +173,7 @@
    "description": "'minutes'->''",
    "outcome": "killed",
    "killed_by": "tests/test_forge_duration.py::test_component_strings[1h30m-expected1]",
-   "seconds": 0.67,
+   "seconds": 0.78,
    "source_line": "_UNIT_KWARGS = (\"weeks\", \"days\", \"hours\", \"minutes\", \"seconds\", \"milliseconds\")"
   },
   {
@@ -184,7 +184,7 @@
    "description": "'seconds'->''",
    "outcome": "killed",
    "killed_by": "tests/test_forge_duration.py::test_component_strings[90s-expected0]",
-   "seconds": 0.63,
+   "seconds": 0.71,
    "source_line": "_UNIT_KWARGS = (\"weeks\", \"days\", \"hours\", \"minutes\", \"seconds\", \"milliseconds\")"
   },
   {
@@ -195,7 +195,7 @@
    "description": "'milliseconds'->''",
    "outcome": "killed",
    "killed_by": "tests/test_forge_duration.py::test_component_strings[500ms-expected4]",
-   "seconds": 0.7,
+   "seconds": 0.71,
    "source_line": "_UNIT_KWARGS = (\"weeks\", \"days\", \"hours\", \"minutes\", \"seconds\", \"milliseconds\")"
   },
   {
@@ -206,7 +206,7 @@
    "description": "negate condition",
    "outcome": "killed",
    "killed_by": "tests/test_forge_duration.py::test_component_strings[90s-expected0]",
-   "seconds": 0.65,
+   "seconds": 0.68,
    "source_line": "if min is not None and max is not None and min > max:"
   },
   {
@@ -217,7 +217,7 @@
    "description": "And swap",
    "outcome": "killed",
    "killed_by": "tests/test_forge_duration.py::test_component_strings[90s-expected0]",
-   "seconds": 0.65,
+   "seconds": 0.72,
    "source_line": "if min is not None and max is not None and min > max:"
   },
   {
@@ -228,7 +228,7 @@
    "description": "IsNot->Is [0]",
    "outcome": "killed",
    "killed_by": "tests/test_forge_duration.py::test_maximum_bound",
-   "seconds": 0.69,
+   "seconds": 0.73,
    "source_line": "if min is not None and max is not None and min > max:"
   },
   {
@@ -239,7 +239,7 @@
    "description": "IsNot->Is [0]",
    "outcome": "killed",
    "killed_by": "tests/test_forge_duration.py::test_minimum_bound",
-   "seconds": 0.68,
+   "seconds": 0.9,
    "source_line": "if min is not None and max is not None and min > max:"
   },
   {
@@ -250,7 +250,7 @@
    "description": "Gt->LtE [0]",
    "outcome": "killed",
    "killed_by": "tests/test_forge_duration.py::test_bounds_apply_to_timedelta_values",
-   "seconds": 0.72,
+   "seconds": 0.71,
    "source_line": "if min is not None and max is not None and min > max:"
   },
   {
@@ -272,7 +272,7 @@
    "description": "\"'min' must not be gr\"->''",
    "outcome": "survived",
    "killed_by": "",
-   "seconds": 0.65,
+   "seconds": 0.73,
    "source_line": "raise ValueError(\"'min' must not be greater than 'max'.\")"
   },
   {
@@ -283,7 +283,7 @@
    "description": "'min'->''",
    "outcome": "killed",
    "killed_by": "tests/test_forge_duration.py::test_info_dict",
-   "seconds": 0.74,
+   "seconds": 0.72,
    "source_line": "info_dict[\"min\"] = None if self.min is None else self.min.total_seconds()"
   },
   {
@@ -294,7 +294,7 @@
    "description": "negate condition",
    "outcome": "killed",
    "killed_by": "tests/test_forge_duration.py::test_info_dict",
-   "seconds": 0.76,
+   "seconds": 0.75,
    "source_line": "info_dict[\"min\"] = None if self.min is None else self.min.total_seconds()"
   },
   {
@@ -305,7 +305,7 @@
    "description": "Is->IsNot [0]",
    "outcome": "killed",
    "killed_by": "tests/test_forge_duration.py::test_info_dict",
-   "seconds": 0.69,
+   "seconds": 0.82,
    "source_line": "info_dict[\"min\"] = None if self.min is None else self.min.total_seconds()"
   },
   {
@@ -316,7 +316,7 @@
    "description": "'max'->''",
    "outcome": "killed",
    "killed_by": "tests/test_forge_duration.py::test_info_dict",
-   "seconds": 0.72,
+   "seconds": 0.79,
    "source_line": "info_dict[\"max\"] = None if self.max is None else self.max.total_seconds()"
   },
   {
@@ -327,7 +327,7 @@
    "description": "negate condition",
    "outcome": "killed",
    "killed_by": "tests/test_forge_duration.py::test_info_dict",
-   "seconds": 0.74,
+   "seconds": 0.76,
    "source_line": "info_dict[\"max\"] = None if self.max is None else self.max.total_seconds()"
   },
   {
@@ -338,7 +338,7 @@
    "description": "Is->IsNot [0]",
    "outcome": "killed",
    "killed_by": "tests/test_forge_duration.py::test_info_dict",
-   "seconds": 0.74,
+   "seconds": 0.84,
    "source_line": "info_dict[\"max\"] = None if self.max is None else self.max.total_seconds()"
   },
   {
@@ -349,7 +349,7 @@
    "description": "return None",
    "outcome": "killed",
    "killed_by": "tests/test_forge_duration.py::test_info_dict",
-   "seconds": 0.66,
+   "seconds": 0.8,
    "source_line": "return info_dict"
   },
   {
@@ -360,7 +360,7 @@
    "description": "negate condition",
    "outcome": "killed",
    "killed_by": "tests/test_forge_duration.py::test_component_strings[90s-expected0]",
-   "seconds": 0.69,
+   "seconds": 0.74,
    "source_line": "if plain is not None:"
   },
   {
@@ -371,7 +371,7 @@
    "description": "IsNot->Is [0]",
    "outcome": "killed",
    "killed_by": "tests/test_forge_duration.py::test_component_strings[90s-expected0]",
-   "seconds": 0.68,
+   "seconds": 0.78,
    "source_line": "if plain is not None:"
   },
   {
@@ -382,7 +382,7 @@
    "description": "return None",
    "outcome": "killed",
    "killed_by": "tests/test_forge_duration.py::test_plain_numbers_are_seconds[90-expected0]",
-   "seconds": 0.65,
+   "seconds": 0.79,
    "source_line": "return timedelta(seconds=float(plain.group(1)))"
   },
   {
@@ -393,7 +393,7 @@
    "description": "1->2",
    "outcome": "killed",
    "killed_by": "tests/test_forge_duration.py::test_plain_numbers_are_seconds[90-expected0]",
-   "seconds": 0.69,
+   "seconds": 0.8,
    "source_line": "return timedelta(seconds=float(plain.group(1)))"
   },
   {
@@ -404,7 +404,7 @@
    "description": "negate condition",
    "outcome": "killed",
    "killed_by": "tests/test_forge_duration.py::test_component_strings[90s-expected0]",
-   "seconds": 0.67,
+   "seconds": 0.71,
    "source_line": "if match is None or not any(match.groups()):"
   },
   {
@@ -415,7 +415,7 @@
    "description": "Or swap",
    "outcome": "killed",
    "killed_by": "tests/test_forge_duration.py::test_invalid_strings[]",
-   "seconds": 0.72,
+   "seconds": 0.67,
    "source_line": "if match is None or not any(match.groups()):"
   },
   {
@@ -426,7 +426,7 @@
    "description": "Is->IsNot [0]",
    "outcome": "killed",
    "killed_by": "tests/test_forge_duration.py::test_component_strings[90s-expected0]",
-   "seconds": 0.67,
+   "seconds": 0.69,
    "source_line": "if match is None or not any(match.groups()):"
   },
   {
@@ -437,7 +437,7 @@
    "description": "drop not",
    "outcome": "killed",
    "killed_by": "tests/test_forge_duration.py::test_component_strings[90s-expected0]",
-   "seconds": 0.7,
+   "seconds": 0.75,
    "source_line": "if match is None or not any(match.groups()):"
   },
   {
@@ -448,7 +448,7 @@
    "description": "IsNot->Is [0]",
    "outcome": "killed",
    "killed_by": "tests/test_forge_duration.py::test_component_strings[90s-expected0]",
-   "seconds": 0.77,
+   "seconds": 0.72,
    "source_line": "if number is not None"
   },
   {
@@ -459,7 +459,7 @@
    "description": "return None",
    "outcome": "killed",
    "killed_by": "tests/test_forge_duration.py::test_component_strings[90s-expected0]",
-   "seconds": 0.67,
+   "seconds": 0.69,
    "source_line": "return timedelta(**kwargs)"
   },
   {
@@ -470,7 +470,7 @@
    "description": "negate condition",
    "outcome": "killed",
    "killed_by": "tests/test_forge_duration.py::test_component_strings[90s-expected0]",
-   "seconds": 0.67,
+   "seconds": 0.72,
    "source_line": "if isinstance(value, timedelta):"
   },
   {
@@ -481,7 +481,7 @@
    "description": "negate condition",
    "outcome": "killed",
    "killed_by": "tests/test_forge_duration.py::test_component_strings[90s-expected0]",
-   "seconds": 0.67,
+   "seconds": 0.7,
    "source_line": "elif isinstance(value, (int, float)) and not isinstance(value, bool):"
   },
   {
@@ -492,7 +492,7 @@
    "description": "And swap",
    "outcome": "killed",
    "killed_by": "tests/test_forge_duration.py::test_component_strings[90s-expected0]",
-   "seconds": 0.71,
+   "seconds": 0.78,
    "source_line": "elif isinstance(value, (int, float)) and not isinstance(value, bool):"
   },
   {
@@ -503,7 +503,7 @@
    "description": "drop not",
    "outcome": "killed",
    "killed_by": "tests/test_forge_duration.py::test_non_string_values",
-   "seconds": 0.76,
+   "seconds": 0.86,
    "source_line": "elif isinstance(value, (int, float)) and not isinstance(value, bool):"
   },
   {
@@ -514,7 +514,7 @@
    "description": "negate condition",
    "outcome": "killed",
    "killed_by": "tests/test_forge_duration.py::test_non_string_values",
-   "seconds": 0.74,
+   "seconds": 0.81,
    "source_line": "result = timedelta(seconds=value) if value >= 0 else None"
   },
   {
@@ -525,7 +525,7 @@
    "description": "GtE->Lt [0]",
    "outcome": "killed",
    "killed_by": "tests/test_forge_duration.py::test_non_string_values",
-   "seconds": 0.69,
+   "seconds": 0.83,
    "source_line": "result = timedelta(seconds=value) if value >= 0 else None"
   },
   {
@@ -536,7 +536,7 @@
    "description": "0->1",
    "outcome": "killed",
    "killed_by": "tests/test_forge_duration.py::test_non_string_values",
-   "seconds": 0.66,
+   "seconds": 1.0,
    "source_line": "result = timedelta(seconds=value) if value >= 0 else None"
   },
   {
@@ -547,7 +547,7 @@
    "description": "negate condition",
    "outcome": "killed",
    "killed_by": "tests/test_forge_duration.py::test_component_strings[90s-expected0]",
-   "seconds": 0.67,
+   "seconds": 0.7,
    "source_line": "elif isinstance(value, str):"
   },
   {
@@ -558,7 +558,7 @@
    "description": "negate condition",
    "outcome": "killed",
    "killed_by": "tests/test_forge_duration.py::test_component_strings[90s-expected0]",
-   "seconds": 0.67,
+   "seconds": 0.7,
    "source_line": "if result is None:"
   },
   {
@@ -569,7 +569,7 @@
    "description": "Is->IsNot [0]",
    "outcome": "killed",
    "killed_by": "tests/test_forge_duration.py::test_component_strings[90s-expected0]",
-   "seconds": 0.8,
+   "seconds": 0.6,
    "source_line": "if result is None:"
   },
   {
@@ -580,7 +580,7 @@
    "description": "drop call statement",
    "outcome": "killed",
    "killed_by": "tests/test_forge_duration.py::test_invalid_strings[]",
-   "seconds": 0.76,
+   "seconds": 0.69,
    "source_line": "self.fail("
   },
   {
@@ -591,7 +591,7 @@
    "description": "'{value!r} is not a v'->''",
    "outcome": "killed",
    "killed_by": "tests/test_forge_duration.py::test_invalid_strings[]",
-   "seconds": 0.59,
+   "seconds": 0.61,
    "source_line": "_(\"{value!r} is not a valid duration.\").format(value=value),"
   },
   {
@@ -613,7 +613,7 @@
    "description": "And swap",
    "outcome": "killed",
    "killed_by": "tests/test_forge_duration.py::test_component_strings[90s-expected0]",
-   "seconds": 0.62,
+   "seconds": 0.64,
    "source_line": "if self.min is not None and result < self.min:"
   },
   {
@@ -624,7 +624,7 @@
    "description": "IsNot->Is [0]",
    "outcome": "killed",
    "killed_by": "tests/test_forge_duration.py::test_component_strings[90s-expected0]",
-   "seconds": 0.59,
+   "seconds": 0.6,
    "source_line": "if self.min is not None and result < self.min:"
   },
   {
@@ -635,7 +635,7 @@
    "description": "Lt->GtE [0]",
    "outcome": "killed",
    "killed_by": "tests/test_forge_duration.py::test_minimum_bound",
-   "seconds": 0.62,
+   "seconds": 0.66,
    "source_line": "if self.min is not None and result < self.min:"
   },
   {
@@ -646,7 +646,7 @@
    "description": "drop call statement",
    "outcome": "killed",
    "killed_by": "tests/test_forge_duration.py::test_minimum_bound",
-   "seconds": 0.6,
+   "seconds": 0.62,
    "source_line": "self.fail("
   },
   {
@@ -657,7 +657,7 @@
    "description": "'Duration {value} is '->''",
    "outcome": "killed",
    "killed_by": "tests/test_forge_duration.py::test_minimum_bound",
-   "seconds": 0.59,
+   "seconds": 0.67,
    "source_line": "_(\"Duration {value} is shorter than the minimum of {min}.\").format("
   },
   {
@@ -668,7 +668,7 @@
    "description": "negate condition",
    "outcome": "killed",
    "killed_by": "tests/test_forge_duration.py::test_component_strings[90s-expected0]",
-   "seconds": 0.69,
+   "seconds": 0.82,
    "source_line": "if self.max is not None and result > self.max:"
   },
   {
@@ -679,7 +679,7 @@
    "description": "And swap",
    "outcome": "killed",
    "killed_by": "tests/test_forge_duration.py::test_component_strings[90s-expected0]",
-   "seconds": 0.61,
+   "seconds": 0.6,
    "source_line": "if self.max is not None and result > self.max:"
   },
   {
@@ -690,7 +690,7 @@
    "description": "IsNot->Is [0]",
    "outcome": "killed",
    "killed_by": "tests/test_forge_duration.py::test_component_strings[90s-expected0]",
-   "seconds": 0.59,
+   "seconds": 0.61,
    "source_line": "if self.max is not None and result > self.max:"
   },
   {
@@ -701,7 +701,7 @@
    "description": "Gt->LtE [0]",
    "outcome": "killed",
    "killed_by": "tests/test_forge_duration.py::test_maximum_bound",
-   "seconds": 0.69,
+   "seconds": 0.65,
    "source_line": "if self.max is not None and result > self.max:"
   },
   {
@@ -712,7 +712,7 @@
    "description": "drop call statement",
    "outcome": "killed",
    "killed_by": "tests/test_forge_duration.py::test_maximum_bound",
-   "seconds": 0.63,
+   "seconds": 0.64,
    "source_line": "self.fail("
   },
   {
@@ -723,7 +723,7 @@
    "description": "'Duration {value} is '->''",
    "outcome": "killed",
    "killed_by": "tests/test_forge_duration.py::test_maximum_bound",
-   "seconds": 0.66,
+   "seconds": 0.67,
    "source_line": "_(\"Duration {value} is longer than the maximum of {max}.\").format("
   },
   {
@@ -734,7 +734,7 @@
    "description": "return None",
    "outcome": "killed",
    "killed_by": "tests/test_forge_duration.py::test_component_strings[90s-expected0]",
-   "seconds": 0.65,
+   "seconds": 0.71,
    "source_line": "return result"
   },
   {
@@ -756,7 +756,7 @@
    "description": "'Duration'->''",
    "outcome": "survived",
    "killed_by": "",
-   "seconds": 0.6,
+   "seconds": 0.58,
    "source_line": "return \"Duration\""
   }
  ],
@@ -768,5 +768,5 @@
   "score": 0.9559
  },
  "task_id": "duration-param-type",
- "seconds": 49.6
+ "seconds": 54.0
 }

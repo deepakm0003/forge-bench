@@ -1,0 +1,47 @@
+[forge] pytest exit status: 1
+
+src/click/core.py:3004: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_forge_option_rules.py::test_attributes_are_normalized_to_tuples
+FAILED tests/test_forge_option_rules.py::test_no_options_is_fine - TypeError:...
+FAILED tests/test_forge_option_rules.py::test_requires_satisfied - TypeError:...
+FAILED tests/test_forge_option_rules.py::test_requires_violated_default_does_not_count
+FAILED tests/test_forge_option_rules.py::test_requires_satisfied_by_environment_variable
+FAILED tests/test_forge_option_rules.py::test_requires_not_satisfied_by_default_map
+FAILED tests/test_forge_option_rules.py::test_conflicts_violated[--verbose]
+FAILED tests/test_forge_option_rules.py::test_conflicts_violated[--debug] - T...
+FAILED tests/test_forge_option_rules.py::test_conflict_reported_regardless_of_command_line_order
+FAILED tests/test_forge_option_rules.py::test_non_conflicting_combination_allowed
+FAILED tests/test_forge_option_rules.py::test_conflict_with_environment_variable
+FAILED tests/test_forge_option_rules.py::test_requires_an_argument_uses_its_error_hint
+FAILED tests/test_forge_option_rules.py::test_first_violation_in_declaration_order_is_reported
+FAILED tests/test_forge_option_rules.py::test_requires_checked_before_conflicts_for_same_option
+FAILED tests/test_forge_option_rules.py::test_prompted_value_counts_as_provided
+FAILED tests/test_forge_option_rules.py::test_callback_not_invoked_on_violation
+FAILED tests/test_forge_option_rules.py::test_help_is_still_available - TypeE...
+FAILED tests/test_forge_option_rules.py::test_unknown_parameter_name_raises_type_error
+FAILED tests/test_forge_option_rules.py::test_unknown_name_detected_even_when_option_not_given
+FAILED tests/test_forge_option_rules.py::test_rules_in_group_subcommand - Typ...
+FAILED tests/test_forge_option_rules.py::test_resilient_parsing_skips_checks
+21 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 7.00s
+[forge] feature tests 0/21 | regression tests 2434/2434 | reward 0.0
+[forge]   feature   failed   tests/test_forge_option_rules.py::test_attributes_are_normalized_to_tuples
+[forge]   feature   failed   tests/test_forge_option_rules.py::test_callback_not_invoked_on_violation
+[forge]   feature   failed   tests/test_forge_option_rules.py::test_conflict_reported_regardless_of_command_line_order
+[forge]   feature   failed   tests/test_forge_option_rules.py::test_conflict_with_environment_variable
+[forge]   feature   failed   tests/test_forge_option_rules.py::test_conflicts_violated[--debug]
+[forge]   feature   failed   tests/test_forge_option_rules.py::test_conflicts_violated[--verbose]
+[forge]   feature   failed   tests/test_forge_option_rules.py::test_first_violation_in_declaration_order_is_reported
+[forge]   feature   failed   tests/test_forge_option_rules.py::test_help_is_still_available
+[forge]   feature   failed   tests/test_forge_option_rules.py::test_no_options_is_fine
+[forge]   feature   failed   tests/test_forge_option_rules.py::test_non_conflicting_combination_allowed
+[forge]   feature   failed   tests/test_forge_option_rules.py::test_prompted_value_counts_as_provided
+[forge]   feature   failed   tests/test_forge_option_rules.py::test_requires_an_argument_uses_its_error_hint
+[forge]   feature   failed   tests/test_forge_option_rules.py::test_requires_checked_before_conflicts_for_same_option
+[forge]   feature   failed   tests/test_forge_option_rules.py::test_requires_not_satisfied_by_default_map
+[forge]   feature   failed   tests/test_forge_option_rules.py::test_requires_satisfied
+[forge]   feature   failed   tests/test_forge_option_rules.py::test_requires_satisfied_by_environment_variable
+[forge]   feature   failed   tests/test_forge_option_rules.py::test_requires_violated_default_does_not_count
+[forge]   feature   failed   tests/test_forge_option_rules.py::test_resilient_parsing_skips_checks
+[forge]   feature   failed   tests/test_forge_option_rules.py::test_rules_in_group_subcommand
+[forge]   feature   failed   tests/test_forge_option_rules.py::test_unknown_name_detected_even_when_option_not_given

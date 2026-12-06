@@ -18,7 +18,7 @@
    "description": "negate condition",
    "outcome": "killed",
    "killed_by": "tests/test_forge_response_files.py::test_context_attribute_defaults_to_none",
-   "seconds": 0.49,
+   "seconds": 0.84,
    "source_line": "if response_file_prefix is None and parent is not None:"
   },
   {
@@ -29,7 +29,7 @@
    "description": "And swap",
    "outcome": "killed",
    "killed_by": "tests/test_forge_response_files.py::test_context_attribute_defaults_to_none",
-   "seconds": 0.5,
+   "seconds": 0.71,
    "source_line": "if response_file_prefix is None and parent is not None:"
   },
   {
@@ -40,7 +40,7 @@
    "description": "Is->IsNot [0]",
    "outcome": "killed",
    "killed_by": "tests/test_forge_response_files.py::test_child_context_inherits_prefix",
-   "seconds": 0.47,
+   "seconds": 0.78,
    "source_line": "if response_file_prefix is None and parent is not None:"
   },
   {
@@ -51,7 +51,7 @@
    "description": "IsNot->Is [0]",
    "outcome": "killed",
    "killed_by": "tests/test_forge_response_files.py::test_context_attribute_defaults_to_none",
-   "seconds": 0.49,
+   "seconds": 0.78,
    "source_line": "if response_file_prefix is None and parent is not None:"
   },
   {
@@ -62,7 +62,7 @@
    "description": "False->True",
    "outcome": "killed",
    "killed_by": "tests/test_forge_response_files.py::test_basic_expansion_one_argument_per_line",
-   "seconds": 0.48,
+   "seconds": 0.72,
    "source_line": "stopped = False"
   },
   {
@@ -73,7 +73,7 @@
    "description": "negate condition",
    "outcome": "killed",
    "killed_by": "tests/test_forge_response_files.py::test_basic_expansion_one_argument_per_line",
-   "seconds": 0.48,
+   "seconds": 0.65,
    "source_line": "if stopped:"
   },
   {
@@ -84,7 +84,7 @@
    "description": "drop call statement",
    "outcome": "killed",
    "killed_by": "tests/test_forge_response_files.py::test_double_dash_stops_expansion",
-   "seconds": 0.48,
+   "seconds": 0.69,
    "source_line": "result.append(token)"
   },
   {
@@ -95,7 +95,7 @@
    "description": "continue->break",
    "outcome": "killed",
    "killed_by": "tests/test_forge_response_files.py::test_double_dash_stops_expansion",
-   "seconds": 0.48,
+   "seconds": 0.72,
    "source_line": "continue"
   },
   {
@@ -106,7 +106,7 @@
    "description": "negate condition",
    "outcome": "killed",
    "killed_by": "tests/test_forge_response_files.py::test_basic_expansion_one_argument_per_line",
-   "seconds": 0.47,
+   "seconds": 0.71,
    "source_line": "if token == \"--\":"
   },
   {
@@ -117,7 +117,7 @@
    "description": "Eq->NotEq [0]",
    "outcome": "killed",
    "killed_by": "tests/test_forge_response_files.py::test_basic_expansion_one_argument_per_line",
-   "seconds": 0.5,
+   "seconds": 0.64,
    "source_line": "if token == \"--\":"
   },
   {
@@ -128,7 +128,7 @@
    "description": "'--'->''",
    "outcome": "killed",
    "killed_by": "tests/test_forge_response_files.py::test_double_dash_stops_expansion",
-   "seconds": 0.47,
+   "seconds": 0.74,
    "source_line": "if token == \"--\":"
   },
   {
@@ -139,7 +139,7 @@
    "description": "True->False",
    "outcome": "killed",
    "killed_by": "tests/test_forge_response_files.py::test_double_dash_stops_expansion",
-   "seconds": 0.48,
+   "seconds": 0.72,
    "source_line": "stopped = True"
   },
   {
@@ -150,7 +150,7 @@
    "description": "drop call statement",
    "outcome": "killed",
    "killed_by": "tests/test_forge_response_files.py::test_double_dash_itself_reaches_the_parser",
-   "seconds": 0.5,
+   "seconds": 0.85,
    "source_line": "result.append(token)"
   },
   {
@@ -161,7 +161,7 @@
    "description": "continue->break",
    "outcome": "killed",
    "killed_by": "tests/test_forge_response_files.py::test_double_dash_stops_expansion",
-   "seconds": 0.48,
+   "seconds": 0.81,
    "source_line": "continue"
   },
   {
@@ -172,7 +172,7 @@
    "description": "negate condition",
    "outcome": "killed",
    "killed_by": "tests/test_forge_response_files.py::test_basic_expansion_one_argument_per_line",
-   "seconds": 0.47,
+   "seconds": 0.78,
    "source_line": "if token.startswith(prefix * 2):"
   },
   {
@@ -183,7 +183,7 @@
    "description": "Mult->Div",
    "outcome": "killed",
    "killed_by": "tests/test_forge_response_files.py::test_basic_expansion_one_argument_per_line",
-   "seconds": 0.48,
+   "seconds": 0.93,
    "source_line": "if token.startswith(prefix * 2):"
   },
   {
@@ -194,7 +194,7 @@
    "description": "2->3",
    "outcome": "killed",
    "killed_by": "tests/test_forge_response_files.py::test_doubled_prefix_escapes_literal",
-   "seconds": 0.48,
+   "seconds": 0.79,
    "source_line": "if token.startswith(prefix * 2):"
   },
   {
@@ -205,7 +205,7 @@
    "description": "drop call statement",
    "outcome": "killed",
    "killed_by": "tests/test_forge_response_files.py::test_doubled_prefix_escapes_literal",
-   "seconds": 0.48,
+   "seconds": 0.69,
    "source_line": "result.append(token[len(prefix) :])"
   },
   {
@@ -216,7 +216,7 @@
    "description": "continue->break",
    "outcome": "killed",
    "killed_by": "tests/test_forge_response_files.py::test_doubled_prefix_escapes_literal",
-   "seconds": 0.48,
+   "seconds": 0.64,
    "source_line": "continue"
   },
   {
@@ -227,7 +227,7 @@
    "description": "negate condition",
    "outcome": "killed",
    "killed_by": "tests/test_forge_response_files.py::test_basic_expansion_one_argument_per_line",
-   "seconds": 0.47,
+   "seconds": 0.68,
    "source_line": "if not token.startswith(prefix) or token == prefix:"
   },
   {
@@ -238,7 +238,7 @@
    "description": "Or swap",
    "outcome": "killed",
    "killed_by": "tests/test_forge_response_files.py::test_basic_expansion_one_argument_per_line",
-   "seconds": 0.48,
+   "seconds": 0.61,
    "source_line": "if not token.startswith(prefix) or token == prefix:"
   },
   {
@@ -249,7 +249,7 @@
    "description": "drop not",
    "outcome": "killed",
    "killed_by": "tests/test_forge_response_files.py::test_basic_expansion_one_argument_per_line",
-   "seconds": 0.5,
+   "seconds": 0.61,
    "source_line": "if not token.startswith(prefix) or token == prefix:"
   },
   {
@@ -260,7 +260,7 @@
    "description": "Eq->NotEq [0]",
    "outcome": "killed",
    "killed_by": "tests/test_forge_response_files.py::test_basic_expansion_one_argument_per_line",
-   "seconds": 0.48,
+   "seconds": 0.63,
    "source_line": "if not token.startswith(prefix) or token == prefix:"
   },
   {
@@ -271,7 +271,7 @@
    "description": "drop call statement",
    "outcome": "killed",
    "killed_by": "tests/test_forge_response_files.py::test_basic_expansion_one_argument_per_line",
-   "seconds": 0.49,
+   "seconds": 0.59,
    "source_line": "result.append(token)"
   },
   {
@@ -282,7 +282,7 @@
    "description": "continue->break",
    "outcome": "killed",
    "killed_by": "tests/test_forge_response_files.py::test_basic_expansion_one_argument_per_line",
-   "seconds": 0.48,
+   "seconds": 0.62,
    "source_line": "continue"
   },
   {
@@ -293,7 +293,7 @@
    "description": "negate condition",
    "outcome": "killed",
    "killed_by": "tests/test_forge_response_files.py::test_basic_expansion_one_argument_per_line",
-   "seconds": 0.48,
+   "seconds": 0.6,
    "source_line": "if real_path in active:"
   },
   {
@@ -304,7 +304,7 @@
    "description": "In->NotIn [0]",
    "outcome": "killed",
    "killed_by": "tests/test_forge_response_files.py::test_basic_expansion_one_argument_per_line",
-   "seconds": 0.5,
+   "seconds": 0.67,
    "source_line": "if real_path in active:"
   },
   {
@@ -315,7 +315,7 @@
    "description": "raise -> pass",
    "outcome": "killed",
    "killed_by": "tests/test_forge_response_files.py::test_recursion_is_detected",
-   "seconds": 0.56,
+   "seconds": 0.75,
    "source_line": "raise UsageError("
   },
   {
@@ -326,7 +326,7 @@
    "description": "'Response file {path!'->''",
    "outcome": "killed",
    "killed_by": "tests/test_forge_response_files.py::test_recursion_is_detected",
-   "seconds": 0.5,
+   "seconds": 0.61,
    "source_line": "_(\"Response file {path!r} includes itself recursively.\").format("
   },
   {
@@ -337,7 +337,7 @@
    "description": "'utf-8'->''",
    "outcome": "killed",
    "killed_by": "tests/test_forge_response_files.py::test_basic_expansion_one_argument_per_line",
-   "seconds": 0.48,
+   "seconds": 0.61,
    "source_line": "with open(path, encoding=\"utf-8\") as f:"
   },
   {
@@ -348,7 +348,7 @@
    "description": "raise -> pass",
    "outcome": "killed",
    "killed_by": "tests/test_forge_response_files.py::test_missing_file_is_usage_error",
-   "seconds": 0.49,
+   "seconds": 0.64,
    "source_line": "raise UsageError("
   },
   {
@@ -359,7 +359,7 @@
    "description": "'Could not read respo'->''",
    "outcome": "killed",
    "killed_by": "tests/test_forge_response_files.py::test_missing_file_is_usage_error",
-   "seconds": 0.49,
+   "seconds": 0.65,
    "source_line": "_(\"Could not read response file {path!r}.\").format(path=path),"
   },
   {
@@ -370,7 +370,7 @@
    "description": "negate condition",
    "outcome": "killed",
    "killed_by": "tests/test_forge_response_files.py::test_basic_expansion_one_argument_per_line",
-   "seconds": 0.52,
+   "seconds": 0.61,
    "source_line": "if line and not line.startswith(\"#\"):"
   },
   {
@@ -381,7 +381,7 @@
    "description": "And swap",
    "outcome": "killed",
    "killed_by": "tests/test_forge_response_files.py::test_blank_lines_comments_and_whitespace",
-   "seconds": 0.5,
+   "seconds": 0.72,
    "source_line": "if line and not line.startswith(\"#\"):"
   },
   {
@@ -392,7 +392,7 @@
    "description": "drop not",
    "outcome": "killed",
    "killed_by": "tests/test_forge_response_files.py::test_basic_expansion_one_argument_per_line",
-   "seconds": 0.49,
+   "seconds": 0.58,
    "source_line": "if line and not line.startswith(\"#\"):"
   },
   {
@@ -403,7 +403,7 @@
    "description": "'#'->''",
    "outcome": "killed",
    "killed_by": "tests/test_forge_response_files.py::test_basic_expansion_one_argument_per_line",
-   "seconds": 0.48,
+   "seconds": 0.58,
    "source_line": "if line and not line.startswith(\"#\"):"
   },
   {
@@ -414,7 +414,7 @@
    "description": "drop call statement",
    "outcome": "killed",
    "killed_by": "tests/test_forge_response_files.py::test_basic_expansion_one_argument_per_line",
-   "seconds": 0.48,
+   "seconds": 0.52,
    "source_line": "lines.append(line)"
   },
   {
@@ -425,7 +425,7 @@
    "description": "drop call statement",
    "outcome": "killed",
    "killed_by": "tests/test_forge_response_files.py::test_basic_expansion_one_argument_per_line",
-   "seconds": 0.48,
+   "seconds": 0.5,
    "source_line": "active.append(real_path)"
   },
   {
@@ -436,7 +436,7 @@
    "description": "drop call statement",
    "outcome": "killed",
    "killed_by": "tests/test_forge_response_files.py::test_basic_expansion_one_argument_per_line",
-   "seconds": 0.5,
+   "seconds": 0.58,
    "source_line": "expand(lines)"
   },
   {
@@ -447,7 +447,7 @@
    "description": "drop call statement",
    "outcome": "killed",
    "killed_by": "tests/test_forge_response_files.py::test_same_file_may_be_used_twice",
-   "seconds": 0.49,
+   "seconds": 0.67,
    "source_line": "active.pop()"
   },
   {
@@ -458,7 +458,7 @@
    "description": "drop call statement",
    "outcome": "killed",
    "killed_by": "tests/test_forge_response_files.py::test_basic_expansion_one_argument_per_line",
-   "seconds": 0.5,
+   "seconds": 0.61,
    "source_line": "expand(args)"
   },
   {
@@ -469,7 +469,7 @@
    "description": "return None",
    "outcome": "killed",
    "killed_by": "tests/test_forge_response_files.py::test_basic_expansion_one_argument_per_line",
-   "seconds": 0.49,
+   "seconds": 0.6,
    "source_line": "return result"
   },
   {
@@ -480,7 +480,7 @@
    "description": "negate condition",
    "outcome": "killed",
    "killed_by": "tests/test_forge_response_files.py::test_disabled_by_default",
-   "seconds": 0.49,
+   "seconds": 0.51,
    "source_line": "if parent is None and ctx.response_file_prefix and not ctx.resilient_parsing:"
   },
   {
@@ -491,7 +491,7 @@
    "description": "And swap",
    "outcome": "killed",
    "killed_by": "tests/test_forge_response_files.py::test_disabled_by_default",
-   "seconds": 0.57,
+   "seconds": 0.49,
    "source_line": "if parent is None and ctx.response_file_prefix and not ctx.resilient_parsing:"
   },
   {
@@ -502,7 +502,7 @@
    "description": "Is->IsNot [0]",
    "outcome": "killed",
    "killed_by": "tests/test_forge_response_files.py::test_basic_expansion_one_argument_per_line",
-   "seconds": 0.61,
+   "seconds": 0.5,
    "source_line": "if parent is None and ctx.response_file_prefix and not ctx.resilient_parsing:"
   },
   {
@@ -513,7 +513,7 @@
    "description": "drop not",
    "outcome": "killed",
    "killed_by": "tests/test_forge_response_files.py::test_basic_expansion_one_argument_per_line",
-   "seconds": 0.51,
+   "seconds": 0.52,
    "source_line": "if parent is None and ctx.response_file_prefix and not ctx.resilient_parsing:"
   }
  ],
@@ -525,5 +525,5 @@
   "score": 1.0
  },
  "task_id": "response-file-arguments",
- "seconds": 27.8
+ "seconds": 37.5
 }

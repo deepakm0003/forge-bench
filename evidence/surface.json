@@ -1,0 +1,3581 @@
+{
+ "repo": "pallets/click",
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "source_loc": 12706,
+ "n_symbols": 148,
+ "n_test_files": 43,
+ "symbols": [
+  {
+   "name": "is_ascii_encoding",
+   "kind": "function",
+   "module": "src/click/_compat.py",
+   "lines": [
+    43,
+    48
+   ],
+   "doc": "Checks if a given encoding is ascii.",
+   "kwargs": [],
+   "test_files": 0,
+   "test_mentions": 0
+  },
+  {
+   "name": "get_best_encoding",
+   "kind": "function",
+   "module": "src/click/_compat.py",
+   "lines": [
+    51,
+    56
+   ],
+   "doc": "Returns the default stream encoding if not found.",
+   "kwargs": [],
+   "test_files": 0,
+   "test_mentions": 0
+  },
+  {
+   "name": "get_binary_stdin",
+   "kind": "function",
+   "module": "src/click/_compat.py",
+   "lines": [
+    319,
+    323
+   ],
+   "doc": "",
+   "kwargs": [],
+   "test_files": 0,
+   "test_mentions": 0
+  },
+  {
+   "name": "get_binary_stdout",
+   "kind": "function",
+   "module": "src/click/_compat.py",
+   "lines": [
+    326,
+    330
+   ],
+   "doc": "",
+   "kwargs": [],
+   "test_files": 0,
+   "test_mentions": 0
+  },
+  {
+   "name": "get_binary_stderr",
+   "kind": "function",
+   "module": "src/click/_compat.py",
+   "lines": [
+    333,
+    337
+   ],
+   "doc": "",
+   "kwargs": [],
+   "test_files": 0,
+   "test_mentions": 0
+  },
+  {
+   "name": "get_text_stdin",
+   "kind": "function",
+   "module": "src/click/_compat.py",
+   "lines": [
+    340,
+    344
+   ],
+   "doc": "",
+   "kwargs": [
+    "errors"
+   ],
+   "test_files": 0,
+   "test_mentions": 0
+  },
+  {
+   "name": "get_text_stdout",
+   "kind": "function",
+   "module": "src/click/_compat.py",
+   "lines": [
+    347,
+    351
+   ],
+   "doc": "",
+   "kwargs": [
+    "errors"
+   ],
+   "test_files": 0,
+   "test_mentions": 0
+  },
+  {
+   "name": "get_text_stderr",
+   "kind": "function",
+   "module": "src/click/_compat.py",
+   "lines": [
+    354,
+    358
+   ],
+   "doc": "",
+   "kwargs": [
+    "errors"
+   ],
+   "test_files": 0,
+   "test_mentions": 0
+  },
+  {
+   "name": "open_stream",
+   "kind": "function",
+   "module": "src/click/_compat.py",
+   "lines": [
+    374,
+    452
+   ],
+   "doc": "",
+   "kwargs": [
+    "mode",
+    "encoding",
+    "errors",
+    "atomic"
+   ],
+   "test_files": 0,
+   "test_mentions": 0
+  },
+  {
+   "name": "strip_ansi",
+   "kind": "function",
+   "module": "src/click/_compat.py",
+   "lines": [
+    491,
+    492
+   ],
+   "doc": "",
+   "kwargs": [],
+   "test_files": 2,
+   "test_mentions": 21
+  },
+  {
+   "name": "should_strip_ansi",
+   "kind": "function",
+   "module": "src/click/_compat.py",
+   "lines": [
+    502,
+    513
+   ],
+   "doc": "",
+   "kwargs": [
+    "color"
+   ],
+   "test_files": 1,
+   "test_mentions": 1
+  },
+  {
+   "name": "term_len",
+   "kind": "function",
+   "module": "src/click/_compat.py",
+   "lines": [
+    536,
+    537
+   ],
+   "doc": "",
+   "kwargs": [],
+   "test_files": 2,
+   "test_mentions": 7
+  },
+  {
+   "name": "isatty",
+   "kind": "function",
+   "module": "src/click/_compat.py",
+   "lines": [
+    540,
+    544
+   ],
+   "doc": "",
+   "kwargs": [],
+   "test_files": 5,
+   "test_mentions": 37
+  },
+  {
+   "name": "ProgressBar",
+   "kind": "class",
+   "module": "src/click/_termui_impl.py",
+   "lines": [
+    43,
+    380
+   ],
+   "doc": "",
+   "bases": [
+    "t.Generic[V]"
+   ],
+   "init_kwargs": [
+    "iterable",
+    "length",
+    "fill_char",
+    "empty_char",
+    "bar_template",
+    "info_sep",
+    "hidden",
+    "show_eta",
+    "show_percent",
+    "show_pos",
+    "item_show_func",
+    "label",
+    "file",
+    "color",
+    "update_min_steps",
+    "width"
+   ],
+   "methods": [
+    "render_finish",
+    "pct",
+    "time_per_iteration",
+    "eta",
+    "format_eta",
+    "format_pos",
+    "format_pct",
+    "format_bar",
+    "format_progress_line",
+    "render_progress",
+    "make_step",
+    "update",
+    "finish",
+    "generator"
+   ],
+   "hooks": [
+    "format_eta",
+    "format_pos",
+    "format_pct",
+    "format_bar",
+    "format_progress_line",
+    "make_step"
+   ],
+   "test_files": 0,
+   "test_mentions": 0
+  },
+  {
+   "name": "get_pager_file",
+   "kind": "function",
+   "module": "src/click/_termui_impl.py",
+   "lines": [
+    495,
+    515
+   ],
+   "doc": "Context manager.",
+   "kwargs": [],
+   "test_files": 1,
+   "test_mentions": 17
+  },
+  {
+   "name": "Editor",
+   "kind": "class",
+   "module": "src/click/_termui_impl.py",
+   "lines": [
+    681,
+    794
+   ],
+   "doc": "",
+   "bases": [],
+   "init_kwargs": [
+    "editor",
+    "env",
+    "require_save",
+    "extension"
+   ],
+   "methods": [
+    "get_editor",
+    "edit_files",
+    "edit",
+    "edit",
+    "edit"
+   ],
+   "hooks": [
+    "get_editor"
+   ],
+   "test_files": 1,
+   "test_mentions": 10
+  },
+  {
+   "name": "open_url",
+   "kind": "function",
+   "module": "src/click/_termui_impl.py",
+   "lines": [
+    797,
+    864
+   ],
+   "doc": "",
+   "kwargs": [
+    "wait",
+    "locate"
+   ],
+   "test_files": 0,
+   "test_mentions": 0
+  },
+  {
+   "name": "TextWrapper",
+   "kind": "class",
+   "module": "src/click/_textwrap.py",
+   "lines": [
+    38,
+    188
+   ],
+   "doc": "``textwrap.TextWrapper`` variant that measures widths by visible character count.",
+   "bases": [
+    "textwrap.TextWrapper"
+   ],
+   "init_kwargs": [],
+   "methods": [
+    "_handle_long_word",
+    "_wrap_chunks",
+    "extra_indent",
+    "indent_only"
+   ],
+   "hooks": [],
+   "test_files": 0,
+   "test_mentions": 0
+  },
+  {
+   "name": "Sentinel",
+   "kind": "class",
+   "module": "src/click/_utils.py",
+   "lines": [
+    7,
+    28
+   ],
+   "doc": "Enum used to define sentinel values.",
+   "bases": [
+    "enum.Enum"
+   ],
+   "init_kwargs": [],
+   "methods": [],
+   "hooks": [],
+   "test_files": 4,
+   "test_mentions": 16
+  },
+  {
+   "name": "ConsoleStream",
+   "kind": "class",
+   "module": "src/click/_winconsole.py",
+   "lines": [
+    190,
+    219
+   ],
+   "doc": "",
+   "bases": [],
+   "init_kwargs": [
+    "text_stream",
+    "byte_stream"
+   ],
+   "methods": [
+    "name",
+    "write",
+    "writelines",
+    "isatty"
+   ],
+   "hooks": [],
+   "test_files": 0,
+   "test_mentions": 0
+  },
+  {
+   "name": "batch",
+   "kind": "function",
+   "module": "src/click/core.py",
+   "lines": [
+    124,
+    125
+   ],
+   "doc": "",
+   "kwargs": [
+    "batch_size"
+   ],
+   "test_files": 0,
+   "test_mentions": 0
+  },
+  {
+   "name": "augment_usage_errors",
+   "kind": "function",
+   "module": "src/click/core.py",
+   "lines": [
+    129,
+    144
+   ],
+   "doc": "Context manager that attaches extra information to exceptions.",
+   "kwargs": [
+    "param"
+   ],
+   "test_files": 0,
+   "test_mentions": 0
+  },
+  {
+   "name": "iter_params_for_processing",
+   "kind": "function",
+   "module": "src/click/core.py",
+   "lines": [
+    147,
+    171
+   ],
+   "doc": "Returns all declared parameters in the order they should be processed.",
+   "kwargs": [
+    "declaration_order"
+   ],
+   "test_files": 1,
+   "test_mentions": 2
+  },
+  {
+   "name": "ParameterSource",
+   "kind": "class",
+   "module": "src/click/core.py",
+   "lines": [
+    174,
+    210
+   ],
+   "doc": "This is an :class:`~enum.IntEnum` that indicates the source of a parameter's value.",
+   "bases": [
+    "enum.IntEnum"
+   ],
+   "init_kwargs": [],
+   "methods": [],
+   "hooks": [],
+   "test_files": 2,
+   "test_mentions": 13
+  },
+  {
+   "name": "Context",
+   "kind": "class",
+   "module": "src/click/core.py",
+   "lines": [
+    213,
+    957
+   ],
+   "doc": "The context is a special internal object that holds state relevant for the script execution at every single level.  It's normally invisible to commands unless they opt-in to getting access to it.",
+   "bases": [],
+   "init_kwargs": [
+    "command",
+    "parent",
+    "info_name",
+    "obj",
+    "auto_envvar_prefix",
+    "default_map",
+    "terminal_width",
+    "max_content_width",
+    "resilient_parsing",
+    "allow_extra_args",
+    "allow_interspersed_args",
+    "ignore_unknown_options",
+    "help_option_names",
+    "token_normalize_func",
+    "color",
+    "show_default"
+   ],
+   "methods": [
+    "protected_args",
+    "to_info_dict",
+    "scope",
+    "meta",
+    "make_formatter",
+    "with_resource",
+    "call_on_close",
+    "close",
+    "_close_with_exception_info",
+    "command_path",
+    "find_root",
+    "find_object",
+    "ensure_object",
+    "_default_map_has",
+    "lookup_default",
+    "lookup_default",
+    "lookup_default",
+    "fail",
+    "abort",
+    "exit",
+    "get_usage",
+    "get_help",
+    "_make_sub_context",
+    "invoke",
+    "invoke",
+    "invoke",
+    "forward",
+    "set_parameter_source",
+    "get_parameter_source"
+   ],
+   "hooks": [
+    "make_formatter",
+    "get_usage",
+    "get_help",
+    "invoke",
+    "invoke",
+    "invoke",
+    "get_parameter_source"
+   ],
+   "test_files": 12,
+   "test_mentions": 51
+  },
+  {
+   "name": "Command",
+   "kind": "class",
+   "module": "src/click/core.py",
+   "lines": [
+    960,
+    1653
+   ],
+   "doc": "Commands are the basic building block of command line interfaces in Click.  A basic command handles command line parsing and might dispatch more parsing to commands nested below it.",
+   "bases": [],
+   "init_kwargs": [
+    "name",
+    "context_settings",
+    "callback",
+    "params",
+    "help",
+    "epilog",
+    "short_help",
+    "options_metavar",
+    "add_help_option",
+    "no_args_is_help",
+    "hidden",
+    "deprecated"
+   ],
+   "methods": [
+    "to_info_dict",
+    "get_usage",
+    "get_params",
+    "format_usage",
+    "collect_usage_pieces",
+    "get_help_option_names",
+    "get_help_option",
+    "make_parser",
+    "get_help",
+    "get_short_help_str",
+    "format_help",
+    "format_help_text",
+    "format_options",
+    "format_arguments",
+    "format_epilog",
+    "make_context",
+    "parse_args",
+    "invoke",
+    "shell_complete",
+    "main",
+    "main",
+    "main",
+    "_main_shell_completion"
+   ],
+   "hooks": [
+    "get_usage",
+    "get_params",
+    "format_usage",
+    "get_help_option_names",
+    "get_help_option",
+    "make_parser",
+    "get_help",
+    "get_short_help_str",
+    "format_help",
+    "format_help_text",
+    "format_options",
+    "format_arguments",
+    "format_epilog",
+    "make_context",
+    "parse_args",
+    "invoke",
+    "shell_complete"
+   ],
+   "test_files": 16,
+   "test_mentions": 117
+  },
+  {
+   "name": "Group",
+   "kind": "class",
+   "module": "src/click/core.py",
+   "lines": [
+    1671,
+    2131
+   ],
+   "doc": "A group is a command that nests other commands (or more groups).",
+   "bases": [
+    "Command"
+   ],
+   "init_kwargs": [
+    "name",
+    "commands",
+    "invoke_without_command",
+    "no_args_is_help",
+    "subcommand_metavar",
+    "chain",
+    "result_callback"
+   ],
+   "methods": [
+    "to_info_dict",
+    "add_command",
+    "command",
+    "command",
+    "command",
+    "group",
+    "group",
+    "group",
+    "result_callback",
+    "get_command",
+    "list_commands",
+    "collect_usage_pieces",
+    "format_options",
+    "format_commands",
+    "parse_args",
+    "invoke",
+    "resolve_command",
+    "shell_complete"
+   ],
+   "hooks": [
+    "get_command",
+    "list_commands",
+    "format_options",
+    "format_commands",
+    "parse_args",
+    "invoke",
+    "resolve_command",
+    "shell_complete"
+   ],
+   "test_files": 7,
+   "test_mentions": 39
+  },
+  {
+   "name": "CommandCollection",
+   "kind": "class",
+   "module": "src/click/core.py",
+   "lines": [
+    2141,
+    2196
+   ],
+   "doc": "A :class:`Group` that looks up subcommands on other groups. If a command is not found on this group, each registered source is checked in order. Parameters on a source are not added to this group, and",
+   "bases": [
+    "Group"
+   ],
+   "init_kwargs": [
+    "name",
+    "sources"
+   ],
+   "methods": [
+    "add_source",
+    "get_command",
+    "list_commands"
+   ],
+   "hooks": [
+    "get_command",
+    "list_commands"
+   ],
+   "test_files": 0,
+   "test_mentions": 0
+  },
+  {
+   "name": "Parameter",
+   "kind": "class",
+   "module": "src/click/core.py",
+   "lines": [
+    2209,
+    2888
+   ],
+   "doc": "A parameter to a command comes in two versions: they are either :class:`Option`\\s or :class:`Argument`\\s.  Other subclasses are currently not supported by design as some of the internals for parsing a",
+   "bases": [
+    "ABC"
+   ],
+   "init_kwargs": [
+    "param_decls",
+    "type",
+    "required",
+    "default",
+    "callback",
+    "nargs",
+    "multiple",
+    "metavar",
+    "expose_value",
+    "is_eager",
+    "envvar",
+    "shell_complete",
+    "deprecated",
+    "help"
+   ],
+   "methods": [
+    "_hide_unset",
+    "to_info_dict",
+    "_parse_decls",
+    "human_readable_name",
+    "make_metavar",
+    "get_default",
+    "get_default",
+    "get_default",
+    "add_to_parser",
+    "consume_value",
+    "type_cast_value",
+    "value_is_missing",
+    "process_value",
+    "resolve_envvar_value",
+    "value_from_envvar",
+    "handle_parse_result",
+    "get_help_record",
+    "get_usage_pieces",
+    "get_error_hint",
+    "shell_complete"
+   ],
+   "hooks": [
+    "make_metavar",
+    "get_default",
+    "get_default",
+    "get_default",
+    "process_value",
+    "resolve_envvar_value",
+    "handle_parse_result",
+    "get_help_record",
+    "get_usage_pieces",
+    "get_error_hint",
+    "shell_complete"
+   ],
+   "test_files": 7,
+   "test_mentions": 11
+  },
+  {
+   "name": "Option",
+   "kind": "class",
+   "module": "src/click/core.py",
+   "lines": [
+    2891,
+    3695
+   ],
+   "doc": "Options are usually optional values on the command line and have some extra features that arguments don't have.",
+   "bases": [
+    "Parameter"
+   ],
+   "init_kwargs": [
+    "param_decls",
+    "show_default",
+    "prompt",
+    "confirmation_prompt",
+    "prompt_required",
+    "hide_input",
+    "is_flag",
+    "flag_value",
+    "multiple",
+    "count",
+    "allow_from_autoenv",
+    "type",
+    "help",
+    "hidden",
+    "show_choices",
+    "show_envvar",
+    "deprecated"
+   ],
+   "methods": [
+    "is_bool_flag",
+    "flag_activation_value",
+    "_infer_flag_kind",
+    "_pick_type",
+    "_resolve_lazy_default",
+    "_validate",
+    "to_info_dict",
+    "get_default",
+    "get_error_hint",
+    "_parse_decls",
+    "add_to_parser",
+    "get_help_spec",
+    "get_help_record",
+    "get_help_extra",
+    "prompt_for_value",
+    "resolve_envvar_value",
+    "value_from_envvar",
+    "consume_value",
+    "process_value"
+   ],
+   "hooks": [
+    "get_default",
+    "get_error_hint",
+    "get_help_spec",
+    "get_help_record",
+    "get_help_extra",
+    "resolve_envvar_value",
+    "process_value"
+   ],
+   "test_files": 12,
+   "test_mentions": 107
+  },
+  {
+   "name": "Argument",
+   "kind": "class",
+   "module": "src/click/core.py",
+   "lines": [
+    3698,
+    3801
+   ],
+   "doc": "Arguments are positional parameters to a command.  They generally provide fewer features than options but can have infinite ``nargs`` and are required by default.",
+   "bases": [
+    "Parameter"
+   ],
+   "init_kwargs": [
+    "param_decls",
+    "required",
+    "help"
+   ],
+   "methods": [
+    "human_readable_name",
+    "make_metavar",
+    "_parse_decls",
+    "get_usage_pieces",
+    "get_help_record",
+    "get_error_hint",
+    "add_to_parser"
+   ],
+   "hooks": [
+    "make_metavar",
+    "get_usage_pieces",
+    "get_help_record",
+    "get_error_hint"
+   ],
+   "test_files": 9,
+   "test_mentions": 36
+  },
+  {
+   "name": "pass_context",
+   "kind": "function",
+   "module": "src/click/decorators.py",
+   "lines": [
+    28,
+    36
+   ],
+   "doc": "Marks a callback as wanting to receive the current context object as first argument.",
+   "kwargs": [],
+   "test_files": 9,
+   "test_mentions": 42
+  },
+  {
+   "name": "pass_obj",
+   "kind": "function",
+   "module": "src/click/decorators.py",
+   "lines": [
+    39,
+    48
+   ],
+   "doc": "Similar to :func:`pass_context`, but only pass the object on the context onwards (:attr:`Context.obj`).  This is useful if that object represents the state of a nested system.",
+   "kwargs": [],
+   "test_files": 2,
+   "test_mentions": 2
+  },
+  {
+   "name": "make_pass_decorator",
+   "kind": "function",
+   "module": "src/click/decorators.py",
+   "lines": [
+    51,
+    97
+   ],
+   "doc": "Given an object type this creates a decorator that will work similar to :func:`pass_obj` but instead of passing the object of the current context, it will find the innermost context of type :func:`obj",
+   "kwargs": [
+    "ensure"
+   ],
+   "test_files": 1,
+   "test_mentions": 6
+  },
+  {
+   "name": "pass_meta_key",
+   "kind": "function",
+   "module": "src/click/decorators.py",
+   "lines": [
+    100,
+    130
+   ],
+   "doc": "Create a decorator that passes a key from :attr:`click.Context.meta` as the first argument to the decorated function.",
+   "kwargs": [
+    "doc_description"
+   ],
+   "test_files": 1,
+   "test_mentions": 4
+  },
+  {
+   "name": "command",
+   "kind": "function",
+   "module": "src/click/decorators.py",
+   "lines": [
+    138,
+    138
+   ],
+   "doc": "",
+   "kwargs": [],
+   "test_files": 20,
+   "test_mentions": 448
+  },
+  {
+   "name": "command",
+   "kind": "function",
+   "module": "src/click/decorators.py",
+   "lines": [
+    144,
+    148
+   ],
+   "doc": "",
+   "kwargs": [
+    "cls"
+   ],
+   "test_files": 20,
+   "test_mentions": 448
+  },
+  {
+   "name": "command",
+   "kind": "function",
+   "module": "src/click/decorators.py",
+   "lines": [
+    153,
+    158
+   ],
+   "doc": "",
+   "kwargs": [
+    "cls"
+   ],
+   "test_files": 20,
+   "test_mentions": 448
+  },
+  {
+   "name": "command",
+   "kind": "function",
+   "module": "src/click/decorators.py",
+   "lines": [
+    163,
+    165
+   ],
+   "doc": "",
+   "kwargs": [
+    "cls"
+   ],
+   "test_files": 20,
+   "test_mentions": 448
+  },
+  {
+   "name": "command",
+   "kind": "function",
+   "module": "src/click/decorators.py",
+   "lines": [
+    168,
+    255
+   ],
+   "doc": "Creates a new :class:`Command` and uses the decorated function as callback.  This will also automatically attach all decorated :func:`option`\\s and :func:`argument`\\s as parameters to the command.",
+   "kwargs": [
+    "cls"
+   ],
+   "test_files": 20,
+   "test_mentions": 448
+  },
+  {
+   "name": "group",
+   "kind": "function",
+   "module": "src/click/decorators.py",
+   "lines": [
+    263,
+    263
+   ],
+   "doc": "",
+   "kwargs": [],
+   "test_files": 12,
+   "test_mentions": 92
+  },
+  {
+   "name": "group",
+   "kind": "function",
+   "module": "src/click/decorators.py",
+   "lines": [
+    269,
+    273
+   ],
+   "doc": "",
+   "kwargs": [
+    "cls"
+   ],
+   "test_files": 12,
+   "test_mentions": 92
+  },
+  {
+   "name": "group",
+   "kind": "function",
+   "module": "src/click/decorators.py",
+   "lines": [
+    278,
+    283
+   ],
+   "doc": "",
+   "kwargs": [
+    "cls"
+   ],
+   "test_files": 12,
+   "test_mentions": 92
+  },
+  {
+   "name": "group",
+   "kind": "function",
+   "module": "src/click/decorators.py",
+   "lines": [
+    288,
+    290
+   ],
+   "doc": "",
+   "kwargs": [
+    "cls"
+   ],
+   "test_files": 12,
+   "test_mentions": 92
+  },
+  {
+   "name": "group",
+   "kind": "function",
+   "module": "src/click/decorators.py",
+   "lines": [
+    293,
+    311
+   ],
+   "doc": "Creates a new :class:`Group` with a function as callback.  This works otherwise the same as :func:`command` just that the `cls` parameter is set to :class:`Group`.",
+   "kwargs": [
+    "cls"
+   ],
+   "test_files": 12,
+   "test_mentions": 92
+  },
+  {
+   "name": "argument",
+   "kind": "function",
+   "module": "src/click/decorators.py",
+   "lines": [
+    324,
+    349
+   ],
+   "doc": "Attaches an argument to the command.  All positional arguments are passed as parameter declarations to :class:`Argument`; all keyword arguments are forwarded unchanged (except ``cls``). This is equiva",
+   "kwargs": [
+    "cls"
+   ],
+   "test_files": 17,
+   "test_mentions": 174
+  },
+  {
+   "name": "option",
+   "kind": "function",
+   "module": "src/click/decorators.py",
+   "lines": [
+    352,
+    377
+   ],
+   "doc": "Attaches an option to the command.  All positional arguments are passed as parameter declarations to :class:`Option`; all keyword arguments are forwarded unchanged (except ``cls``). This is equivalent",
+   "kwargs": [
+    "cls"
+   ],
+   "test_files": 17,
+   "test_mentions": 355
+  },
+  {
+   "name": "confirmation_option",
+   "kind": "function",
+   "module": "src/click/decorators.py",
+   "lines": [
+    380,
+    401
+   ],
+   "doc": "Add a ``--yes`` option which shows a prompt before continuing if not passed. If the prompt is declined, the program will exit.",
+   "kwargs": [],
+   "test_files": 0,
+   "test_mentions": 0
+  },
+  {
+   "name": "password_option",
+   "kind": "function",
+   "module": "src/click/decorators.py",
+   "lines": [
+    404,
+    418
+   ],
+   "doc": "Add a ``--password`` option which prompts for a password, hiding input and asking to enter the value again for confirmation.",
+   "kwargs": [],
+   "test_files": 0,
+   "test_mentions": 0
+  },
+  {
+   "name": "version_option",
+   "kind": "function",
+   "module": "src/click/decorators.py",
+   "lines": [
+    421,
+    556
+   ],
+   "doc": "Add a ``--version`` option which immediately prints the version number and exits the program.",
+   "kwargs": [
+    "package_name",
+    "prog_name",
+    "message"
+   ],
+   "test_files": 1,
+   "test_mentions": 4
+  },
+  {
+   "name": "custom_version_option",
+   "kind": "function",
+   "module": "src/click/decorators.py",
+   "lines": [
+    559,
+    598
+   ],
+   "doc": "Add a ``--version`` option whose output is produced by ``callback``.",
+   "kwargs": [],
+   "test_files": 1,
+   "test_mentions": 2
+  },
+  {
+   "name": "help_option",
+   "kind": "function",
+   "module": "src/click/decorators.py",
+   "lines": [
+    601,
+    625
+   ],
+   "doc": "Pre-configured ``--help`` option which immediately prints the help page and exits the program.",
+   "kwargs": [],
+   "test_files": 4,
+   "test_mentions": 7
+  },
+  {
+   "name": "ClickException",
+   "kind": "class",
+   "module": "src/click/exceptions.py",
+   "lines": [
+    35,
+    65
+   ],
+   "doc": "An exception that Click can handle and show to the user.",
+   "bases": [
+    "Exception"
+   ],
+   "init_kwargs": [
+    "message"
+   ],
+   "methods": [
+    "format_message",
+    "show"
+   ],
+   "hooks": [
+    "format_message"
+   ],
+   "test_files": 4,
+   "test_mentions": 6
+  },
+  {
+   "name": "UsageError",
+   "kind": "class",
+   "module": "src/click/exceptions.py",
+   "lines": [
+    68,
+    111
+   ],
+   "doc": "An internal exception that signals a usage error.  This typically aborts any further handling.",
+   "bases": [
+    "ClickException"
+   ],
+   "init_kwargs": [
+    "message",
+    "ctx"
+   ],
+   "methods": [
+    "show"
+   ],
+   "hooks": [],
+   "test_files": 0,
+   "test_mentions": 0
+  },
+  {
+   "name": "BadParameter",
+   "kind": "class",
+   "module": "src/click/exceptions.py",
+   "lines": [
+    114,
+    156
+   ],
+   "doc": "An exception that formats out a standardized error message for a bad parameter.  This is useful when thrown from a callback or type as Click will attach contextual information to it (for instance, whi",
+   "bases": [
+    "UsageError"
+   ],
+   "init_kwargs": [
+    "message",
+    "ctx",
+    "param",
+    "param_hint"
+   ],
+   "methods": [
+    "format_message"
+   ],
+   "hooks": [
+    "format_message"
+   ],
+   "test_files": 9,
+   "test_mentions": 18
+  },
+  {
+   "name": "MissingParameter",
+   "kind": "class",
+   "module": "src/click/exceptions.py",
+   "lines": [
+    159,
+    229
+   ],
+   "doc": "Raised if click required an option or argument but it was not provided when invoking the script.",
+   "bases": [
+    "BadParameter"
+   ],
+   "init_kwargs": [
+    "message",
+    "ctx",
+    "param",
+    "param_hint",
+    "param_type"
+   ],
+   "methods": [
+    "format_message"
+   ],
+   "hooks": [
+    "format_message"
+   ],
+   "test_files": 3,
+   "test_mentions": 6
+  },
+  {
+   "name": "NoSuchOption",
+   "kind": "class",
+   "module": "src/click/exceptions.py",
+   "lines": [
+    232,
+    265
+   ],
+   "doc": "Raised if Click attempted to handle an option that does not exist.",
+   "bases": [
+    "UsageError"
+   ],
+   "init_kwargs": [
+    "option_name",
+    "message",
+    "possibilities",
+    "ctx"
+   ],
+   "methods": [
+    "format_message"
+   ],
+   "hooks": [
+    "format_message"
+   ],
+   "test_files": 0,
+   "test_mentions": 0
+  },
+  {
+   "name": "NoSuchCommand",
+   "kind": "class",
+   "module": "src/click/exceptions.py",
+   "lines": [
+    268,
+    301
+   ],
+   "doc": "Raised if Click attempted to handle a command that does not exist.",
+   "bases": [
+    "UsageError"
+   ],
+   "init_kwargs": [
+    "command_name",
+    "message",
+    "possibilities",
+    "ctx"
+   ],
+   "methods": [
+    "format_message"
+   ],
+   "hooks": [
+    "format_message"
+   ],
+   "test_files": 0,
+   "test_mentions": 0
+  },
+  {
+   "name": "BadOptionUsage",
+   "kind": "class",
+   "module": "src/click/exceptions.py",
+   "lines": [
+    304,
+    320
+   ],
+   "doc": "Raised if an option is generally supplied but the use of the option was incorrect.  This is for instance raised if the number of arguments for an option is not correct.",
+   "bases": [
+    "UsageError"
+   ],
+   "init_kwargs": [
+    "option_name",
+    "message",
+    "ctx"
+   ],
+   "methods": [],
+   "hooks": [],
+   "test_files": 0,
+   "test_mentions": 0
+  },
+  {
+   "name": "BadArgumentUsage",
+   "kind": "class",
+   "module": "src/click/exceptions.py",
+   "lines": [
+    323,
+    329
+   ],
+   "doc": "Raised if an argument is generally supplied but the use of the argument was incorrect.  This is for instance raised if the number of values for an argument is not correct.",
+   "bases": [
+    "UsageError"
+   ],
+   "init_kwargs": [],
+   "methods": [],
+   "hooks": [],
+   "test_files": 0,
+   "test_mentions": 0
+  },
+  {
+   "name": "NoArgsIsHelpError",
+   "kind": "class",
+   "module": "src/click/exceptions.py",
+   "lines": [
+    332,
+    339
+   ],
+   "doc": "",
+   "bases": [
+    "UsageError"
+   ],
+   "init_kwargs": [
+    "ctx"
+   ],
+   "methods": [
+    "show"
+   ],
+   "hooks": [],
+   "test_files": 0,
+   "test_mentions": 0
+  },
+  {
+   "name": "FileError",
+   "kind": "class",
+   "module": "src/click/exceptions.py",
+   "lines": [
+    342,
+    359
+   ],
+   "doc": "Raised if a file cannot be opened.",
+   "bases": [
+    "ClickException"
+   ],
+   "init_kwargs": [
+    "filename",
+    "hint"
+   ],
+   "methods": [
+    "format_message"
+   ],
+   "hooks": [
+    "format_message"
+   ],
+   "test_files": 1,
+   "test_mentions": 1
+  },
+  {
+   "name": "Abort",
+   "kind": "class",
+   "module": "src/click/exceptions.py",
+   "lines": [
+    362,
+    363
+   ],
+   "doc": "An internal signalling exception that signals Click to abort.",
+   "bases": [
+    "RuntimeError"
+   ],
+   "init_kwargs": [],
+   "methods": [],
+   "hooks": [],
+   "test_files": 2,
+   "test_mentions": 7
+  },
+  {
+   "name": "Exit",
+   "kind": "class",
+   "module": "src/click/exceptions.py",
+   "lines": [
+    366,
+    378
+   ],
+   "doc": "An exception that indicates that the application should exit with some status code.",
+   "bases": [
+    "RuntimeError"
+   ],
+   "init_kwargs": [
+    "code"
+   ],
+   "methods": [],
+   "hooks": [],
+   "test_files": 1,
+   "test_mentions": 1
+  },
+  {
+   "name": "measure_table",
+   "kind": "function",
+   "module": "src/click/formatting.py",
+   "lines": [
+    14,
+    21
+   ],
+   "doc": "",
+   "kwargs": [],
+   "test_files": 0,
+   "test_mentions": 0
+  },
+  {
+   "name": "iter_rows",
+   "kind": "function",
+   "module": "src/click/formatting.py",
+   "lines": [
+    24,
+    28
+   ],
+   "doc": "",
+   "kwargs": [
+    "col_count"
+   ],
+   "test_files": 0,
+   "test_mentions": 0
+  },
+  {
+   "name": "wrap_text",
+   "kind": "function",
+   "module": "src/click/formatting.py",
+   "lines": [
+    31,
+    107
+   ],
+   "doc": "A helper function that intelligently wraps text.  By default, it assumes that it operates on a single paragraph of text but if the `preserve_paragraphs` parameter is provided it will intelligently han",
+   "kwargs": [
+    "width",
+    "initial_indent",
+    "subsequent_indent",
+    "preserve_paragraphs"
+   ],
+   "test_files": 1,
+   "test_mentions": 6
+  },
+  {
+   "name": "HelpFormatter",
+   "kind": "class",
+   "module": "src/click/formatting.py",
+   "lines": [
+    110,
+    299
+   ],
+   "doc": "This class helps with formatting text-based help pages.  It's usually just needed for very special internal cases, but it's also exposed so that developers can write their own fancy outputs.",
+   "bases": [],
+   "init_kwargs": [
+    "indent_increment",
+    "width",
+    "max_width"
+   ],
+   "methods": [
+    "write",
+    "indent",
+    "dedent",
+    "write_usage",
+    "write_heading",
+    "write_paragraph",
+    "write_text",
+    "write_dl",
+    "section",
+    "indentation",
+    "getvalue"
+   ],
+   "hooks": [
+    "getvalue"
+   ],
+   "test_files": 2,
+   "test_mentions": 7
+  },
+  {
+   "name": "join_options",
+   "kind": "function",
+   "module": "src/click/formatting.py",
+   "lines": [
+    302,
+    320
+   ],
+   "doc": "Given a list of option strings this joins them in the most appropriate way and returns them in the form ``(formatted_string, any_prefix_is_slash)`` where the second item in the tuple is a flag that in",
+   "kwargs": [],
+   "test_files": 0,
+   "test_mentions": 0
+  },
+  {
+   "name": "get_current_context",
+   "kind": "function",
+   "module": "src/click/globals.py",
+   "lines": [
+    13,
+    13
+   ],
+   "doc": "",
+   "kwargs": [],
+   "test_files": 3,
+   "test_mentions": 14
+  },
+  {
+   "name": "get_current_context",
+   "kind": "function",
+   "module": "src/click/globals.py",
+   "lines": [
+    17,
+    17
+   ],
+   "doc": "",
+   "kwargs": [],
+   "test_files": 3,
+   "test_mentions": 14
+  },
+  {
+   "name": "get_current_context",
+   "kind": "function",
+   "module": "src/click/globals.py",
+   "lines": [
+    20,
+    41
+   ],
+   "doc": "Returns the current click context.  This can be used as a way to access the current context object from anywhere.  This is a more implicit alternative to the :func:`pass_context` decorator.  This func",
+   "kwargs": [],
+   "test_files": 3,
+   "test_mentions": 14
+  },
+  {
+   "name": "push_context",
+   "kind": "function",
+   "module": "src/click/globals.py",
+   "lines": [
+    44,
+    46
+   ],
+   "doc": "Pushes a new context to the current stack.",
+   "kwargs": [],
+   "test_files": 0,
+   "test_mentions": 0
+  },
+  {
+   "name": "pop_context",
+   "kind": "function",
+   "module": "src/click/globals.py",
+   "lines": [
+    49,
+    51
+   ],
+   "doc": "Removes the top level from the stack.",
+   "kwargs": [],
+   "test_files": 0,
+   "test_mentions": 0
+  },
+  {
+   "name": "resolve_color_default",
+   "kind": "function",
+   "module": "src/click/globals.py",
+   "lines": [
+    54,
+    67
+   ],
+   "doc": "Internal helper to get the default value of the color flag.  If a value is passed it's returned unchanged, otherwise it's looked up from the current context.",
+   "kwargs": [],
+   "test_files": 0,
+   "test_mentions": 0
+  },
+  {
+   "name": "shell_complete",
+   "kind": "function",
+   "module": "src/click/shell_completion.py",
+   "lines": [
+    19,
+    55
+   ],
+   "doc": "Perform shell completion for the given CLI program.",
+   "kwargs": [
+    "ctx_args",
+    "prog_name",
+    "complete_var",
+    "instruction"
+   ],
+   "test_files": 1,
+   "test_mentions": 4
+  },
+  {
+   "name": "CompletionItem",
+   "kind": "class",
+   "module": "src/click/shell_completion.py",
+   "lines": [
+    67,
+    101
+   ],
+   "doc": "Represents a completion value and metadata about the value. The default metadata is ``type`` to indicate special shell handling, and ``help`` if a shell supports showing a help string next to the valu",
+   "bases": [
+    "t.Generic[_ValueT_co]"
+   ],
+   "init_kwargs": [
+    "value",
+    "type",
+    "help"
+   ],
+   "methods": [],
+   "hooks": [],
+   "test_files": 1,
+   "test_mentions": 5
+  },
+  {
+   "name": "ShellComplete",
+   "kind": "class",
+   "module": "src/click/shell_completion.py",
+   "lines": [
+    277,
+    385
+   ],
+   "doc": "Base class for providing shell completion support. A subclass for a given shell will override attributes and methods to implement the completion instructions (``source`` and ``complete``).",
+   "bases": [],
+   "init_kwargs": [
+    "cli",
+    "ctx_args",
+    "prog_name",
+    "complete_var"
+   ],
+   "methods": [
+    "func_name",
+    "source_vars",
+    "source",
+    "get_completion_args",
+    "get_completions",
+    "format_completion",
+    "complete"
+   ],
+   "hooks": [
+    "get_completion_args",
+    "get_completions",
+    "format_completion"
+   ],
+   "test_files": 1,
+   "test_mentions": 5
+  },
+  {
+   "name": "BashComplete",
+   "kind": "class",
+   "module": "src/click/shell_completion.py",
+   "lines": [
+    388,
+    444
+   ],
+   "doc": "Shell completion for Bash.",
+   "bases": [
+    "ShellComplete"
+   ],
+   "init_kwargs": [],
+   "methods": [
+    "_check_version",
+    "source",
+    "get_completion_args",
+    "format_completion"
+   ],
+   "hooks": [
+    "get_completion_args",
+    "format_completion"
+   ],
+   "test_files": 1,
+   "test_mentions": 1
+  },
+  {
+   "name": "ZshComplete",
+   "kind": "class",
+   "module": "src/click/shell_completion.py",
+   "lines": [
+    447,
+    476
+   ],
+   "doc": "Shell completion for Zsh.",
+   "bases": [
+    "ShellComplete"
+   ],
+   "init_kwargs": [],
+   "methods": [
+    "get_completion_args",
+    "format_completion"
+   ],
+   "hooks": [
+    "get_completion_args",
+    "format_completion"
+   ],
+   "test_files": 1,
+   "test_mentions": 1
+  },
+  {
+   "name": "FishComplete",
+   "kind": "class",
+   "module": "src/click/shell_completion.py",
+   "lines": [
+    479,
+    513
+   ],
+   "doc": "Shell completion for Fish.",
+   "bases": [
+    "ShellComplete"
+   ],
+   "init_kwargs": [],
+   "methods": [
+    "get_completion_args",
+    "format_completion"
+   ],
+   "hooks": [
+    "get_completion_args",
+    "format_completion"
+   ],
+   "test_files": 1,
+   "test_mentions": 2
+  },
+  {
+   "name": "PowerShellComplete",
+   "kind": "class",
+   "module": "src/click/shell_completion.py",
+   "lines": [
+    516,
+    547
+   ],
+   "doc": "Shell completion for PowerShell (Windows PowerShell 5.1+ and pwsh 7+).",
+   "bases": [
+    "ShellComplete"
+   ],
+   "init_kwargs": [],
+   "methods": [
+    "get_completion_args",
+    "format_completion"
+   ],
+   "hooks": [
+    "get_completion_args",
+    "format_completion"
+   ],
+   "test_files": 1,
+   "test_mentions": 2
+  },
+  {
+   "name": "add_completion_class",
+   "kind": "function",
+   "module": "src/click/shell_completion.py",
+   "lines": [
+    560,
+    577
+   ],
+   "doc": "Register a :class:`ShellComplete` subclass under the given name. The name will be provided by the completion instruction environment variable during completion.",
+   "kwargs": [
+    "name"
+   ],
+   "test_files": 1,
+   "test_mentions": 5
+  },
+  {
+   "name": "get_completion_class",
+   "kind": "function",
+   "module": "src/click/shell_completion.py",
+   "lines": [
+    581,
+    581
+   ],
+   "doc": "",
+   "kwargs": [],
+   "test_files": 0,
+   "test_mentions": 0
+  },
+  {
+   "name": "get_completion_class",
+   "kind": "function",
+   "module": "src/click/shell_completion.py",
+   "lines": [
+    583,
+    583
+   ],
+   "doc": "",
+   "kwargs": [],
+   "test_files": 0,
+   "test_mentions": 0
+  },
+  {
+   "name": "get_completion_class",
+   "kind": "function",
+   "module": "src/click/shell_completion.py",
+   "lines": [
+    585,
+    585
+   ],
+   "doc": "",
+   "kwargs": [],
+   "test_files": 0,
+   "test_mentions": 0
+  },
+  {
+   "name": "get_completion_class",
+   "kind": "function",
+   "module": "src/click/shell_completion.py",
+   "lines": [
+    587,
+    587
+   ],
+   "doc": "",
+   "kwargs": [],
+   "test_files": 0,
+   "test_mentions": 0
+  },
+  {
+   "name": "get_completion_class",
+   "kind": "function",
+   "module": "src/click/shell_completion.py",
+   "lines": [
+    588,
+    595
+   ],
+   "doc": "Look up a registered :class:`ShellComplete` subclass by the name provided by the completion instruction environment variable. If the name isn't registered, returns ``None``.",
+   "kwargs": [],
+   "test_files": 0,
+   "test_mentions": 0
+  },
+  {
+   "name": "split_arg_string",
+   "kind": "function",
+   "module": "src/click/shell_completion.py",
+   "lines": [
+    598,
+    631
+   ],
+   "doc": "Split an argument string as with :func:`shlex.split`, but don't fail if the string is incomplete. Ignores a missing closing quote or incomplete escape sequence and uses the partial token as-is.",
+   "kwargs": [],
+   "test_files": 2,
+   "test_mentions": 4
+  },
+  {
+   "name": "hidden_prompt_func",
+   "kind": "function",
+   "module": "src/click/termui.py",
+   "lines": [
+    79,
+    82
+   ],
+   "doc": "",
+   "kwargs": [],
+   "test_files": 1,
+   "test_mentions": 2
+  },
+  {
+   "name": "prompt",
+   "kind": "function",
+   "module": "src/click/termui.py",
+   "lines": [
+    139,
+    150
+   ],
+   "doc": "",
+   "kwargs": [
+    "default",
+    "hide_input",
+    "confirmation_prompt",
+    "type",
+    "value_proc",
+    "prompt_suffix",
+    "show_default",
+    "err",
+    "show_choices"
+   ],
+   "test_files": 9,
+   "test_mentions": 171
+  },
+  {
+   "name": "prompt",
+   "kind": "function",
+   "module": "src/click/termui.py",
+   "lines": [
+    154,
+    165
+   ],
+   "doc": "",
+   "kwargs": [
+    "default",
+    "hide_input",
+    "confirmation_prompt",
+    "type",
+    "value_proc",
+    "prompt_suffix",
+    "show_default",
+    "err",
+    "show_choices"
+   ],
+   "test_files": 9,
+   "test_mentions": 171
+  },
+  {
+   "name": "prompt",
+   "kind": "function",
+   "module": "src/click/termui.py",
+   "lines": [
+    168,
+    286
+   ],
+   "doc": "Prompts a user for input.  This is a convenience function that can be used to prompt a user for input later.",
+   "kwargs": [
+    "default",
+    "hide_input",
+    "confirmation_prompt",
+    "type",
+    "value_proc",
+    "prompt_suffix",
+    "show_default",
+    "err",
+    "show_choices"
+   ],
+   "test_files": 9,
+   "test_mentions": 171
+  },
+  {
+   "name": "confirm",
+   "kind": "function",
+   "module": "src/click/termui.py",
+   "lines": [
+    289,
+    345
+   ],
+   "doc": "Prompts for confirmation (yes/no question).",
+   "kwargs": [
+    "default",
+    "abort",
+    "prompt_suffix",
+    "show_default",
+    "err"
+   ],
+   "test_files": 4,
+   "test_mentions": 14
+  },
+  {
+   "name": "get_pager_file",
+   "kind": "function",
+   "module": "src/click/termui.py",
+   "lines": [
+    348,
+    364
+   ],
+   "doc": "Context manager.",
+   "kwargs": [],
+   "test_files": 1,
+   "test_mentions": 17
+  },
+  {
+   "name": "echo_via_pager",
+   "kind": "function",
+   "module": "src/click/termui.py",
+   "lines": [
+    367,
+    399
+   ],
+   "doc": "This function takes a text and shows it via an environment specific pager on stdout.",
+   "kwargs": [
+    "color"
+   ],
+   "test_files": 3,
+   "test_mentions": 14
+  },
+  {
+   "name": "progressbar",
+   "kind": "function",
+   "module": "src/click/termui.py",
+   "lines": [
+    403,
+    419
+   ],
+   "doc": "",
+   "kwargs": [
+    "length",
+    "label",
+    "hidden",
+    "show_eta",
+    "show_percent",
+    "show_pos",
+    "fill_char",
+    "empty_char",
+    "bar_template",
+    "info_sep",
+    "width",
+    "file",
+    "color",
+    "update_min_steps"
+   ],
+   "test_files": 1,
+   "test_mentions": 11
+  },
+  {
+   "name": "progressbar",
+   "kind": "function",
+   "module": "src/click/termui.py",
+   "lines": [
+    423,
+    440
+   ],
+   "doc": "",
+   "kwargs": [
+    "length",
+    "label",
+    "hidden",
+    "show_eta",
+    "show_percent",
+    "show_pos",
+    "item_show_func",
+    "fill_char",
+    "empty_char",
+    "bar_template",
+    "info_sep",
+    "width",
+    "file",
+    "color",
+    "update_min_steps"
+   ],
+   "test_files": 1,
+   "test_mentions": 11
+  },
+  {
+   "name": "progressbar",
+   "kind": "function",
+   "module": "src/click/termui.py",
+   "lines": [
+    443,
+    599
+   ],
+   "doc": "This function creates an iterable context manager that can be used to iterate over something while showing a progress bar.  It will either iterate over the `iterable` or `length` items (that are count",
+   "kwargs": [
+    "length",
+    "label",
+    "hidden",
+    "show_eta",
+    "show_percent",
+    "show_pos",
+    "item_show_func",
+    "fill_char",
+    "empty_char",
+    "bar_template",
+    "info_sep",
+    "width",
+    "file",
+    "color",
+    "update_min_steps"
+   ],
+   "test_files": 1,
+   "test_mentions": 11
+  },
+  {
+   "name": "clear",
+   "kind": "function",
+   "module": "src/click/termui.py",
+   "lines": [
+    602,
+    613
+   ],
+   "doc": "Clears the terminal screen.  This will have the effect of clearing the whole visible space of the terminal and moving the cursor to the top left.  This does not do anything if not connected to a termi",
+   "kwargs": [],
+   "test_files": 3,
+   "test_mentions": 5
+  },
+  {
+   "name": "style",
+   "kind": "function",
+   "module": "src/click/termui.py",
+   "lines": [
+    641,
+    765
+   ],
+   "doc": "Styles a text with ANSI styles and returns the new string.  By default the styling is self contained which means that at the end of the string a reset code is issued.  This can be prevented by passing",
+   "kwargs": [
+    "fg",
+    "bg",
+    "bold",
+    "dim",
+    "underline",
+    "overline",
+    "italic",
+    "blink",
+    "reverse",
+    "strikethrough",
+    "reset"
+   ],
+   "test_files": 6,
+   "test_mentions": 26
+  },
+  {
+   "name": "unstyle",
+   "kind": "function",
+   "module": "src/click/termui.py",
+   "lines": [
+    768,
+    777
+   ],
+   "doc": "Removes ANSI styling information from a string.  Usually it's not necessary to use this function as Click's echo function will automatically remove styling if necessary.",
+   "kwargs": [],
+   "test_files": 1,
+   "test_mentions": 3
+  },
+  {
+   "name": "secho",
+   "kind": "function",
+   "module": "src/click/termui.py",
+   "lines": [
+    780,
+    811
+   ],
+   "doc": "This function combines :func:`echo` and :func:`style` into one call.  As such the following two calls are the same::",
+   "kwargs": [
+    "file",
+    "nl",
+    "err",
+    "color"
+   ],
+   "test_files": 3,
+   "test_mentions": 4
+  },
+  {
+   "name": "edit",
+   "kind": "function",
+   "module": "src/click/termui.py",
+   "lines": [
+    815,
+    821
+   ],
+   "doc": "",
+   "kwargs": [
+    "editor",
+    "env",
+    "require_save",
+    "extension"
+   ],
+   "test_files": 1,
+   "test_mentions": 4
+  },
+  {
+   "name": "edit",
+   "kind": "function",
+   "module": "src/click/termui.py",
+   "lines": [
+    825,
+    831
+   ],
+   "doc": "",
+   "kwargs": [
+    "editor",
+    "env",
+    "require_save",
+    "extension"
+   ],
+   "test_files": 1,
+   "test_mentions": 4
+  },
+  {
+   "name": "edit",
+   "kind": "function",
+   "module": "src/click/termui.py",
+   "lines": [
+    835,
+    845
+   ],
+   "doc": "",
+   "kwargs": [
+    "editor",
+    "env",
+    "require_save",
+    "extension",
+    "filename"
+   ],
+   "test_files": 1,
+   "test_mentions": 4
+  },
+  {
+   "name": "edit",
+   "kind": "function",
+   "module": "src/click/termui.py",
+   "lines": [
+    848,
+    920
+   ],
+   "doc": "Edits the given text in the defined editor.  If an editor is given (should be the full path to the executable but the regular operating system search path is used for finding the executable) it overri",
+   "kwargs": [
+    "editor",
+    "env",
+    "require_save",
+    "extension",
+    "filename"
+   ],
+   "test_files": 1,
+   "test_mentions": 4
+  },
+  {
+   "name": "launch",
+   "kind": "function",
+   "module": "src/click/termui.py",
+   "lines": [
+    923,
+    949
+   ],
+   "doc": "This function launches the given URL (or filename) in the default viewer application for this file type.  If this is an executable, it might launch the executable in a new session.  The return value i",
+   "kwargs": [
+    "wait",
+    "locate"
+   ],
+   "test_files": 0,
+   "test_mentions": 0
+  },
+  {
+   "name": "getchar",
+   "kind": "function",
+   "module": "src/click/termui.py",
+   "lines": [
+    957,
+    984
+   ],
+   "doc": "Fetches a single character from the terminal and returns it.  This will always return a unicode character and under certain rare circumstances this might return more than one character.  The situation",
+   "kwargs": [],
+   "test_files": 3,
+   "test_mentions": 6
+  },
+  {
+   "name": "raw_terminal",
+   "kind": "function",
+   "module": "src/click/termui.py",
+   "lines": [
+    987,
+    990
+   ],
+   "doc": "",
+   "kwargs": [],
+   "test_files": 0,
+   "test_mentions": 0
+  },
+  {
+   "name": "pause",
+   "kind": "function",
+   "module": "src/click/termui.py",
+   "lines": [
+    993,
+    1024
+   ],
+   "doc": "This command stops execution and waits for the user to press any key to continue.  This is similar to the Windows batch \"pause\" command.  If the program is not run through a terminal, this command wil",
+   "kwargs": [
+    "err"
+   ],
+   "test_files": 3,
+   "test_mentions": 4
+  },
+  {
+   "name": "EchoingStdin",
+   "kind": "class",
+   "module": "src/click/testing.py",
+   "lines": [
+    32,
+    67
+   ],
+   "doc": "",
+   "bases": [],
+   "init_kwargs": [
+    "input",
+    "output"
+   ],
+   "methods": [
+    "_echo",
+    "read",
+    "read1",
+    "readline",
+    "readlines"
+   ],
+   "hooks": [],
+   "test_files": 0,
+   "test_mentions": 0
+  },
+  {
+   "name": "BytesIOCopy",
+   "kind": "class",
+   "module": "src/click/testing.py",
+   "lines": [
+    117,
+    135
+   ],
+   "doc": "Patch ``io.BytesIO`` to let the written stream be copied to another.",
+   "bases": [
+    "io.BytesIO"
+   ],
+   "init_kwargs": [
+    "copy_to"
+   ],
+   "methods": [
+    "flush",
+    "write"
+   ],
+   "hooks": [],
+   "test_files": 1,
+   "test_mentions": 5
+  },
+  {
+   "name": "StreamMixer",
+   "kind": "class",
+   "module": "src/click/testing.py",
+   "lines": [
+    138,
+    153
+   ],
+   "doc": "Mixes `<stdout>` and `<stderr>` streams.",
+   "bases": [],
+   "init_kwargs": [],
+   "methods": [],
+   "hooks": [],
+   "test_files": 1,
+   "test_mentions": 10
+  },
+  {
+   "name": "make_input_stream",
+   "kind": "function",
+   "module": "src/click/testing.py",
+   "lines": [
+    211,
+    228
+   ],
+   "doc": "",
+   "kwargs": [
+    "charset"
+   ],
+   "test_files": 0,
+   "test_mentions": 0
+  },
+  {
+   "name": "Result",
+   "kind": "class",
+   "module": "src/click/testing.py",
+   "lines": [
+    231,
+    314
+   ],
+   "doc": "Holds the captured result of an invoked CLI script.",
+   "bases": [],
+   "init_kwargs": [
+    "runner",
+    "stdout_bytes",
+    "stderr_bytes",
+    "output_bytes",
+    "return_value",
+    "exit_code",
+    "exception",
+    "exc_info"
+   ],
+   "methods": [
+    "output",
+    "stdout",
+    "stderr"
+   ],
+   "hooks": [],
+   "test_files": 1,
+   "test_mentions": 1
+  },
+  {
+   "name": "CliRunner",
+   "kind": "class",
+   "module": "src/click/testing.py",
+   "lines": [
+    317,
+    796
+   ],
+   "doc": "The CLI runner provides functionality to invoke a Click command line script for unittesting purposes in a isolated environment.  This only works in single-threaded systems without any concurrency as i",
+   "bases": [],
+   "init_kwargs": [
+    "charset",
+    "env",
+    "echo_stdin",
+    "catch_exceptions",
+    "capture"
+   ],
+   "methods": [
+    "get_default_prog_name",
+    "make_env",
+    "isolation",
+    "invoke",
+    "isolated_filesystem"
+   ],
+   "hooks": [
+    "get_default_prog_name",
+    "make_env",
+    "invoke"
+   ],
+   "test_files": 5,
+   "test_mentions": 78
+  },
+  {
+   "name": "ParamTypeInfoDict",
+   "kind": "class",
+   "module": "src/click/types.py",
+   "lines": [
+    60,
+    62
+   ],
+   "doc": "",
+   "bases": [
+    "t.TypedDict"
+   ],
+   "init_kwargs": [],
+   "methods": [],
+   "hooks": [],
+   "test_files": 0,
+   "test_mentions": 0
+  },
+  {
+   "name": "ParamType",
+   "kind": "class",
+   "module": "src/click/types.py",
+   "lines": [
+    65,
+    239
+   ],
+   "doc": "Represents the type of a parameter. Validates and converts values from the command line or Python into the correct type.",
+   "bases": [
+    "t.Generic[_ValueT_co, _InputT_contra]",
+    "abc.ABC"
+   ],
+   "init_kwargs": [],
+   "methods": [
+    "to_info_dict",
+    "get_metavar",
+    "get_missing_message",
+    "convert",
+    "split_envvar_value",
+    "fail",
+    "shell_complete"
+   ],
+   "hooks": [
+    "get_metavar",
+    "get_missing_message",
+    "convert",
+    "shell_complete"
+   ],
+   "test_files": 8,
+   "test_mentions": 35
+  },
+  {
+   "name": "CompositeParamType",
+   "kind": "class",
+   "module": "src/click/types.py",
+   "lines": [
+    242,
+    247
+   ],
+   "doc": "",
+   "bases": [
+    "ParamType[_ValueT_co]"
+   ],
+   "init_kwargs": [],
+   "methods": [
+    "arity"
+   ],
+   "hooks": [],
+   "test_files": 0,
+   "test_mentions": 0
+  },
+  {
+   "name": "FuncParamType",
+   "kind": "class",
+   "module": "src/click/types.py",
+   "lines": [
+    264,
+    289
+   ],
+   "doc": "",
+   "bases": [
+    "ParamType[_ValueT_co]",
+    "t.Generic[_ValueT_contra, _ValueT_co]"
+   ],
+   "init_kwargs": [
+    "func"
+   ],
+   "methods": [
+    "to_info_dict",
+    "convert"
+   ],
+   "hooks": [
+    "convert"
+   ],
+   "test_files": 3,
+   "test_mentions": 5
+  },
+  {
+   "name": "UnprocessedParamType",
+   "kind": "class",
+   "module": "src/click/types.py",
+   "lines": [
+    292,
+    301
+   ],
+   "doc": "",
+   "bases": [
+    "ParamType[t.Any]"
+   ],
+   "init_kwargs": [],
+   "methods": [
+    "convert"
+   ],
+   "hooks": [
+    "convert"
+   ],
+   "test_files": 0,
+   "test_mentions": 0
+  },
+  {
+   "name": "StringParamType",
+   "kind": "class",
+   "module": "src/click/types.py",
+   "lines": [
+    304,
+    326
+   ],
+   "doc": "",
+   "bases": [
+    "ParamType[str]"
+   ],
+   "init_kwargs": [],
+   "methods": [
+    "convert"
+   ],
+   "hooks": [
+    "convert"
+   ],
+   "test_files": 0,
+   "test_mentions": 0
+  },
+  {
+   "name": "Choice",
+   "kind": "class",
+   "module": "src/click/types.py",
+   "lines": [
+    342,
+    515
+   ],
+   "doc": "The choice type allows a value to be checked against a fixed set of supported values.",
+   "bases": [
+    "ParamType[_ValueT_co]",
+    "t.Generic[_ValueT_co]"
+   ],
+   "init_kwargs": [
+    "choices",
+    "case_sensitive"
+   ],
+   "methods": [
+    "to_info_dict",
+    "_normalized_mapping",
+    "normalize_choice",
+    "get_metavar",
+    "get_missing_message",
+    "convert",
+    "get_invalid_choice_message",
+    "shell_complete"
+   ],
+   "hooks": [
+    "get_metavar",
+    "get_missing_message",
+    "convert",
+    "get_invalid_choice_message",
+    "shell_complete"
+   ],
+   "test_files": 9,
+   "test_mentions": 46
+  },
+  {
+   "name": "DateTimeInfoDict",
+   "kind": "class",
+   "module": "src/click/types.py",
+   "lines": [
+    518,
+    519
+   ],
+   "doc": "",
+   "bases": [
+    "ParamTypeInfoDict"
+   ],
+   "init_kwargs": [],
+   "methods": [],
+   "hooks": [],
+   "test_files": 0,
+   "test_mentions": 0
+  },
+  {
+   "name": "DateTime",
+   "kind": "class",
+   "module": "src/click/types.py",
+   "lines": [
+    522,
+    590
+   ],
+   "doc": "The DateTime type converts date strings into `datetime` objects.",
+   "bases": [
+    "ParamType[datetime]"
+   ],
+   "init_kwargs": [
+    "formats"
+   ],
+   "methods": [
+    "to_info_dict",
+    "get_metavar",
+    "_try_to_convert_date",
+    "convert"
+   ],
+   "hooks": [
+    "get_metavar",
+    "convert"
+   ],
+   "test_files": 2,
+   "test_mentions": 7
+  },
+  {
+   "name": "IntParamType",
+   "kind": "class",
+   "module": "src/click/types.py",
+   "lines": [
+    736,
+    741
+   ],
+   "doc": "",
+   "bases": [
+    "_NumberParamTypeBase[t.SupportsInt | t.SupportsIndex, int]"
+   ],
+   "init_kwargs": [],
+   "methods": [],
+   "hooks": [],
+   "test_files": 0,
+   "test_mentions": 0
+  },
+  {
+   "name": "IntRange",
+   "kind": "class",
+   "module": "src/click/types.py",
+   "lines": [
+    744,
+    765
+   ],
+   "doc": "Restrict an :data:`click.INT` value to a range of accepted values. See :ref:`ranges`.",
+   "bases": [
+    "_NumberRangeBase[int, int]",
+    "IntParamType"
+   ],
+   "init_kwargs": [],
+   "methods": [
+    "_clamp"
+   ],
+   "hooks": [],
+   "test_files": 5,
+   "test_mentions": 24
+  },
+  {
+   "name": "FloatParamType",
+   "kind": "class",
+   "module": "src/click/types.py",
+   "lines": [
+    768,
+    773
+   ],
+   "doc": "",
+   "bases": [
+    "_NumberParamTypeBase[t.SupportsFloat | t.SupportsIndex, float]"
+   ],
+   "init_kwargs": [],
+   "methods": [],
+   "hooks": [],
+   "test_files": 0,
+   "test_mentions": 0
+  },
+  {
+   "name": "FloatRange",
+   "kind": "class",
+   "module": "src/click/types.py",
+   "lines": [
+    776,
+    816
+   ],
+   "doc": "Restrict a :data:`click.FLOAT` value to a range of accepted values. See :ref:`ranges`.",
+   "bases": [
+    "_NumberRangeBase[float, float]",
+    "FloatParamType"
+   ],
+   "init_kwargs": [
+    "min",
+    "max",
+    "min_open",
+    "max_open",
+    "clamp"
+   ],
+   "methods": [
+    "_clamp"
+   ],
+   "hooks": [],
+   "test_files": 2,
+   "test_mentions": 12
+  },
+  {
+   "name": "BoolParamType",
+   "kind": "class",
+   "module": "src/click/types.py",
+   "lines": [
+    819,
+    885
+   ],
+   "doc": "",
+   "bases": [
+    "ParamType[bool]"
+   ],
+   "init_kwargs": [],
+   "methods": [
+    "str_to_bool",
+    "convert"
+   ],
+   "hooks": [
+    "convert"
+   ],
+   "test_files": 0,
+   "test_mentions": 0
+  },
+  {
+   "name": "UUIDParameterType",
+   "kind": "class",
+   "module": "src/click/types.py",
+   "lines": [
+    888,
+    907
+   ],
+   "doc": "",
+   "bases": [
+    "ParamType[uuid.UUID]"
+   ],
+   "init_kwargs": [],
+   "methods": [
+    "convert"
+   ],
+   "hooks": [
+    "convert"
+   ],
+   "test_files": 0,
+   "test_mentions": 0
+  },
+  {
+   "name": "FileInfoDict",
+   "kind": "class",
+   "module": "src/click/types.py",
+   "lines": [
+    910,
+    912
+   ],
+   "doc": "",
+   "bases": [
+    "ParamTypeInfoDict"
+   ],
+   "init_kwargs": [],
+   "methods": [],
+   "hooks": [],
+   "test_files": 0,
+   "test_mentions": 0
+  },
+  {
+   "name": "File",
+   "kind": "class",
+   "module": "src/click/types.py",
+   "lines": [
+    915,
+    1043
+   ],
+   "doc": "Declares a parameter to be a file for reading or writing.  The file is automatically closed once the context tears down (after the command finished working).",
+   "bases": [
+    "ParamType[t.IO[t.Any]]"
+   ],
+   "init_kwargs": [
+    "mode",
+    "encoding",
+    "errors",
+    "lazy",
+    "atomic"
+   ],
+   "methods": [
+    "to_info_dict",
+    "resolve_lazy_flag",
+    "convert",
+    "shell_complete"
+   ],
+   "hooks": [
+    "resolve_lazy_flag",
+    "convert",
+    "shell_complete"
+   ],
+   "test_files": 9,
+   "test_mentions": 26
+  },
+  {
+   "name": "PathInfoDict",
+   "kind": "class",
+   "module": "src/click/types.py",
+   "lines": [
+    1050,
+    1056
+   ],
+   "doc": "",
+   "bases": [
+    "ParamTypeInfoDict"
+   ],
+   "init_kwargs": [],
+   "methods": [],
+   "hooks": [],
+   "test_files": 0,
+   "test_mentions": 0
+  },
+  {
+   "name": "Path",
+   "kind": "class",
+   "module": "src/click/types.py",
+   "lines": [
+    1059,
+    1251
+   ],
+   "doc": "The ``Path`` type is similar to the :class:`File` type, but returns the filename instead of an open file. Various checks can be enabled to validate the type of file and permissions.",
+   "bases": [
+    "ParamType[_PathT_co, str | os.PathLike[str]]",
+    "t.Generic[_PathT_co]"
+   ],
+   "init_kwargs": [
+    "exists",
+    "file_okay",
+    "dir_okay",
+    "writable",
+    "readable",
+    "resolve_path",
+    "allow_dash",
+    "path_type",
+    "executable"
+   ],
+   "methods": [
+    "to_info_dict",
+    "coerce_path_result",
+    "convert",
+    "shell_complete"
+   ],
+   "hooks": [
+    "convert",
+    "shell_complete"
+   ],
+   "test_files": 11,
+   "test_mentions": 44
+  },
+  {
+   "name": "TupleInfoDict",
+   "kind": "class",
+   "module": "src/click/types.py",
+   "lines": [
+    1254,
+    1255
+   ],
+   "doc": "",
+   "bases": [
+    "ParamTypeInfoDict"
+   ],
+   "init_kwargs": [],
+   "methods": [],
+   "hooks": [],
+   "test_files": 0,
+   "test_mentions": 0
+  },
+  {
+   "name": "Tuple",
+   "kind": "class",
+   "module": "src/click/types.py",
+   "lines": [
+    1258,
+    1308
+   ],
+   "doc": "The default behavior of Click is to apply a type on a value directly. This works well in most cases, except for when `nargs` is set to a fixed count and different types should be used for different it",
+   "bases": [
+    "CompositeParamType[tuple[t.Any, ...]]"
+   ],
+   "init_kwargs": [
+    "types"
+   ],
+   "methods": [
+    "to_info_dict",
+    "name",
+    "arity",
+    "convert"
+   ],
+   "hooks": [
+    "convert"
+   ],
+   "test_files": 5,
+   "test_mentions": 13
+  },
+  {
+   "name": "convert_type",
+   "kind": "function",
+   "module": "src/click/types.py",
+   "lines": [
+    1347,
+    1347
+   ],
+   "doc": "",
+   "kwargs": [
+    "default"
+   ],
+   "test_files": 1,
+   "test_mentions": 5
+  },
+  {
+   "name": "convert_type",
+   "kind": "function",
+   "module": "src/click/types.py",
+   "lines": [
+    1349,
+    1351
+   ],
+   "doc": "",
+   "kwargs": [
+    "default"
+   ],
+   "test_files": 1,
+   "test_mentions": 5
+  },
+  {
+   "name": "convert_type",
+   "kind": "function",
+   "module": "src/click/types.py",
+   "lines": [
+    1353,
+    1355
+   ],
+   "doc": "",
+   "kwargs": [
+    "default"
+   ],
+   "test_files": 1,
+   "test_mentions": 5
+  },
+  {
+   "name": "convert_type",
+   "kind": "function",
+   "module": "src/click/types.py",
+   "lines": [
+    1356,
+    1397
+   ],
+   "doc": "Find the most appropriate :class:`ParamType` for the given Python type. If the type isn't provided, it can be inferred from a default value.",
+   "kwargs": [
+    "default"
+   ],
+   "test_files": 1,
+   "test_mentions": 5
+  },
+  {
+   "name": "OptionHelpExtra",
+   "kind": "class",
+   "module": "src/click/types.py",
+   "lines": [
+    1433,
+    1437
+   ],
+   "doc": "",
+   "bases": [
+    "t.TypedDict"
+   ],
+   "init_kwargs": [],
+   "methods": [],
+   "hooks": [],
+   "test_files": 0,
+   "test_mentions": 0
+  },
+  {
+   "name": "make_str",
+   "kind": "function",
+   "module": "src/click/utils.py",
+   "lines": [
+    52,
+    59
+   ],
+   "doc": "Converts a value into a valid string.",
+   "kwargs": [],
+   "test_files": 0,
+   "test_mentions": 0
+  },
+  {
+   "name": "echo",
+   "kind": "function",
+   "module": "src/click/utils.py",
+   "lines": [
+    240,
+    334
+   ],
+   "doc": "Print a message and newline to stdout or a file. This should be used instead of :func:`print` because it provides better support for different data, files, and environments.",
+   "kwargs": [
+    "file",
+    "nl",
+    "err",
+    "color"
+   ],
+   "test_files": 20,
+   "test_mentions": 333
+  },
+  {
+   "name": "open_file",
+   "kind": "function",
+   "module": "src/click/utils.py",
+   "lines": [
+    381,
+    427
+   ],
+   "doc": "Open a file, with extra behavior to handle ``'-'`` to indicate a standard stream, lazy open on write, and atomic write. Similar to the behavior of the :class:`~click.File` param type.",
+   "kwargs": [
+    "mode",
+    "encoding",
+    "errors",
+    "lazy",
+    "atomic"
+   ],
+   "test_files": 1,
+   "test_mentions": 8
+  },
+  {
+   "name": "format_filename",
+   "kind": "function",
+   "module": "src/click/utils.py",
+   "lines": [
+    430,
+    469
+   ],
+   "doc": "Format a filename as a string for display. Ensures the filename can be displayed by replacing any invalid bytes or surrogate escapes in the name with the replacement character ``\ufffd``.",
+   "kwargs": [
+    "shorten"
+   ],
+   "test_files": 1,
+   "test_mentions": 5
+  },
+  {
+   "name": "get_app_dir",
+   "kind": "function",
+   "module": "src/click/utils.py",
+   "lines": [
+    472,
+    518
+   ],
+   "doc": "Returns the config folder for the application.  The default behavior is to return whatever is most appropriate for the operating system.",
+   "kwargs": [
+    "roaming",
+    "force_posix"
+   ],
+   "test_files": 0,
+   "test_mentions": 0
+  }
+ ],
+ "families": {
+  "t.Generic": [
+   "Choice",
+   "CompletionItem",
+   "FuncParamType",
+   "ParamType",
+   "Path",
+   "ProgressBar"
+  ],
+  "Parameter": [
+   "Argument",
+   "Option"
+  ],
+  "ClickException": [
+   "FileError",
+   "UsageError"
+  ],
+  "UsageError": [
+   "BadArgumentUsage",
+   "BadOptionUsage",
+   "BadParameter",
+   "NoArgsIsHelpError",
+   "NoSuchCommand",
+   "NoSuchOption"
+  ],
+  "RuntimeError": [
+   "Abort",
+   "Exit"
+  ],
+  "ShellComplete": [
+   "BashComplete",
+   "FishComplete",
+   "PowerShellComplete",
+   "ZshComplete"
+  ],
+  "t.TypedDict": [
+   "OptionHelpExtra",
+   "ParamTypeInfoDict"
+  ],
+  "ParamType": [
+   "BoolParamType",
+   "Choice",
+   "CompositeParamType",
+   "DateTime",
+   "File",
+   "FuncParamType",
+   "Path",
+   "StringParamType",
+   "UUIDParameterType",
+   "UnprocessedParamType"
+  ],
+  "ParamTypeInfoDict": [
+   "DateTimeInfoDict",
+   "FileInfoDict",
+   "PathInfoDict",
+   "TupleInfoDict"
+  ],
+  "_NumberParamTypeBase": [
+   "FloatParamType",
+   "IntParamType"
+  ],
+  "_NumberRangeBase": [
+   "FloatRange",
+   "IntRange"
+  ]
+ },
+ "extension_points": [
+  {
+   "kind": "new-constructor-option",
+   "anchor": "Option",
+   "module": "src/click/core.py",
+   "evidence": "17 kwargs, e.g. param_decls, show_default, prompt, confirmation_prompt, prompt_required, hide_input",
+   "score": 29
+  },
+  {
+   "kind": "new-constructor-option",
+   "anchor": "Context",
+   "module": "src/click/core.py",
+   "evidence": "16 kwargs, e.g. command, parent, info_name, obj, auto_envvar_prefix, default_map",
+   "score": 28
+  },
+  {
+   "kind": "new-constructor-option",
+   "anchor": "Command",
+   "module": "src/click/core.py",
+   "evidence": "12 kwargs, e.g. name, context_settings, callback, params, help, epilog",
+   "score": 28
+  },
+  {
+   "kind": "new-constructor-option",
+   "anchor": "Parameter",
+   "module": "src/click/core.py",
+   "evidence": "14 kwargs, e.g. param_decls, type, required, default, callback, nargs",
+   "score": 21
+  },
+  {
+   "kind": "new-constructor-option",
+   "anchor": "Path",
+   "module": "src/click/types.py",
+   "evidence": "9 kwargs, e.g. exists, file_okay, dir_okay, writable, readable, resolve_path",
+   "score": 20
+  },
+  {
+   "kind": "new-constructor-option",
+   "anchor": "ProgressBar",
+   "module": "src/click/_termui_impl.py",
+   "evidence": "16 kwargs, e.g. iterable, length, fill_char, empty_char, bar_template, info_sep",
+   "score": 16
+  },
+  {
+   "kind": "behaviour-hook",
+   "anchor": "Command.format_usage",
+   "module": "src/click/core.py",
+   "evidence": "hook method on Command (16 test files reference the class)",
+   "score": 16
+  },
+  {
+   "kind": "behaviour-hook",
+   "anchor": "Command.make_parser",
+   "module": "src/click/core.py",
+   "evidence": "hook method on Command (16 test files reference the class)",
+   "score": 16
+  },
+  {
+   "kind": "behaviour-hook",
+   "anchor": "Command.format_help",
+   "module": "src/click/core.py",
+   "evidence": "hook method on Command (16 test files reference the class)",
+   "score": 16
+  },
+  {
+   "kind": "behaviour-hook",
+   "anchor": "Command.format_help_text",
+   "module": "src/click/core.py",
+   "evidence": "hook method on Command (16 test files reference the class)",
+   "score": 16
+  },
+  {
+   "kind": "behaviour-hook",
+   "anchor": "Command.format_options",
+   "module": "src/click/core.py",
+   "evidence": "hook method on Command (16 test files reference the class)",
+   "score": 16
+  },
+  {
+   "kind": "behaviour-hook",
+   "anchor": "Command.format_arguments",
+   "module": "src/click/core.py",
+   "evidence": "hook method on Command (16 test files reference the class)",
+   "score": 16
+  },
+  {
+   "kind": "behaviour-hook",
+   "anchor": "Command.format_epilog",
+   "module": "src/click/core.py",
+   "evidence": "hook method on Command (16 test files reference the class)",
+   "score": 16
+  },
+  {
+   "kind": "behaviour-hook",
+   "anchor": "Command.make_context",
+   "module": "src/click/core.py",
+   "evidence": "hook method on Command (16 test files reference the class)",
+   "score": 16
+  },
+  {
+   "kind": "behaviour-hook",
+   "anchor": "Command.parse_args",
+   "module": "src/click/core.py",
+   "evidence": "hook method on Command (16 test files reference the class)",
+   "score": 16
+  },
+  {
+   "kind": "behaviour-hook",
+   "anchor": "Command.invoke",
+   "module": "src/click/core.py",
+   "evidence": "hook method on Command (16 test files reference the class)",
+   "score": 16
+  },
+  {
+   "kind": "behaviour-hook",
+   "anchor": "Context.make_formatter",
+   "module": "src/click/core.py",
+   "evidence": "hook method on Context (12 test files reference the class)",
+   "score": 12
+  },
+  {
+   "kind": "behaviour-hook",
+   "anchor": "Context.invoke",
+   "module": "src/click/core.py",
+   "evidence": "hook method on Context (12 test files reference the class)",
+   "score": 12
+  },
+  {
+   "kind": "behaviour-hook",
+   "anchor": "Context.invoke",
+   "module": "src/click/core.py",
+   "evidence": "hook method on Context (12 test files reference the class)",
+   "score": 12
+  },
+  {
+   "kind": "behaviour-hook",
+   "anchor": "Context.invoke",
+   "module": "src/click/core.py",
+   "evidence": "hook method on Context (12 test files reference the class)",
+   "score": 12
+  },
+  {
+   "kind": "behaviour-hook",
+   "anchor": "Option.resolve_envvar_value",
+   "module": "src/click/core.py",
+   "evidence": "hook method on Option (12 test files reference the class)",
+   "score": 12
+  },
+  {
+   "kind": "behaviour-hook",
+   "anchor": "Path.convert",
+   "module": "src/click/types.py",
+   "evidence": "hook method on Path (11 test files reference the class)",
+   "score": 11
+  },
+  {
+   "kind": "new-subclass",
+   "anchor": "ParamType",
+   "module": "src/click/types.py",
+   "evidence": "10 existing subclasses: BoolParamType, Choice, CompositeParamType, DateTime, File, FuncParamType, Path, StringParamType",
+   "score": 10
+  },
+  {
+   "kind": "new-constructor-option",
+   "anchor": "Result",
+   "module": "src/click/testing.py",
+   "evidence": "8 kwargs, e.g. runner, stdout_bytes, stderr_bytes, output_bytes, return_value, exit_code",
+   "score": 9
+  },
+  {
+   "kind": "behaviour-hook",
+   "anchor": "Argument.make_metavar",
+   "module": "src/click/core.py",
+   "evidence": "hook method on Argument (9 test files reference the class)",
+   "score": 9
+  },
+  {
+   "kind": "behaviour-hook",
+   "anchor": "BadParameter.format_message",
+   "module": "src/click/exceptions.py",
+   "evidence": "hook method on BadParameter (9 test files reference the class)",
+   "score": 9
+  },
+  {
+   "kind": "behaviour-hook",
+   "anchor": "Choice.convert",
+   "module": "src/click/types.py",
+   "evidence": "hook method on Choice (9 test files reference the class)",
+   "score": 9
+  },
+  {
+   "kind": "behaviour-hook",
+   "anchor": "File.resolve_lazy_flag",
+   "module": "src/click/types.py",
+   "evidence": "hook method on File (9 test files reference the class)",
+   "score": 9
+  },
+  {
+   "kind": "behaviour-hook",
+   "anchor": "File.convert",
+   "module": "src/click/types.py",
+   "evidence": "hook method on File (9 test files reference the class)",
+   "score": 9
+  },
+  {
+   "kind": "behaviour-hook",
+   "anchor": "ParamType.convert",
+   "module": "src/click/types.py",
+   "evidence": "hook method on ParamType (8 test files reference the class)",
+   "score": 8
+  },
+  {
+   "kind": "behaviour-hook",
+   "anchor": "Group.format_options",
+   "module": "src/click/core.py",
+   "evidence": "hook method on Group (7 test files reference the class)",
+   "score": 7
+  },
+  {
+   "kind": "behaviour-hook",
+   "anchor": "Group.format_commands",
+   "module": "src/click/core.py",
+   "evidence": "hook method on Group (7 test files reference the class)",
+   "score": 7
+  },
+  {
+   "kind": "behaviour-hook",
+   "anchor": "Group.parse_args",
+   "module": "src/click/core.py",
+   "evidence": "hook method on Group (7 test files reference the class)",
+   "score": 7
+  },
+  {
+   "kind": "behaviour-hook",
+   "anchor": "Group.invoke",
+   "module": "src/click/core.py",
+   "evidence": "hook method on Group (7 test files reference the class)",
+   "score": 7
+  },
+  {
+   "kind": "behaviour-hook",
+   "anchor": "Group.resolve_command",
+   "module": "src/click/core.py",
+   "evidence": "hook method on Group (7 test files reference the class)",
+   "score": 7
+  },
+  {
+   "kind": "behaviour-hook",
+   "anchor": "Parameter.make_metavar",
+   "module": "src/click/core.py",
+   "evidence": "hook method on Parameter (7 test files reference the class)",
+   "score": 7
+  },
+  {
+   "kind": "behaviour-hook",
+   "anchor": "Parameter.resolve_envvar_value",
+   "module": "src/click/core.py",
+   "evidence": "hook method on Parameter (7 test files reference the class)",
+   "score": 7
+  },
+  {
+   "kind": "new-subclass",
+   "anchor": "UsageError",
+   "module": "src/click/exceptions.py",
+   "evidence": "6 existing subclasses: BadArgumentUsage, BadOptionUsage, BadParameter, NoArgsIsHelpError, NoSuchCommand, NoSuchOption",
+   "score": 6
+  },
+  {
+   "kind": "behaviour-hook",
+   "anchor": "CliRunner.make_env",
+   "module": "src/click/testing.py",
+   "evidence": "hook method on CliRunner (5 test files reference the class)",
+   "score": 5
+  },
+  {
+   "kind": "behaviour-hook",
+   "anchor": "CliRunner.invoke",
+   "module": "src/click/testing.py",
+   "evidence": "hook method on CliRunner (5 test files reference the class)",
+   "score": 5
+  },
+  {
+   "kind": "behaviour-hook",
+   "anchor": "Tuple.convert",
+   "module": "src/click/types.py",
+   "evidence": "hook method on Tuple (5 test files reference the class)",
+   "score": 5
+  },
+  {
+   "kind": "new-subclass",
+   "anchor": "ShellComplete",
+   "module": "src/click/shell_completion.py",
+   "evidence": "4 existing subclasses: BashComplete, FishComplete, PowerShellComplete, ZshComplete",
+   "score": 4
+  },
+  {
+   "kind": "new-subclass",
+   "anchor": "ParamTypeInfoDict",
+   "module": "src/click/types.py",
+   "evidence": "4 existing subclasses: DateTimeInfoDict, FileInfoDict, PathInfoDict, TupleInfoDict",
+   "score": 4
+  },
+  {
+   "kind": "behaviour-hook",
+   "anchor": "ClickException.format_message",
+   "module": "src/click/exceptions.py",
+   "evidence": "hook method on ClickException (4 test files reference the class)",
+   "score": 4
+  },
+  {
+   "kind": "behaviour-hook",
+   "anchor": "MissingParameter.format_message",
+   "module": "src/click/exceptions.py",
+   "evidence": "hook method on MissingParameter (3 test files reference the class)",
+   "score": 3
+  },
+  {
+   "kind": "behaviour-hook",
+   "anchor": "FuncParamType.convert",
+   "module": "src/click/types.py",
+   "evidence": "hook method on FuncParamType (3 test files reference the class)",
+   "score": 3
+  },
+  {
+   "kind": "behaviour-hook",
+   "anchor": "DateTime.convert",
+   "module": "src/click/types.py",
+   "evidence": "hook method on DateTime (2 test files reference the class)",
+   "score": 2
+  },
+  {
+   "kind": "behaviour-hook",
+   "anchor": "FileError.format_message",
+   "module": "src/click/exceptions.py",
+   "evidence": "hook method on FileError (1 test files reference the class)",
+   "score": 1
+  },
+  {
+   "kind": "behaviour-hook",
+   "anchor": "ShellComplete.format_completion",
+   "module": "src/click/shell_completion.py",
+   "evidence": "hook method on ShellComplete (1 test files reference the class)",
+   "score": 1
+  },
+  {
+   "kind": "behaviour-hook",
+   "anchor": "BashComplete.format_completion",
+   "module": "src/click/shell_completion.py",
+   "evidence": "hook method on BashComplete (1 test files reference the class)",
+   "score": 1
+  },
+  {
+   "kind": "behaviour-hook",
+   "anchor": "ZshComplete.format_completion",
+   "module": "src/click/shell_completion.py",
+   "evidence": "hook method on ZshComplete (1 test files reference the class)",
+   "score": 1
+  },
+  {
+   "kind": "behaviour-hook",
+   "anchor": "FishComplete.format_completion",
+   "module": "src/click/shell_completion.py",
+   "evidence": "hook method on FishComplete (1 test files reference the class)",
+   "score": 1
+  },
+  {
+   "kind": "behaviour-hook",
+   "anchor": "PowerShellComplete.format_completion",
+   "module": "src/click/shell_completion.py",
+   "evidence": "hook method on PowerShellComplete (1 test files reference the class)",
+   "score": 1
+  },
+  {
+   "kind": "behaviour-hook",
+   "anchor": "ProgressBar.format_eta",
+   "module": "src/click/_termui_impl.py",
+   "evidence": "hook method on ProgressBar (0 test files reference the class)",
+   "score": 0
+  },
+  {
+   "kind": "behaviour-hook",
+   "anchor": "ProgressBar.format_pos",
+   "module": "src/click/_termui_impl.py",
+   "evidence": "hook method on ProgressBar (0 test files reference the class)",
+   "score": 0
+  },
+  {
+   "kind": "behaviour-hook",
+   "anchor": "ProgressBar.format_pct",
+   "module": "src/click/_termui_impl.py",
+   "evidence": "hook method on ProgressBar (0 test files reference the class)",
+   "score": 0
+  },
+  {
+   "kind": "behaviour-hook",
+   "anchor": "ProgressBar.format_bar",
+   "module": "src/click/_termui_impl.py",
+   "evidence": "hook method on ProgressBar (0 test files reference the class)",
+   "score": 0
+  },
+  {
+   "kind": "behaviour-hook",
+   "anchor": "ProgressBar.format_progress_line",
+   "module": "src/click/_termui_impl.py",
+   "evidence": "hook method on ProgressBar (0 test files reference the class)",
+   "score": 0
+  },
+  {
+   "kind": "behaviour-hook",
+   "anchor": "ProgressBar.make_step",
+   "module": "src/click/_termui_impl.py",
+   "evidence": "hook method on ProgressBar (0 test files reference the class)",
+   "score": 0
+  },
+  {
+   "kind": "behaviour-hook",
+   "anchor": "NoSuchOption.format_message",
+   "module": "src/click/exceptions.py",
+   "evidence": "hook method on NoSuchOption (0 test files reference the class)",
+   "score": 0
+  },
+  {
+   "kind": "behaviour-hook",
+   "anchor": "NoSuchCommand.format_message",
+   "module": "src/click/exceptions.py",
+   "evidence": "hook method on NoSuchCommand (0 test files reference the class)",
+   "score": 0
+  },
+  {
+   "kind": "behaviour-hook",
+   "anchor": "UnprocessedParamType.convert",
+   "module": "src/click/types.py",
+   "evidence": "hook method on UnprocessedParamType (0 test files reference the class)",
+   "score": 0
+  },
+  {
+   "kind": "behaviour-hook",
+   "anchor": "StringParamType.convert",
+   "module": "src/click/types.py",
+   "evidence": "hook method on StringParamType (0 test files reference the class)",
+   "score": 0
+  },
+  {
+   "kind": "behaviour-hook",
+   "anchor": "BoolParamType.convert",
+   "module": "src/click/types.py",
+   "evidence": "hook method on BoolParamType (0 test files reference the class)",
+   "score": 0
+  },
+  {
+   "kind": "behaviour-hook",
+   "anchor": "UUIDParameterType.convert",
+   "module": "src/click/types.py",
+   "evidence": "hook method on UUIDParameterType (0 test files reference the class)",
+   "score": 0
+  }
+ ]
+}

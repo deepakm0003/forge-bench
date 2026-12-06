@@ -1,0 +1,40 @@
+[forge] pytest exit status: 1
+            cmd_left, sep, suffix = cmd_name.rpartition("-")
+    
+            if sep and suffix in {"command", "cmd", "group", "grp"}:
+                cmd_name = cmd_left
+    
+>       cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Command.__init__() got an unexpected keyword argument 'help_section'
+
+src/click/decorators.py:248: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_forge_help_sections.py::test_attribute_defaults - Attribute...
+FAILED tests/test_forge_help_sections.py::test_decorators_forward_help_section
+FAILED tests/test_forge_help_sections.py::test_default_section_first_then_first_appearance
+FAILED tests/test_forge_help_sections.py::test_help_text_is_still_shown_in_sections
+FAILED tests/test_forge_help_sections.py::test_default_section_omitted_when_every_command_has_a_section
+FAILED tests/test_forge_help_sections.py::test_hidden_commands_are_excluded_and_empty_sections_dropped
+FAILED tests/test_forge_help_sections.py::test_section_order_controls_custom_sections
+FAILED tests/test_forge_help_sections.py::test_section_order_partial_and_unknown_names
+FAILED tests/test_forge_help_sections.py::test_default_section_cannot_be_reordered
+FAILED tests/test_forge_help_sections.py::test_subgroups_can_have_sections_and_their_own_order
+FAILED tests/test_forge_help_sections.py::test_custom_list_commands_order_is_respected
+FAILED tests/test_forge_help_sections.py::test_command_collection_uses_sections
+FAILED tests/test_forge_help_sections.py::test_columns_are_aligned_per_section
+13 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 6.90s
+[forge] feature tests 0/13 | regression tests 2434/2434 | reward 0.0
+[forge]   feature   failed   tests/test_forge_help_sections.py::test_attribute_defaults
+[forge]   feature   failed   tests/test_forge_help_sections.py::test_columns_are_aligned_per_section
+[forge]   feature   failed   tests/test_forge_help_sections.py::test_command_collection_uses_sections
+[forge]   feature   failed   tests/test_forge_help_sections.py::test_custom_list_commands_order_is_respected
+[forge]   feature   failed   tests/test_forge_help_sections.py::test_decorators_forward_help_section
+[forge]   feature   failed   tests/test_forge_help_sections.py::test_default_section_cannot_be_reordered
+[forge]   feature   failed   tests/test_forge_help_sections.py::test_default_section_first_then_first_appearance
+[forge]   feature   failed   tests/test_forge_help_sections.py::test_default_section_omitted_when_every_command_has_a_section
+[forge]   feature   failed   tests/test_forge_help_sections.py::test_help_text_is_still_shown_in_sections
+[forge]   feature   failed   tests/test_forge_help_sections.py::test_hidden_commands_are_excluded_and_empty_sections_dropped
+[forge]   feature   failed   tests/test_forge_help_sections.py::test_section_order_controls_custom_sections
+[forge]   feature   failed   tests/test_forge_help_sections.py::test_section_order_partial_and_unknown_names
+[forge]   feature   failed   tests/test_forge_help_sections.py::test_subgroups_can_have_sections_and_their_own_order

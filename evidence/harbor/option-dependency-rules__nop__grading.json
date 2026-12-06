@@ -1,0 +1,37 @@
+{
+ "reward": 0.0,
+ "fail_to_pass": {
+  "total": 21,
+  "passed": 0,
+  "failing": {
+   "tests/test_forge_option_rules.py::test_attributes_are_normalized_to_tuples": "failed",
+   "tests/test_forge_option_rules.py::test_callback_not_invoked_on_violation": "failed",
+   "tests/test_forge_option_rules.py::test_conflict_reported_regardless_of_command_line_order": "failed",
+   "tests/test_forge_option_rules.py::test_conflict_with_environment_variable": "failed",
+   "tests/test_forge_option_rules.py::test_conflicts_violated[--debug]": "failed",
+   "tests/test_forge_option_rules.py::test_conflicts_violated[--verbose]": "failed",
+   "tests/test_forge_option_rules.py::test_first_violation_in_declaration_order_is_reported": "failed",
+   "tests/test_forge_option_rules.py::test_help_is_still_available": "failed",
+   "tests/test_forge_option_rules.py::test_no_options_is_fine": "failed",
+   "tests/test_forge_option_rules.py::test_non_conflicting_combination_allowed": "failed",
+   "tests/test_forge_option_rules.py::test_prompted_value_counts_as_provided": "failed",
+   "tests/test_forge_option_rules.py::test_requires_an_argument_uses_its_error_hint": "failed",
+   "tests/test_forge_option_rules.py::test_requires_checked_before_conflicts_for_same_option": "failed",
+   "tests/test_forge_option_rules.py::test_requires_not_satisfied_by_default_map": "failed",
+   "tests/test_forge_option_rules.py::test_requires_satisfied": "failed",
+   "tests/test_forge_option_rules.py::test_requires_satisfied_by_environment_variable": "failed",
+   "tests/test_forge_option_rules.py::test_requires_violated_default_does_not_count": "failed",
+   "tests/test_forge_option_rules.py::test_resilient_parsing_skips_checks": "failed",
+   "tests/test_forge_option_rules.py::test_rules_in_group_subcommand": "failed",
+   "tests/test_forge_option_rules.py::test_unknown_name_detected_even_when_option_not_given": "failed",
+   "tests/test_forge_option_rules.py::test_unknown_parameter_name_raises_type_error": "failed"
+  }
+ },
+ "pass_to_pass": {
+  "total": 2434,
+  "passed": 2434,
+  "failing": {}
+ },
+ "collection_errors": [],
+ "pytest_exitstatus": 1
+}

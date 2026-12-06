@@ -1,0 +1,122 @@
+[
+ {
+  "task_id": "duration-param-type",
+  "agent": "nop",
+  "reward": 0.0,
+  "expected": 0.0,
+  "passed": true,
+  "exception": null,
+  "seconds": 36.1,
+  "job_dir": "C:\\Users\\deepa\\OneDrive\\Documents\\Innodata\\forge-bench\\jobs\\duration-param-type__nop",
+  "command": "harbor run -p C:\\Users\\deepa\\OneDrive\\Documents\\Innodata\\forge-bench\\tasks\\duration-param-type -a nop -k 1 -o C:\\Users\\deepa\\OneDrive\\Documents\\Innodata\\forge-bench\\jobs --no-delete -y --job-name duration-param-type__nop -q",
+  "verifier_summary": "[forge] pytest exit status: 1\n[forge] feature tests 0/46 | regression tests 2434/2434 | reward 0.0\n[forge]   feature   failed   tests/test_forge_duration.py::test_bounds_apply_to_timedelta_values\n[forge]   feature   failed   tests/test_forge_duration.py::test_bounds_through_command_line\n[forge]   feature   failed   tests/test_forge_duration.py::test_command_line_conversion_and_error_exit_code\n[forge]   feature   failed   tests/test_forge_duration.py::test_component_strings[  45m  -expected12]\n[forge]   feature   failed   tests/test_forge_duration.py::test_component_strings[0.25s-expected8]\n[forge]   feature   failed   tests/test_forge_duration.py::test_component_strings[0s-expected13]\n[forge]   feature   failed   tests/test_forge_duration.py::test_component_strings[1.5h-expected7]\n[forge]   feature   failed   tests/test_forge_duration.py::test_component_strings[1h 30m-expected11]\n[forge]   feature   failed   tests/test_forge_duration.py::test_component_strings[1h30m-expected1]\n[forge]   feature   failed   tests/test_forge_duration.py::test_component_strings[1w-expected3]\n[forge]   feature   failed   tests/test_forge_duration.py::test_component_strings[1w2d3h4m5s6ms-expected9]\n[forge]   feature   failed   tests/test_forge_duration.py::test_component_strings[2D12H-expected10]\n[forge]   feature   failed   tests/test_forge_duration.py::test_component_strings[2d-expected2]\n[forge]   feature   failed   tests/test_forge_duration.py::test_component_strings[500ms-expected4]\n[forge]   feature   failed   tests/test_forge_duration.py::test_component_strings[5m-expected5]\n[forge]   feature   failed   tests/test_forge_duration.py::test_component_strings[5ms-expected6]\n[forge]   feature   failed   tests/test_forge_duration.py::test_component_strings[90s-expected0]\n[forge]   feature   failed   tests/test_forge_duration.py::test_default_and_envvar\n[forge]   feature   failed   tests/test_forge_duration.py::test_exported_from_package_and_types_module\n[forge]   feature   failed   tests/test_forge_duration.py::test_info_dict"
+ },
+ {
+  "task_id": "duration-param-type",
+  "agent": "oracle",
+  "reward": 1.0,
+  "expected": 1.0,
+  "passed": true,
+  "exception": null,
+  "seconds": 38.4,
+  "job_dir": "C:\\Users\\deepa\\OneDrive\\Documents\\Innodata\\forge-bench\\jobs\\duration-param-type__oracle",
+  "command": "harbor run -p C:\\Users\\deepa\\OneDrive\\Documents\\Innodata\\forge-bench\\tasks\\duration-param-type -a oracle -k 1 -o C:\\Users\\deepa\\OneDrive\\Documents\\Innodata\\forge-bench\\jobs --no-delete -y --job-name duration-param-type__oracle -q",
+  "verifier_summary": "[forge] pytest exit status: 0\n[forge] feature tests 46/46 | regression tests 2434/2434 | reward 1.0"
+ },
+ {
+  "task_id": "group-command-abbreviations",
+  "agent": "nop",
+  "reward": 0.0,
+  "expected": 0.0,
+  "passed": true,
+  "exception": null,
+  "seconds": 37.4,
+  "job_dir": "C:\\Users\\deepa\\OneDrive\\Documents\\Innodata\\forge-bench\\jobs\\group-command-abbreviations__nop",
+  "command": "harbor run -p C:\\Users\\deepa\\OneDrive\\Documents\\Innodata\\forge-bench\\tasks\\group-command-abbreviations -a nop -k 1 -o C:\\Users\\deepa\\OneDrive\\Documents\\Innodata\\forge-bench\\jobs --no-delete -y --job-name group-command-abbreviations__nop -q",
+  "verifier_summary": "[forge] pytest exit status: 1\n[forge] feature tests 0/25 | regression tests 2434/2434 | reward 0.0\n[forge]   feature   failed   tests/test_forge_abbreviations.py::test_ambiguous_prefix_is_a_usage_error[s-start, status, stop]\n[forge]   feature   failed   tests/test_forge_abbreviations.py::test_ambiguous_prefix_is_a_usage_error[st-start, status, stop]\n[forge]   feature   failed   tests/test_forge_abbreviations.py::test_ambiguous_prefix_is_a_usage_error[sta-start, status]\n[forge]   feature   failed   tests/test_forge_abbreviations.py::test_arguments_after_abbreviation_are_forwarded\n[forge]   feature   failed   tests/test_forge_abbreviations.py::test_chain_mode_resolves_each_abbreviation\n[forge]   feature   failed   tests/test_forge_abbreviations.py::test_default_is_disabled\n[forge]   feature   failed   tests/test_forge_abbreviations.py::test_disabled_group_does_not_expand_prefixes\n[forge]   feature   failed   tests/test_forge_abbreviations.py::test_empty_token_is_not_an_abbreviation\n[forge]   feature   failed   tests/test_forge_abbreviations.py::test_exact_match_wins_over_longer_names\n[forge]   feature   failed   tests/test_forge_abbreviations.py::test_exact_name_still_works\n[forge]   feature   failed   tests/test_forge_abbreviations.py::test_hidden_command_does_not_cause_ambiguity\n[forge]   feature   failed   tests/test_forge_abbreviations.py::test_hidden_commands_cannot_be_abbreviated_but_exact_name_works\n[forge]   feature   failed   tests/test_forge_abbreviations.py::test_invoked_subcommand_is_full_name\n[forge]   feature   failed   tests/test_forge_abbreviations.py::test_lazy_group_uses_list_commands_and_get_command\n[forge]   feature   failed   tests/test_forge_abbreviations.py::test_no_match_keeps_no_such_command_error\n[forge]   feature   failed   tests/test_forge_abbreviations.py::test_resilient_parsing_does_not_raise_on_ambiguity\n[forge]   feature   failed   tests/test_forge_abbreviations.py::test_resolve_command_returns_full_name\n[forge]   feature   failed   tests/test_forge_abbreviations.py::test_setting_is_not_inherited_by_subgroups\n[forge]   feature   failed   tests/test_forge_abbreviations.py::test_subgroup_can_enable_it_independently\n[forge]   feature   failed   tests/test_forge_abbreviations.py::test_token_normalize_func_is_applied_to_names_and_prefix"
+ },
+ {
+  "task_id": "group-command-abbreviations",
+  "agent": "oracle",
+  "reward": 1.0,
+  "expected": 1.0,
+  "passed": true,
+  "exception": null,
+  "seconds": 38.6,
+  "job_dir": "C:\\Users\\deepa\\OneDrive\\Documents\\Innodata\\forge-bench\\jobs\\group-command-abbreviations__oracle",
+  "command": "harbor run -p C:\\Users\\deepa\\OneDrive\\Documents\\Innodata\\forge-bench\\tasks\\group-command-abbreviations -a oracle -k 1 -o C:\\Users\\deepa\\OneDrive\\Documents\\Innodata\\forge-bench\\jobs --no-delete -y --job-name group-command-abbreviations__oracle -q",
+  "verifier_summary": "[forge] pytest exit status: 0\n[forge] feature tests 25/25 | regression tests 2434/2434 | reward 1.0"
+ },
+ {
+  "task_id": "help-command-sections",
+  "agent": "nop",
+  "reward": 0.0,
+  "expected": 0.0,
+  "passed": true,
+  "exception": null,
+  "seconds": 38.4,
+  "job_dir": "C:\\Users\\deepa\\OneDrive\\Documents\\Innodata\\forge-bench\\jobs\\help-command-sections__nop",
+  "command": "harbor run -p C:\\Users\\deepa\\OneDrive\\Documents\\Innodata\\forge-bench\\tasks\\help-command-sections -a nop -k 1 -o C:\\Users\\deepa\\OneDrive\\Documents\\Innodata\\forge-bench\\jobs --no-delete -y --job-name help-command-sections__nop -q",
+  "verifier_summary": "[forge] pytest exit status: 1\n[forge] feature tests 0/13 | regression tests 2434/2434 | reward 0.0\n[forge]   feature   failed   tests/test_forge_help_sections.py::test_attribute_defaults\n[forge]   feature   failed   tests/test_forge_help_sections.py::test_columns_are_aligned_per_section\n[forge]   feature   failed   tests/test_forge_help_sections.py::test_command_collection_uses_sections\n[forge]   feature   failed   tests/test_forge_help_sections.py::test_custom_list_commands_order_is_respected\n[forge]   feature   failed   tests/test_forge_help_sections.py::test_decorators_forward_help_section\n[forge]   feature   failed   tests/test_forge_help_sections.py::test_default_section_cannot_be_reordered\n[forge]   feature   failed   tests/test_forge_help_sections.py::test_default_section_first_then_first_appearance\n[forge]   feature   failed   tests/test_forge_help_sections.py::test_default_section_omitted_when_every_command_has_a_section\n[forge]   feature   failed   tests/test_forge_help_sections.py::test_help_text_is_still_shown_in_sections\n[forge]   feature   failed   tests/test_forge_help_sections.py::test_hidden_commands_are_excluded_and_empty_sections_dropped\n[forge]   feature   failed   tests/test_forge_help_sections.py::test_section_order_controls_custom_sections\n[forge]   feature   failed   tests/test_forge_help_sections.py::test_section_order_partial_and_unknown_names\n[forge]   feature   failed   tests/test_forge_help_sections.py::test_subgroups_can_have_sections_and_their_own_order"
+ },
+ {
+  "task_id": "help-command-sections",
+  "agent": "oracle",
+  "reward": 1.0,
+  "expected": 1.0,
+  "passed": true,
+  "exception": null,
+  "seconds": 38.6,
+  "job_dir": "C:\\Users\\deepa\\OneDrive\\Documents\\Innodata\\forge-bench\\jobs\\help-command-sections__oracle",
+  "command": "harbor run -p C:\\Users\\deepa\\OneDrive\\Documents\\Innodata\\forge-bench\\tasks\\help-command-sections -a oracle -k 1 -o C:\\Users\\deepa\\OneDrive\\Documents\\Innodata\\forge-bench\\jobs --no-delete -y --job-name help-command-sections__oracle -q",
+  "verifier_summary": "[forge] pytest exit status: 0\n[forge] feature tests 13/13 | regression tests 2434/2434 | reward 1.0"
+ },
+ {
+  "task_id": "option-dependency-rules",
+  "agent": "nop",
+  "reward": 0.0,
+  "expected": 0.0,
+  "passed": true,
+  "exception": null,
+  "seconds": 38.6,
+  "job_dir": "C:\\Users\\deepa\\OneDrive\\Documents\\Innodata\\forge-bench\\jobs\\option-dependency-rules__nop",
+  "command": "harbor run -p C:\\Users\\deepa\\OneDrive\\Documents\\Innodata\\forge-bench\\tasks\\option-dependency-rules -a nop -k 1 -o C:\\Users\\deepa\\OneDrive\\Documents\\Innodata\\forge-bench\\jobs --no-delete -y --job-name option-dependency-rules__nop -q",
+  "verifier_summary": "[forge] pytest exit status: 1\n[forge] feature tests 0/21 | regression tests 2434/2434 | reward 0.0\n[forge]   feature   failed   tests/test_forge_option_rules.py::test_attributes_are_normalized_to_tuples\n[forge]   feature   failed   tests/test_forge_option_rules.py::test_callback_not_invoked_on_violation\n[forge]   feature   failed   tests/test_forge_option_rules.py::test_conflict_reported_regardless_of_command_line_order\n[forge]   feature   failed   tests/test_forge_option_rules.py::test_conflict_with_environment_variable\n[forge]   feature   failed   tests/test_forge_option_rules.py::test_conflicts_violated[--debug]\n[forge]   feature   failed   tests/test_forge_option_rules.py::test_conflicts_violated[--verbose]\n[forge]   feature   failed   tests/test_forge_option_rules.py::test_first_violation_in_declaration_order_is_reported\n[forge]   feature   failed   tests/test_forge_option_rules.py::test_help_is_still_available\n[forge]   feature   failed   tests/test_forge_option_rules.py::test_no_options_is_fine\n[forge]   feature   failed   tests/test_forge_option_rules.py::test_non_conflicting_combination_allowed\n[forge]   feature   failed   tests/test_forge_option_rules.py::test_prompted_value_counts_as_provided\n[forge]   feature   failed   tests/test_forge_option_rules.py::test_requires_an_argument_uses_its_error_hint\n[forge]   feature   failed   tests/test_forge_option_rules.py::test_requires_checked_before_conflicts_for_same_option\n[forge]   feature   failed   tests/test_forge_option_rules.py::test_requires_not_satisfied_by_default_map\n[forge]   feature   failed   tests/test_forge_option_rules.py::test_requires_satisfied\n[forge]   feature   failed   tests/test_forge_option_rules.py::test_requires_satisfied_by_environment_variable\n[forge]   feature   failed   tests/test_forge_option_rules.py::test_requires_violated_default_does_not_count\n[forge]   feature   failed   tests/test_forge_option_rules.py::test_resilient_parsing_skips_checks\n[forge]   feature   failed   tests/test_forge_option_rules.py::test_rules_in_group_subcommand\n[forge]   feature   failed   tests/test_forge_option_rules.py::test_unknown_name_detected_even_when_option_not_given"
+ },
+ {
+  "task_id": "option-dependency-rules",
+  "agent": "oracle",
+  "reward": 1.0,
+  "expected": 1.0,
+  "passed": true,
+  "exception": null,
+  "seconds": 39.2,
+  "job_dir": "C:\\Users\\deepa\\OneDrive\\Documents\\Innodata\\forge-bench\\jobs\\option-dependency-rules__oracle",
+  "command": "harbor run -p C:\\Users\\deepa\\OneDrive\\Documents\\Innodata\\forge-bench\\tasks\\option-dependency-rules -a oracle -k 1 -o C:\\Users\\deepa\\OneDrive\\Documents\\Innodata\\forge-bench\\jobs --no-delete -y --job-name option-dependency-rules__oracle -q",
+  "verifier_summary": "[forge] pytest exit status: 0\n[forge] feature tests 21/21 | regression tests 2434/2434 | reward 1.0"
+ },
+ {
+  "task_id": "response-file-arguments",
+  "agent": "nop",
+  "reward": 0.0,
+  "expected": 0.0,
+  "passed": true,
+  "exception": null,
+  "seconds": 32.6,
+  "job_dir": "C:\\Users\\deepa\\OneDrive\\Documents\\Innodata\\forge-bench\\jobs\\response-file-arguments__nop",
+  "command": "harbor run -p C:\\Users\\deepa\\OneDrive\\Documents\\Innodata\\forge-bench\\tasks\\response-file-arguments -a nop -k 1 -o C:\\Users\\deepa\\OneDrive\\Documents\\Innodata\\forge-bench\\jobs --no-delete -y --job-name response-file-arguments__nop -q",
+  "verifier_summary": "[forge] pytest exit status: 1\n[forge] feature tests 0/23 | regression tests 2434/2434 | reward 0.0\n[forge]   feature   failed   tests/test_forge_response_files.py::test_bare_prefix_is_literal\n[forge]   feature   failed   tests/test_forge_response_files.py::test_basic_expansion_one_argument_per_line\n[forge]   feature   failed   tests/test_forge_response_files.py::test_blank_lines_comments_and_whitespace\n[forge]   feature   failed   tests/test_forge_response_files.py::test_child_context_inherits_prefix\n[forge]   feature   failed   tests/test_forge_response_files.py::test_context_attribute_defaults_to_none\n[forge]   feature   failed   tests/test_forge_response_files.py::test_custom_multi_character_prefix\n[forge]   feature   failed   tests/test_forge_response_files.py::test_directory_is_usage_error\n[forge]   feature   failed   tests/test_forge_response_files.py::test_disabled_by_default\n[forge]   feature   failed   tests/test_forge_response_files.py::test_double_dash_inside_file_stops_expansion\n[forge]   feature   failed   tests/test_forge_response_files.py::test_double_dash_itself_reaches_the_parser\n[forge]   feature   failed   tests/test_forge_response_files.py::test_double_dash_stops_expansion\n[forge]   feature   failed   tests/test_forge_response_files.py::test_doubled_prefix_escapes_literal\n[forge]   feature   failed   tests/test_forge_response_files.py::test_group_expands_whole_command_line_once\n[forge]   feature   failed   tests/test_forge_response_files.py::test_missing_file_is_usage_error\n[forge]   feature   failed   tests/test_forge_response_files.py::test_nested_response_files\n[forge]   feature   failed   tests/test_forge_response_files.py::test_position_is_preserved\n[forge]   feature   failed   tests/test_forge_response_files.py::test_prefix_passed_as_main_extra\n[forge]   feature   failed   tests/test_forge_response_files.py::test_recursion_is_detected\n[forge]   feature   failed   tests/test_forge_response_files.py::test_resilient_parsing_does_not_expand\n[forge]   feature   failed   tests/test_forge_response_files.py::test_same_file_may_be_used_twice"
+ },
+ {
+  "task_id": "response-file-arguments",
+  "agent": "oracle",
+  "reward": 1.0,
+  "expected": 1.0,
+  "passed": true,
+  "exception": null,
+  "seconds": 33.1,
+  "job_dir": "C:\\Users\\deepa\\OneDrive\\Documents\\Innodata\\forge-bench\\jobs\\response-file-arguments__oracle",
+  "command": "harbor run -p C:\\Users\\deepa\\OneDrive\\Documents\\Innodata\\forge-bench\\tasks\\response-file-arguments -a oracle -k 1 -o C:\\Users\\deepa\\OneDrive\\Documents\\Innodata\\forge-bench\\jobs --no-delete -y --job-name response-file-arguments__oracle -q",
+  "verifier_summary": "[forge] pytest exit status: 0\n[forge] feature tests 23/23 | regression tests 2434/2434 | reward 1.0"
+ }
+]

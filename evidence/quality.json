@@ -1,0 +1,92 @@
+{
+ "duration-param-type": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "stats": {
+   "new_identifiers": [
+    "Duration",
+    "milliseconds",
+    "weeks"
+   ],
+   "asserted_messages": 1,
+   "instruction_words": 502,
+   "instruction_sections": 5,
+   "patch_files": 2,
+   "patch_added": 122,
+   "patch_removed": 0,
+   "test_functions": 15
+  }
+ },
+ "group-command-abbreviations": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "stats": {
+   "new_identifiers": [
+    "allow_abbreviations"
+   ],
+   "asserted_messages": 5,
+   "instruction_words": 388,
+   "instruction_sections": 3,
+   "patch_files": 1,
+   "patch_added": 48,
+   "patch_removed": 0,
+   "test_functions": 19
+  }
+ },
+ "help-command-sections": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "stats": {
+   "new_identifiers": [
+    "help_section",
+    "section_order"
+   ],
+   "asserted_messages": 0,
+   "instruction_words": 401,
+   "instruction_sections": 4,
+   "patch_files": 1,
+   "patch_added": 42,
+   "patch_removed": 4,
+   "test_functions": 13
+  }
+ },
+ "option-dependency-rules": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "stats": {
+   "new_identifiers": [
+    "conflicts_with"
+   ],
+   "asserted_messages": 7,
+   "instruction_words": 537,
+   "instruction_sections": 5,
+   "patch_files": 1,
+   "patch_added": 89,
+   "patch_removed": 0,
+   "test_functions": 20
+  }
+ },
+ "response-file-arguments": {
+  "ok": true,
+  "errors": [],
+  "warnings": [
+   "instruction repeats 1 solution line(s) (API signatures?)"
+  ],
+  "stats": {
+   "new_identifiers": [
+    "response_file_prefix"
+   ],
+   "asserted_messages": 4,
+   "instruction_words": 520,
+   "instruction_sections": 5,
+   "patch_files": 1,
+   "patch_added": 96,
+   "patch_removed": 0,
+   "test_functions": 23
+  }
+ }
+}

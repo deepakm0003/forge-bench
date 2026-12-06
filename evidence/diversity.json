@@ -1,0 +1,331 @@
+{
+ "tasks": {
+  "duration-param-type": {
+   "category": "new-type",
+   "subsystem": "types",
+   "code_symbols": [
+    "src/click/__init__.py:<module>",
+    "src/click/types.py:<module>",
+    "src/click/types.py:DateTime.__repr__",
+    "src/click/types.py:Duration",
+    "src/click/types.py:DurationInfoDict",
+    "src/click/types.py:_NumberParamTypeBase",
+    "src/click/types.py:__init__",
+    "src/click/types.py:__repr__",
+    "src/click/types.py:_parse",
+    "src/click/types.py:convert",
+    "src/click/types.py:to_info_dict"
+   ],
+   "api_surface": [
+    ".convert",
+    ".mark",
+    ".parametrize",
+    ".raises",
+    ".to_info_dict",
+    ".total_seconds",
+    "click.BadParameter",
+    "click.Duration",
+    "click.Duration.name",
+    "click.ParamType",
+    "click.command",
+    "click.echo",
+    "click.option",
+    "click.types",
+    "click.types.Duration",
+    "kw:days",
+    "kw:default",
+    "kw:env",
+    "kw:envvar",
+    "kw:hours",
+    "kw:max",
+    "kw:milliseconds",
+    "kw:min",
+    "kw:minutes",
+    "kw:seconds",
+    "kw:type",
+    "kw:weeks"
+   ]
+  },
+  "group-command-abbreviations": {
+   "category": "dispatch",
+   "subsystem": "core.group-resolution",
+   "code_symbols": [
+    "src/click/core.py:Group",
+    "src/click/core.py:Group.__init__",
+    "src/click/core.py:Group.resolve_command",
+    "src/click/core.py:Group.shell_complete",
+    "src/click/core.py:_match_abbreviation"
+   ],
+   "api_surface": [
+    ".allow_abbreviations",
+    ".commands",
+    ".info_name",
+    ".invoked_subcommand",
+    ".lower",
+    ".make_context",
+    ".mark",
+    ".parametrize",
+    ".resolve_command",
+    ".setdefault",
+    "click.Command",
+    "click.Group",
+    "click.argument",
+    "click.echo",
+    "click.get_current_context",
+    "click.group",
+    "click.option",
+    "click.pass_context",
+    "kw:allow_abbreviations",
+    "kw:callback",
+    "kw:chain",
+    "kw:context_settings",
+    "kw:hidden",
+    "kw:is_flag",
+    "kw:resilient_parsing"
+   ]
+  },
+  "help-command-sections": {
+   "category": "help-output",
+   "subsystem": "core.help-formatting",
+   "code_symbols": [
+    "src/click/core.py:Command",
+    "src/click/core.py:Command.__init__",
+    "src/click/core.py:Command.to_info_dict",
+    "src/click/core.py:Group",
+    "src/click/core.py:Group.__init__",
+    "src/click/core.py:Group.format_commands",
+    "src/click/core.py:Group.parse_args"
+   ],
+   "api_surface": [
+    ".commands",
+    ".help_section",
+    ".section_order",
+    ".split",
+    "click.Command",
+    "click.CommandCollection",
+    "click.Group",
+    "click.command",
+    "click.group",
+    "kw:cls",
+    "kw:help_section",
+    "kw:hidden",
+    "kw:section_order",
+    "kw:sources"
+   ]
+  },
+  "option-dependency-rules": {
+   "category": "validation-rule",
+   "subsystem": "core.parameter-processing",
+   "code_symbols": [
+    "src/click/core.py:Command",
+    "src/click/core.py:Command.parse_args",
+    "src/click/core.py:Context.get_parameter_source",
+    "src/click/core.py:Option",
+    "src/click/core.py:Option.__init__",
+    "src/click/core.py:_check_option_relations",
+    "src/click/core.py:_normalize_param_names",
+    "src/click/core.py:provided"
+   ],
+   "api_surface": [
+    ".conflicts_with",
+    ".main",
+    ".make_context",
+    ".mark",
+    ".parametrize",
+    ".params",
+    ".raises",
+    ".requires",
+    "click.Option",
+    "click.argument",
+    "click.command",
+    "click.echo",
+    "click.group",
+    "click.option",
+    "kw:conflicts_with",
+    "kw:default",
+    "kw:default_map",
+    "kw:env",
+    "kw:envvar",
+    "kw:help",
+    "kw:is_flag",
+    "kw:prompt",
+    "kw:required",
+    "kw:requires",
+    "kw:resilient_parsing",
+    "kw:show_default",
+    "kw:standalone_mode"
+   ]
+  },
+  "response-file-arguments": {
+   "category": "input-preprocessing",
+   "subsystem": "core.context-and-argv",
+   "code_symbols": [
+    "src/click/core.py:Command",
+    "src/click/core.py:Command.make_context",
+    "src/click/core.py:Context",
+    "src/click/core.py:Context.__init__",
+    "src/click/core.py:Context.get_parameter_source",
+    "src/click/core.py:_expand_response_files",
+    "src/click/core.py:expand"
+   ],
+   "api_surface": [
+    ".chdir",
+    ".fixture",
+    ".join",
+    ".make_context",
+    ".mkdir",
+    ".params",
+    ".path",
+    ".response_file_prefix",
+    ".write",
+    "click.Command",
+    "click.Context",
+    "click.argument",
+    "click.command",
+    "click.echo",
+    "click.get_current_context",
+    "click.group",
+    "click.option",
+    "kw:context_settings",
+    "kw:encoding",
+    "kw:is_flag",
+    "kw:multiple",
+    "kw:nargs",
+    "kw:parent",
+    "kw:prefix",
+    "kw:resilient_parsing",
+    "kw:response_file_prefix"
+   ]
+  }
+ },
+ "pairs": [
+  {
+   "a": "duration-param-type",
+   "b": "group-command-abbreviations",
+   "code": 1.0,
+   "behaviour": 0.917,
+   "text": 0.95,
+   "combined": 0.956,
+   "shared_symbols": [],
+   "same_category": false,
+   "same_subsystem": false
+  },
+  {
+   "a": "duration-param-type",
+   "b": "help-command-sections",
+   "code": 1.0,
+   "behaviour": 0.975,
+   "text": 0.945,
+   "combined": 0.973,
+   "shared_symbols": [],
+   "same_category": false,
+   "same_subsystem": false
+  },
+  {
+   "a": "duration-param-type",
+   "b": "option-dependency-rules",
+   "code": 1.0,
+   "behaviour": 0.8,
+   "text": 0.936,
+   "combined": 0.912,
+   "shared_symbols": [],
+   "same_category": false,
+   "same_subsystem": false
+  },
+  {
+   "a": "duration-param-type",
+   "b": "response-file-arguments",
+   "code": 1.0,
+   "behaviour": 0.94,
+   "text": 0.94,
+   "combined": 0.96,
+   "shared_symbols": [],
+   "same_category": false,
+   "same_subsystem": false
+  },
+  {
+   "a": "group-command-abbreviations",
+   "b": "help-command-sections",
+   "code": 0.8,
+   "behaviour": 0.853,
+   "text": 0.753,
+   "combined": 0.802,
+   "shared_symbols": [
+    "src/click/core.py:Group",
+    "src/click/core.py:Group.__init__"
+   ],
+   "same_category": false,
+   "same_subsystem": false
+  },
+  {
+   "a": "group-command-abbreviations",
+   "b": "option-dependency-rules",
+   "code": 1.0,
+   "behaviour": 0.791,
+   "text": 0.867,
+   "combined": 0.886,
+   "shared_symbols": [],
+   "same_category": false,
+   "same_subsystem": false
+  },
+  {
+   "a": "group-command-abbreviations",
+   "b": "response-file-arguments",
+   "code": 1.0,
+   "behaviour": 0.756,
+   "text": 0.789,
+   "combined": 0.848,
+   "shared_symbols": [],
+   "same_category": false,
+   "same_subsystem": false
+  },
+  {
+   "a": "help-command-sections",
+   "b": "option-dependency-rules",
+   "code": 0.929,
+   "behaviour": 0.949,
+   "text": 0.891,
+   "combined": 0.923,
+   "shared_symbols": [
+    "src/click/core.py:Command"
+   ],
+   "same_category": false,
+   "same_subsystem": false
+  },
+  {
+   "a": "help-command-sections",
+   "b": "response-file-arguments",
+   "code": 0.923,
+   "behaviour": 0.919,
+   "text": 0.912,
+   "combined": 0.918,
+   "shared_symbols": [
+    "src/click/core.py:Command"
+   ],
+   "same_category": false,
+   "same_subsystem": false
+  },
+  {
+   "a": "option-dependency-rules",
+   "b": "response-file-arguments",
+   "code": 0.846,
+   "behaviour": 0.795,
+   "text": 0.877,
+   "combined": 0.839,
+   "shared_symbols": [
+    "src/click/core.py:Command",
+    "src/click/core.py:Context.get_parameter_source"
+   ],
+   "same_category": false,
+   "same_subsystem": false
+  }
+ ],
+ "summary": {
+  "n_tasks": 5,
+  "distinct_categories": 5,
+  "distinct_subsystems": 5,
+  "min_combined_distance": 0.802,
+  "mean_combined_distance": 0.902,
+  "max_text_similarity": 0.247
+ }
+}

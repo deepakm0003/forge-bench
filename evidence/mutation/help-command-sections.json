@@ -18,7 +18,7 @@
    "description": "Or swap",
    "outcome": "killed",
    "killed_by": "tests/test_forge_help_sections.py::test_attribute_defaults",
-   "seconds": 0.57,
+   "seconds": 0.82,
    "source_line": "self.section_order: tuple[str, ...] = tuple(section_order or ())"
   },
   {
@@ -29,7 +29,7 @@
    "description": "'help_section'->''",
    "outcome": "killed",
    "killed_by": "tests/test_forge_help_sections.py::test_default_section_first_then_first_appearance",
-   "seconds": 0.55,
+   "seconds": 0.7,
    "source_line": "section = getattr(cmd, \"help_section\", None)"
   },
   {
@@ -40,7 +40,7 @@
    "description": "drop call statement",
    "outcome": "killed",
    "killed_by": "tests/test_forge_help_sections.py::test_default_section_first_then_first_appearance",
-   "seconds": 0.54,
+   "seconds": 0.65,
    "source_line": "sections.setdefault(section, []).append((subcommand, help))"
   },
   {
@@ -51,7 +51,7 @@
    "description": "drop call statement",
    "outcome": "killed",
    "killed_by": "tests/test_forge_help_sections.py::test_section_order_controls_custom_sections",
-   "seconds": 0.54,
+   "seconds": 0.69,
    "source_line": "ordered.extend(name for name in self.section_order if name in sections)"
   },
   {
@@ -62,7 +62,7 @@
    "description": "In->NotIn [0]",
    "outcome": "killed",
    "killed_by": "tests/test_forge_help_sections.py::test_section_order_controls_custom_sections",
-   "seconds": 0.56,
+   "seconds": 0.67,
    "source_line": "ordered.extend(name for name in self.section_order if name in sections)"
   },
   {
@@ -73,7 +73,7 @@
    "description": "drop call statement",
    "outcome": "killed",
    "killed_by": "tests/test_forge_help_sections.py::test_default_section_first_then_first_appearance",
-   "seconds": 0.58,
+   "seconds": 0.67,
    "source_line": "ordered.extend(name for name in sections if name not in ordered)"
   },
   {
@@ -84,7 +84,7 @@
    "description": "NotIn->In [0]",
    "outcome": "killed",
    "killed_by": "tests/test_forge_help_sections.py::test_default_section_first_then_first_appearance",
-   "seconds": 0.59,
+   "seconds": 0.68,
    "source_line": "ordered.extend(name for name in sections if name not in ordered)"
   },
   {
@@ -95,7 +95,7 @@
    "description": "negate condition",
    "outcome": "killed",
    "killed_by": "tests/test_forge_help_sections.py::test_default_section_first_then_first_appearance",
-   "seconds": 0.55,
+   "seconds": 0.66,
    "source_line": "if not rows:"
   },
   {
@@ -106,7 +106,7 @@
    "description": "drop not",
    "outcome": "killed",
    "killed_by": "tests/test_forge_help_sections.py::test_default_section_first_then_first_appearance",
-   "seconds": 0.6,
+   "seconds": 0.66,
    "source_line": "if not rows:"
   },
   {
@@ -117,7 +117,7 @@
    "description": "continue->break",
    "outcome": "killed",
    "killed_by": "tests/test_forge_help_sections.py::test_default_section_omitted_when_every_command_has_a_section",
-   "seconds": 0.58,
+   "seconds": 0.67,
    "source_line": "continue"
   },
   {
@@ -128,7 +128,7 @@
    "description": "negate condition",
    "outcome": "killed",
    "killed_by": "tests/test_forge_help_sections.py::test_default_section_first_then_first_appearance",
-   "seconds": 0.58,
+   "seconds": 0.69,
    "source_line": "with formatter.section(_(\"Commands\") if section is None else section):"
   },
   {
@@ -139,7 +139,7 @@
    "description": "Is->IsNot [0]",
    "outcome": "killed",
    "killed_by": "tests/test_forge_help_sections.py::test_default_section_first_then_first_appearance",
-   "seconds": 0.57,
+   "seconds": 0.7,
    "source_line": "with formatter.section(_(\"Commands\") if section is None else section):"
   },
   {
@@ -150,7 +150,7 @@
    "description": "'Commands'->''",
    "outcome": "killed",
    "killed_by": "tests/test_forge_help_sections.py::test_default_section_first_then_first_appearance",
-   "seconds": 0.61,
+   "seconds": 0.69,
    "source_line": "with formatter.section(_(\"Commands\") if section is None else section):"
   }
  ],
@@ -162,5 +162,5 @@
   "score": 1.0
  },
  "task_id": "help-command-sections",
- "seconds": 10.4
+ "seconds": 12.3
 }

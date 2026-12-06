@@ -1,0 +1,47 @@
+[forge] pytest exit status: 1
+=========================== short test summary info ============================
+FAILED tests/test_forge_response_files.py::test_context_attribute_defaults_to_none
+FAILED tests/test_forge_response_files.py::test_child_context_inherits_prefix
+FAILED tests/test_forge_response_files.py::test_disabled_by_default - assert ...
+FAILED tests/test_forge_response_files.py::test_basic_expansion_one_argument_per_line
+FAILED tests/test_forge_response_files.py::test_blank_lines_comments_and_whitespace
+FAILED tests/test_forge_response_files.py::test_position_is_preserved - asser...
+FAILED tests/test_forge_response_files.py::test_nested_response_files - asser...
+FAILED tests/test_forge_response_files.py::test_same_file_may_be_used_twice
+FAILED tests/test_forge_response_files.py::test_doubled_prefix_escapes_literal
+FAILED tests/test_forge_response_files.py::test_bare_prefix_is_literal - asse...
+FAILED tests/test_forge_response_files.py::test_double_dash_stops_expansion
+FAILED tests/test_forge_response_files.py::test_double_dash_inside_file_stops_expansion
+FAILED tests/test_forge_response_files.py::test_missing_file_is_usage_error
+FAILED tests/test_forge_response_files.py::test_directory_is_usage_error - as...
+FAILED tests/test_forge_response_files.py::test_recursion_is_detected - asser...
+FAILED tests/test_forge_response_files.py::test_self_include_is_detected - as...
+FAILED tests/test_forge_response_files.py::test_custom_multi_character_prefix
+FAILED tests/test_forge_response_files.py::test_prefix_passed_as_main_extra
+FAILED tests/test_forge_response_files.py::test_group_expands_whole_command_line_once
+FAILED tests/test_forge_response_files.py::test_subcommand_setting_alone_does_not_expand
+FAILED tests/test_forge_response_files.py::test_utf8_content - AssertionError: 
+FAILED tests/test_forge_response_files.py::test_resilient_parsing_does_not_expand
+FAILED tests/test_forge_response_files.py::test_double_dash_itself_reaches_the_parser
+23 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.94s
+[forge] feature tests 0/23 | regression tests 2434/2434 | reward 0.0
+[forge]   feature   failed   tests/test_forge_response_files.py::test_bare_prefix_is_literal
+[forge]   feature   failed   tests/test_forge_response_files.py::test_basic_expansion_one_argument_per_line
+[forge]   feature   failed   tests/test_forge_response_files.py::test_blank_lines_comments_and_whitespace
+[forge]   feature   failed   tests/test_forge_response_files.py::test_child_context_inherits_prefix
+[forge]   feature   failed   tests/test_forge_response_files.py::test_context_attribute_defaults_to_none
+[forge]   feature   failed   tests/test_forge_response_files.py::test_custom_multi_character_prefix
+[forge]   feature   failed   tests/test_forge_response_files.py::test_directory_is_usage_error
+[forge]   feature   failed   tests/test_forge_response_files.py::test_disabled_by_default
+[forge]   feature   failed   tests/test_forge_response_files.py::test_double_dash_inside_file_stops_expansion
+[forge]   feature   failed   tests/test_forge_response_files.py::test_double_dash_itself_reaches_the_parser
+[forge]   feature   failed   tests/test_forge_response_files.py::test_double_dash_stops_expansion
+[forge]   feature   failed   tests/test_forge_response_files.py::test_doubled_prefix_escapes_literal
+[forge]   feature   failed   tests/test_forge_response_files.py::test_group_expands_whole_command_line_once
+[forge]   feature   failed   tests/test_forge_response_files.py::test_missing_file_is_usage_error
+[forge]   feature   failed   tests/test_forge_response_files.py::test_nested_response_files
+[forge]   feature   failed   tests/test_forge_response_files.py::test_position_is_preserved
+[forge]   feature   failed   tests/test_forge_response_files.py::test_prefix_passed_as_main_extra
+[forge]   feature   failed   tests/test_forge_response_files.py::test_recursion_is_detected
+[forge]   feature   failed   tests/test_forge_response_files.py::test_resilient_parsing_does_not_expand
+[forge]   feature   failed   tests/test_forge_response_files.py::test_same_file_may_be_used_twice

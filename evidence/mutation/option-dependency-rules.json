@@ -18,7 +18,7 @@
    "description": "negate condition",
    "outcome": "killed",
    "killed_by": "tests/test_forge_option_rules.py::test_attributes_are_normalized_to_tuples",
-   "seconds": 0.63,
+   "seconds": 0.66,
    "source_line": "if names is None:"
   },
   {
@@ -29,7 +29,7 @@
    "description": "Is->IsNot [0]",
    "outcome": "killed",
    "killed_by": "tests/test_forge_option_rules.py::test_attributes_are_normalized_to_tuples",
-   "seconds": 0.66,
+   "seconds": 0.72,
    "source_line": "if names is None:"
   },
   {
@@ -40,7 +40,7 @@
    "description": "return None",
    "outcome": "killed",
    "killed_by": "tests/test_forge_option_rules.py::test_attributes_are_normalized_to_tuples",
-   "seconds": 0.64,
+   "seconds": 0.69,
    "source_line": "return ()"
   },
   {
@@ -51,7 +51,7 @@
    "description": "negate condition",
    "outcome": "killed",
    "killed_by": "tests/test_forge_option_rules.py::test_attributes_are_normalized_to_tuples",
-   "seconds": 0.66,
+   "seconds": 0.83,
    "source_line": "if isinstance(names, str):"
   },
   {
@@ -73,7 +73,7 @@
    "description": "return None",
    "outcome": "killed",
    "killed_by": "tests/test_forge_option_rules.py::test_attributes_are_normalized_to_tuples",
-   "seconds": 0.64,
+   "seconds": 0.67,
    "source_line": "return tuple(names)"
   },
   {
@@ -84,7 +84,7 @@
    "description": "IsNot->Is [0]",
    "outcome": "killed",
    "killed_by": "tests/test_forge_option_rules.py::test_no_options_is_fine",
-   "seconds": 0.68,
+   "seconds": 0.72,
    "source_line": "by_name = {param.name: param for param in params if param.name is not None}"
   },
   {
@@ -95,7 +95,7 @@
    "description": "return None",
    "outcome": "killed",
    "killed_by": "tests/test_forge_option_rules.py::test_requires_violated_default_does_not_count",
-   "seconds": 0.67,
+   "seconds": 0.73,
    "source_line": "return ctx.get_parameter_source(name) in _EXPLICIT_SOURCES"
   },
   {
@@ -106,7 +106,7 @@
    "description": "In->NotIn [0]",
    "outcome": "killed",
    "killed_by": "tests/test_forge_option_rules.py::test_no_options_is_fine",
-   "seconds": 0.71,
+   "seconds": 0.73,
    "source_line": "return ctx.get_parameter_source(name) in _EXPLICIT_SOURCES"
   },
   {
@@ -117,7 +117,7 @@
    "description": "negate condition",
    "outcome": "killed",
    "killed_by": "tests/test_forge_option_rules.py::test_no_options_is_fine",
-   "seconds": 0.63,
+   "seconds": 0.82,
    "source_line": "if name not in by_name:"
   },
   {
@@ -128,7 +128,7 @@
    "description": "NotIn->In [0]",
    "outcome": "killed",
    "killed_by": "tests/test_forge_option_rules.py::test_no_options_is_fine",
-   "seconds": 0.69,
+   "seconds": 0.78,
    "source_line": "if name not in by_name:"
   },
   {
@@ -139,7 +139,7 @@
    "description": "raise -> pass",
    "outcome": "killed",
    "killed_by": "tests/test_forge_option_rules.py::test_unknown_parameter_name_raises_type_error",
-   "seconds": 0.82,
+   "seconds": 0.8,
    "source_line": "raise TypeError("
   },
   {
@@ -150,7 +150,7 @@
    "description": "'Option '->''",
    "outcome": "killed",
    "killed_by": "tests/test_forge_option_rules.py::test_unknown_parameter_name_raises_type_error",
-   "seconds": 0.7,
+   "seconds": 0.84,
    "source_line": "f\"Option {option.name!r} references unknown parameter {name!r}.\""
   },
   {
@@ -161,7 +161,7 @@
    "description": "' references unknown '->''",
    "outcome": "killed",
    "killed_by": "tests/test_forge_option_rules.py::test_unknown_parameter_name_raises_type_error",
-   "seconds": 0.65,
+   "seconds": 0.79,
    "source_line": "f\"Option {option.name!r} references unknown parameter {name!r}.\""
   },
   {
@@ -172,7 +172,7 @@
    "description": "'.'->''",
    "outcome": "killed",
    "killed_by": "tests/test_forge_option_rules.py::test_unknown_parameter_name_raises_type_error",
-   "seconds": 0.7,
+   "seconds": 0.72,
    "source_line": "f\"Option {option.name!r} references unknown parameter {name!r}.\""
   },
   {
@@ -183,7 +183,7 @@
    "description": "negate condition",
    "outcome": "killed",
    "killed_by": "tests/test_forge_option_rules.py::test_no_options_is_fine",
-   "seconds": 0.69,
+   "seconds": 0.77,
    "source_line": "if param.name is None or not provided(param.name):"
   },
   {
@@ -194,7 +194,7 @@
    "description": "Or swap",
    "outcome": "killed",
    "killed_by": "tests/test_forge_option_rules.py::test_no_options_is_fine",
-   "seconds": 0.64,
+   "seconds": 0.72,
    "source_line": "if param.name is None or not provided(param.name):"
   },
   {
@@ -205,7 +205,7 @@
    "description": "Is->IsNot [0]",
    "outcome": "killed",
    "killed_by": "tests/test_forge_option_rules.py::test_requires_violated_default_does_not_count",
-   "seconds": 0.67,
+   "seconds": 0.72,
    "source_line": "if param.name is None or not provided(param.name):"
   },
   {
@@ -216,7 +216,7 @@
    "description": "drop not",
    "outcome": "killed",
    "killed_by": "tests/test_forge_option_rules.py::test_no_options_is_fine",
-   "seconds": 0.7,
+   "seconds": 0.66,
    "source_line": "if param.name is None or not provided(param.name):"
   },
   {
@@ -227,7 +227,7 @@
    "description": "continue->break",
    "outcome": "killed",
    "killed_by": "tests/test_forge_option_rules.py::test_conflicts_violated[--verbose]",
-   "seconds": 0.67,
+   "seconds": 0.66,
    "source_line": "continue"
   },
   {
@@ -238,7 +238,7 @@
    "description": "negate condition",
    "outcome": "killed",
    "killed_by": "tests/test_forge_option_rules.py::test_requires_satisfied",
-   "seconds": 0.64,
+   "seconds": 0.67,
    "source_line": "if not provided(name):"
   },
   {
@@ -249,7 +249,7 @@
    "description": "drop not",
    "outcome": "killed",
    "killed_by": "tests/test_forge_option_rules.py::test_requires_satisfied",
-   "seconds": 0.77,
+   "seconds": 0.75,
    "source_line": "if not provided(name):"
   },
   {
@@ -271,7 +271,7 @@
    "description": "'{option} cannot be u'->''",
    "outcome": "killed",
    "killed_by": "tests/test_forge_option_rules.py::test_requires_violated_default_does_not_count",
-   "seconds": 0.64,
+   "seconds": 0.69,
    "source_line": "_(\"{option} cannot be used without {other}.\").format("
   },
   {
@@ -282,7 +282,7 @@
    "description": "negate condition",
    "outcome": "killed",
    "killed_by": "tests/test_forge_option_rules.py::test_conflicts_violated[--verbose]",
-   "seconds": 0.69,
+   "seconds": 0.68,
    "source_line": "if provided(name):"
   },
   {
@@ -293,7 +293,7 @@
    "description": "raise -> pass",
    "outcome": "killed",
    "killed_by": "tests/test_forge_option_rules.py::test_conflicts_violated[--verbose]",
-   "seconds": 0.69,
+   "seconds": 0.81,
    "source_line": "raise UsageError("
   },
   {
@@ -304,7 +304,7 @@
    "description": "'{option} cannot be u'->''",
    "outcome": "killed",
    "killed_by": "tests/test_forge_option_rules.py::test_conflicts_violated[--verbose]",
-   "seconds": 0.76,
+   "seconds": 0.8,
    "source_line": "_(\"{option} cannot be used together with {other}.\").format("
   },
   {
@@ -315,7 +315,7 @@
    "description": "negate condition",
    "outcome": "killed",
    "killed_by": "tests/test_forge_option_rules.py::test_requires_violated_default_does_not_count",
-   "seconds": 0.69,
+   "seconds": 0.82,
    "source_line": "if not ctx.resilient_parsing:"
   },
   {
@@ -326,7 +326,7 @@
    "description": "drop not",
    "outcome": "killed",
    "killed_by": "tests/test_forge_option_rules.py::test_requires_violated_default_does_not_count",
-   "seconds": 0.65,
+   "seconds": 0.79,
    "source_line": "if not ctx.resilient_parsing:"
   },
   {
@@ -337,7 +337,7 @@
    "description": "drop call statement",
    "outcome": "killed",
    "killed_by": "tests/test_forge_option_rules.py::test_requires_violated_default_does_not_count",
-   "seconds": 0.64,
+   "seconds": 0.91,
    "source_line": "_check_option_relations(ctx, self.get_params(ctx))"
   }
  ],
@@ -349,5 +349,5 @@
   "score": 1.0
  },
  "task_id": "option-dependency-rules",
- "seconds": 25.5
+ "seconds": 28.0
 }

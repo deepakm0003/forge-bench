@@ -1,0 +1,41 @@
+{
+ "reward": 0.0,
+ "fail_to_pass": {
+  "total": 25,
+  "passed": 0,
+  "failing": {
+   "tests/test_forge_abbreviations.py::test_ambiguous_prefix_is_a_usage_error[s-start, status, stop]": "failed",
+   "tests/test_forge_abbreviations.py::test_ambiguous_prefix_is_a_usage_error[st-start, status, stop]": "failed",
+   "tests/test_forge_abbreviations.py::test_ambiguous_prefix_is_a_usage_error[sta-start, status]": "failed",
+   "tests/test_forge_abbreviations.py::test_arguments_after_abbreviation_are_forwarded": "failed",
+   "tests/test_forge_abbreviations.py::test_chain_mode_resolves_each_abbreviation": "failed",
+   "tests/test_forge_abbreviations.py::test_default_is_disabled": "failed",
+   "tests/test_forge_abbreviations.py::test_disabled_group_does_not_expand_prefixes": "failed",
+   "tests/test_forge_abbreviations.py::test_empty_token_is_not_an_abbreviation": "failed",
+   "tests/test_forge_abbreviations.py::test_exact_match_wins_over_longer_names": "failed",
+   "tests/test_forge_abbreviations.py::test_exact_name_still_works": "failed",
+   "tests/test_forge_abbreviations.py::test_hidden_command_does_not_cause_ambiguity": "failed",
+   "tests/test_forge_abbreviations.py::test_hidden_commands_cannot_be_abbreviated_but_exact_name_works": "failed",
+   "tests/test_forge_abbreviations.py::test_invoked_subcommand_is_full_name": "failed",
+   "tests/test_forge_abbreviations.py::test_lazy_group_uses_list_commands_and_get_command": "failed",
+   "tests/test_forge_abbreviations.py::test_no_match_keeps_no_such_command_error": "failed",
+   "tests/test_forge_abbreviations.py::test_resilient_parsing_does_not_raise_on_ambiguity": "failed",
+   "tests/test_forge_abbreviations.py::test_resolve_command_returns_full_name": "failed",
+   "tests/test_forge_abbreviations.py::test_setting_is_not_inherited_by_subgroups": "failed",
+   "tests/test_forge_abbreviations.py::test_subgroup_can_enable_it_independently": "failed",
+   "tests/test_forge_abbreviations.py::test_token_normalize_func_is_applied_to_names_and_prefix": "failed",
+   "tests/test_forge_abbreviations.py::test_unique_prefix_resolves_to_full_name[l-list]": "failed",
+   "tests/test_forge_abbreviations.py::test_unique_prefix_resolves_to_full_name[li-list]": "failed",
+   "tests/test_forge_abbreviations.py::test_unique_prefix_resolves_to_full_name[star-start]": "failed",
+   "tests/test_forge_abbreviations.py::test_unique_prefix_resolves_to_full_name[statu-status]": "failed",
+   "tests/test_forge_abbreviations.py::test_unique_prefix_resolves_to_full_name[sto-stop]": "failed"
+  }
+ },
+ "pass_to_pass": {
+  "total": 2434,
+  "passed": 2434,
+  "failing": {}
+ },
+ "collection_errors": [],
+ "pytest_exitstatus": 1
+}
