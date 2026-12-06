@@ -144,7 +144,11 @@ def generate(profile, count, candidates, backend, model, max_rounds):
     made = 0
     for item in chosen:
         click.echo(f"authoring {item.id} ...")
-        spec, _log = author(item, profile, llm, image, accepted, max_rounds=max_rounds)
+        try:
+            spec, _log = author(item, profile, llm, image, accepted, max_rounds=max_rounds)
+        except Exception as exc:  # one bad candidate must not abort the batch
+            click.echo(f"  [{item.id}] rejected: {type(exc).__name__}: {exc}")
+            spec = None
         if spec:
             accepted.append(spec)
             made += 1

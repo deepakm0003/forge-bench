@@ -45,7 +45,7 @@ class LLM:
     backend: str
     model: str
     temperature: float = 0.2
-    max_tokens: int = 16000
+    max_tokens: int = 32000
     calls: int = 0
     cache_hits: int = 0
 
@@ -135,13 +135,17 @@ class LLM:
         if not key:
             raise LLMError("OPENAI_API_KEY (or GEMINI_API_KEY) is not set")
         base = os.environ.get("OPENAI_BASE_URL", "https://api.openai.com/v1").rstrip("/")
-        data = self._post(
-            f"{base}/chat/completions",
-            {"authorization": f"Bearer {key}"},
-            {"model": self.model, "temperature": self.temperature, "max_tokens": self.max_tokens,
-             "messages": [{"role": "system", "content": system}, {"role": "user", "content": prompt}]},
-        )
-        return data["choices"][0]["message"]["content"]
+        payload = {"model": self.model, "temperature": self.temperature, "max_tokens": self.max_tokens,
+                   "messages": [{"role": "system", "content": system}, {"role": "user", "content": prompt}]}
+        if "gemini" in self.model:
+            # Hidden "thinking" tokens count against max_tokens on Gemini; keep
+            # reasoning short so the visible answer is never truncated.
+            payload["reasoning_effort"] = os.environ.get("FORGE_REASONING_EFFORT", "low")
+        data = self._post(f"{base}/chat/completions", {"authorization": f"Bearer {key}"}, payload)
+        choice = data["choices"][0]
+        if choice.get("finish_reason") == "length":
+            raise LLMError(f"model output truncated at max_tokens={self.max_tokens}")
+        return choice["message"]["content"]
 
     def _claude_code(self, system: str, prompt: str) -> str:
         exe = shutil.which("claude")

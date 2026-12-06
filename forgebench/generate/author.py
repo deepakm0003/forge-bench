@@ -28,7 +28,7 @@ from ..diversity import is_too_similar
 from ..mutation import run_mutation
 from ..spec import TaskSpec
 from .edits import apply_edits, extract_fenced, extract_section, parse_edits
-from .llm import LLM
+from .llm import LLM, LLMError
 from .planner import PlanItem
 from .prompts import (AUTHOR_SYSTEM, HARDEN_PROMPT, IMPLEMENT_PROMPT, INSTRUCTION_PROMPT,
                       REPAIR_PROMPT, TESTS_PROMPT)
@@ -92,14 +92,18 @@ def author(item: PlanItem, profile: RepoProfile, llm: LLM, image: str, accepted:
     log.add("instruction", words=len(instruction.split()))
 
     # 2. reference implementation
+    edit_errors: list[str] = []
     if llm.backend == "claude-code":
         llm.agentic_edit(wt, f"Implement this feature in the repository (do not touch tests/):\n\n{instruction}",
                          tag=f"{item.id}:implement")
     else:
         out = llm.complete(system, IMPLEMENT_PROMPT.format(instruction=instruction, context=context,
                                                            source_root=profile.source_root), tag=f"{item.id}:implement")
-        errs = apply_edits(wt, parse_edits(out), profile.source_root)
-        log.add("implement", edit_errors=len(errs), detail=errs)
+        edits = parse_edits(out)
+        edit_errors = apply_edits(wt, edits, profile.source_root)
+        if not edits:
+            edit_errors.append("no SEARCH/REPLACE edit blocks could be parsed from the implementation response")
+        log.add("implement", edits=len(edits), edit_errors=len(edit_errors), detail=edit_errors)
     diff = repo.diff(wt, [profile.source_root])
 
     # 3. hidden tests
@@ -119,7 +123,7 @@ def author(item: PlanItem, profile: RepoProfile, llm: LLM, image: str, accepted:
     for round_no in range(max_rounds + 1):
         q = quality.check(spec, profile, clone)
         pr = probe_mod.probe(spec, profile, image) if not spec.structural_errors() else None
-        findings = q.errors + (pr.problems() if pr else ["structural errors - cannot probe"])
+        findings = edit_errors + q.errors + (pr.problems() if pr else ["structural errors - cannot probe"])
         log.add("validate", round=round_no, quality_errors=len(q.errors),
                 probe_valid=bool(pr and pr.valid), f2p=len(pr.fail_to_pass) if pr else 0)
         if not findings:
@@ -127,13 +131,22 @@ def author(item: PlanItem, profile: RepoProfile, llm: LLM, image: str, accepted:
         if round_no == max_rounds:
             log.add("rejected", reason="validation failed after max repair rounds", detail=findings)
             return None, log
-        out = llm.complete(system, REPAIR_PROMPT.format(
-            instruction=instruction, diff=spec.solution_patch, test_name=test_name, tests=tests,
-            findings="\n".join(f"- {f}" for f in findings), log=_probe_log(item.id),
-            source_root=profile.source_root), tag=f"{item.id}:repair{round_no}")
-        if (edits := extract_section(out, "edits")):
-            errs = apply_edits(wt, parse_edits(edits), profile.source_root)
-            log.add("repair-edits", errors=len(errs), detail=errs)
+        try:
+            out = llm.complete(system, REPAIR_PROMPT.format(
+                instruction=instruction, diff=spec.solution_patch, test_name=test_name, tests=tests,
+                findings="\n".join(f"- {f}" for f in findings), log=_probe_log(item.id),
+                source_root=profile.source_root), tag=f"{item.id}:repair{round_no}")
+        except LLMError as exc:
+            edit_errors = [f"previous repair response was unusable: {exc}"]
+            log.add("repair-error", detail=str(exc))
+            continue
+        edit_errors = []
+        if (edits_txt := extract_section(out, "edits")):
+            parsed = parse_edits(edits_txt)
+            edit_errors = apply_edits(wt, parsed, profile.source_root)
+            if not parsed:
+                edit_errors.append("the <edits> section contained no parseable SEARCH/REPLACE blocks")
+            log.add("repair-edits", edits=len(parsed), errors=len(edit_errors), detail=edit_errors)
         if (new_tests := extract_section(out, "tests")):
             tests = (extract_fenced(new_tests, "python") or [new_tests])[0]
         if (new_instr := extract_section(out, "instruction")):

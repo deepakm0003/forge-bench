@@ -159,7 +159,14 @@ Decide for EACH finding whether the implementation, the tests or the
 instruction is wrong. The instruction is the contract: only change it when it
 is ambiguous or contradicts the repository's actual behaviour.
 Respond with any of these sections (omit the ones you do not change):
-<edits> SEARCH/REPLACE edit blocks for {source_root} files </edits>
+<edits>
+FILE: {source_root}/<file>.py
+<<<<<<< SEARCH
+<existing lines copied exactly from the CURRENT source>
+=======
+<new lines>
+>>>>>>> REPLACE
+</edits>
 <tests> the complete corrected test module </tests>
 <instruction> the complete corrected instruction </instruction>
 <rationale> one paragraph </rationale>

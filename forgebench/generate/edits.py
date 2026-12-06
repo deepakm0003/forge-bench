@@ -34,8 +34,19 @@ class Edit:
     replace: str
 
 
+XML_FILE_RE = re.compile(r"<file>\s*(?P<file>\S+?)\s*</file>(?P<body>.*?)(?=<file>|\Z)", re.S)
+XML_PAIR_RE = re.compile(r"<search>\n?(?P<search>.*?)\n?</search>\s*<replace>\n?(?P<replace>.*?)\n?</replace>", re.S)
+
+
 def parse_edits(text: str) -> list[Edit]:
-    return [Edit(m["file"], m["search"], m["replace"]) for m in BLOCK_RE.finditer(text)]
+    """Accept the documented SEARCH/REPLACE format, and the XML-ish
+    <file>/<search>/<replace> variant some models fall back to."""
+    edits = [Edit(m["file"], m["search"], m["replace"]) for m in BLOCK_RE.finditer(text)]
+    if not edits:
+        for fm in XML_FILE_RE.finditer(text):
+            for pm in XML_PAIR_RE.finditer(fm["body"]):
+                edits.append(Edit(fm["file"], pm["search"], pm["replace"]))
+    return edits
 
 
 def apply_edits(root: Path, edits: list[Edit], allowed_prefix: str) -> list[str]:
