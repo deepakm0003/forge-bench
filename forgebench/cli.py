@@ -278,6 +278,28 @@ def mutate(profile, ids, max_mutants, jobs):
 
 
 @main.command()
+@click.argument("ids", nargs=-1)
+@click.option("--backend", default=None, help="Model backend for the reviewer.")
+@click.option("--model", default=None, help="Reviewer model.")
+@click.pass_obj
+def review(profile, ids, backend, model):
+    """LLM review: is every hidden test derivable from the instruction?"""
+    from .generate.llm import make_llm
+    from .review import review as run_review
+    llm = make_llm(backend, model)
+    failed = False
+    for s in _specs(ids):
+        r = run_review(s, llm)
+        failed |= not r["passed"]
+        click.echo(f"  {s.id:32} clarity={r['clarity']}/5 underspecified={len(r['underspecified'])}"
+                   f"/{r['tests_total']} {'pass' if r['passed'] else 'FLAG'}")
+        for u in r["underspecified"]:
+            click.echo(f"      - {u.get('name')}: {u.get('reason')}")
+    if failed:
+        raise SystemExit(1)
+
+
+@main.command()
 @click.pass_obj
 def diversity(profile):
     """Pairwise task variation metrics (evidence/diversity.json)."""
@@ -295,10 +317,12 @@ def diversity(profile):
 def report(profile):
     """Aggregate evidence into evidence/REPORT.md."""
     from .report import build_report
+    from .dashboard import write as write_dashboard
     s = build_report(all_specs(), profile)
+    write_dashboard()
     t = s["totals"]
     click.echo(f"  {t['harbor_pass']}/{t['tasks']} harbor-valid, mean mutation score {t['mean_mutation_score']}"
-               f" -> evidence/REPORT.md")
+               f" -> evidence/REPORT.md, evidence/dashboard.html")
 
 
 @main.command()
