@@ -25,6 +25,18 @@ from .config import EVIDENCE_DIR, TASKS_DIR, WORK_DIR, get_profile
 from .spec import TaskSpec, all_specs
 
 
+def _load_dotenv(path: Path = Path(".env")) -> None:
+    """Load KEY=VALUE lines from a local, git-ignored .env (never overrides)."""
+    import os
+    if not path.exists():
+        return
+    for line in path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if line and not line.startswith("#") and "=" in line:
+            key, _, value = line.partition("=")
+            os.environ.setdefault(key.strip(), value.strip().strip('"').strip("'"))
+
+
 def _specs(ids: tuple[str, ...]) -> list[TaskSpec]:
     specs = all_specs()
     if ids:
@@ -54,6 +66,7 @@ def _write(name: str, data) -> Path:
 @click.pass_context
 def main(ctx, repo_key):
     """ForgeBench - a self-validating coding task factory for Harbor."""
+    _load_dotenv()
     ctx.obj = get_profile(repo_key)
 
 

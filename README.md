@@ -82,8 +82,17 @@ harbor run -p tasks/duration-param-type -a oracle -k 1 -o jobs --no-delete -y   
 
 ### Generating new tasks
 
+Put credentials in a git-ignored `.env` file in the repo root (loaded automatically), e.g. for Gemini:
+
+```
+FORGE_BACKEND=openai
+OPENAI_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai
+GEMINI_API_KEY=<your key>
+FORGE_MODEL=gemini-3.5-flash
+```
+
 ```bash
-export ANTHROPIC_API_KEY=...                      # or OPENAI_API_KEY (+ OPENAI_BASE_URL)
+export ANTHROPIC_API_KEY=...                      # or use .env as above
 forge mine                                        # feature surface map -> evidence/surface.json
 forge generate -n 5 --backend anthropic           # plan -> author -> repair -> gates -> specs/
 forge validate                                    # package + prove the new specs
