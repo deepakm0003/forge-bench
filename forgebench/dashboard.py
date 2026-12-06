@@ -273,6 +273,11 @@ harbor run -p tasks/duration-param-type -a oracle -k 1 -o jobs --no-delete -y   
 
 
 def write() -> str:
+    page = render()
     path = EVIDENCE_DIR / "dashboard.html"
-    path.write_text(render(), encoding="utf-8")
+    path.write_text(page, encoding="utf-8")
+    # drop-in copy for static hosting (Netlify drag-and-drop of site/)
+    site = EVIDENCE_DIR.parent / "site"
+    site.mkdir(exist_ok=True)
+    (site / "index.html").write_text(page, encoding="utf-8")
     return str(path)
