@@ -48,19 +48,19 @@ flowchart TB
 
     subgraph G["① Generate · model-driven"]
         direction LR
-        M["Mine<br/><sub>AST surface map<br/>65 extension points</sub>"] --> P["Plan<br/><sub>novelty filter +<br/>max-min diversity</sub>"] --> A["Author<br/><sub>instruction → patch → tests<br/>contract-first</sub>"]
+        M["Mine<br/>AST surface map<br/>65 extension points"] --> P["Plan<br/>novelty filter +<br/>max-min diversity"] --> A["Author<br/>instruction → patch → tests<br/>contract-first"]
     end
 
     S[["specs/&lt;id&gt;/ · instruction · patch · tests"]]:::spec
 
     subgraph V["② Prove · deterministic, no model needed"]
         direction LR
-        PR["Probe<br/><sub>suite ×2 base, ×2 solution<br/>in Docker</sub>"] --> Q["Static gates<br/><sub>alignment · leakage<br/>determinism · scope</sub>"] --> CR["Clarity review<br/><sub>independent<br/>LLM judge</sub>"] --> MU["Mutation<br/><sub>AST mutants on<br/>added lines</sub>"] --> D["Diversity<br/><sub>code · behaviour<br/>· text</sub>"]
+        PR["Probe<br/>suite ×2 base, ×2 solution<br/>in Docker"] --> Q["Static gates<br/>alignment · leakage<br/>determinism · scope"] --> CR["Clarity review<br/>independent<br/>LLM judge"] --> MU["Mutation<br/>AST mutants on<br/>added lines"] --> D["Diversity<br/>code · behaviour<br/>· text"]
     end
 
     subgraph SH["③ Ship"]
         direction LR
-        PK["Harbor package<br/><sub>task.toml · Dockerfile<br/>solution · tests</sub>"] --> H["Harbor matrix<br/><sub>nop 0.0 · oracle 1.0</sub>"] --> E["Evidence<br/><sub>REPORT · JSON<br/>dashboard</sub>"]
+        PK["Harbor package<br/>task.toml · Dockerfile<br/>solution · tests"] --> H["Harbor matrix<br/>nop 0.0 · oracle 1.0"] --> E["Evidence<br/>REPORT · JSON<br/>dashboard"]
     end
 
     R --> G --> S --> V --> SH
