@@ -40,7 +40,7 @@ evidence is committed and can be rerun with one command.
 
 > Base commit `cf19179e8e2fd54c601378cec9e0d21bb12b6fb1` (click release `8.5.1`).
 > All 2,434 existing tests pass there, inside the task's own Docker image.
-> Live dashboard with charts: **https://creative-selkie-4bc132.netlify.app** (source: [`evidence/dashboard.html`](evidence/dashboard.html)).
+> Live dashboard with charts: **https://creative-selkie-4bc132.netlify.app**.
 
 ## Architecture
 
