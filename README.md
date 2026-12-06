@@ -1,6 +1,6 @@
 <div align="center">
 
-# ⚒️ ForgeBench
+# ForgeBench
 
 ### A self-validating coding task factory for Harbor
 
@@ -26,11 +26,11 @@ package. Nothing ships on trust. Every task is **proven** by execution, by
 mutation testing and by an independent clarity review, and all of that
 evidence is committed and can be rerun with one command.
 
-## 📊 Results at a glance
+## Results at a glance
 
 <div align="center">
 
-| ✅ Harbor matrix | 🧪 Hidden tests | 🛡️ Regression guard | 🧬 Mutation score | 🔍 Clarity review | 🔀 Task variation |
+| Harbor matrix | Hidden tests | Regression guard | Mutation score | Clarity review | Task variation |
 |:---:|:---:|:---:|:---:|:---:|:---:|
 | **5 / 5**<br><sub>nop = 0.0 · oracle = 1.0</sub> | **128**<br><sub>fail-to-pass</sub> | **2,434**<br><sub>pass-to-pass per task</sub> | **0.99**<br><sub>4 of 5 tasks at 1.00</sub> | **5.0 / 5**<br><sub>0 of 90 tests underspecified</sub> | **0.90**<br><sub>mean pairwise distance</sub> |
 
@@ -40,25 +40,25 @@ evidence is committed and can be rerun with one command.
 > All 2,434 existing tests pass there, inside the task's own Docker image.
 > Open [`evidence/dashboard.html`](evidence/dashboard.html) for the visual report.
 
-## 🏗️ Architecture
+## Architecture
 
 ```mermaid
 flowchart TB
     R[("pallets/click @ base_commit")]:::repo
 
-    subgraph G["① Generate · model-driven"]
+    subgraph G["Generate · model-driven"]
         direction LR
         M["Mine<br/>AST surface map<br/>65 extension points"] --> P["Plan<br/>novelty filter +<br/>max-min diversity"] --> A["Author<br/>instruction → patch → tests<br/>contract-first"]
     end
 
     S[["specs/&lt;id&gt;/ · instruction · patch · tests"]]:::spec
 
-    subgraph V["② Prove · deterministic, no model needed"]
+    subgraph V["Prove · deterministic, no model needed"]
         direction LR
         PR["Probe<br/>suite ×2 base, ×2 solution<br/>in Docker"] --> Q["Static gates<br/>alignment · leakage<br/>determinism · scope"] --> CR["Clarity review<br/>independent<br/>LLM judge"] --> MU["Mutation<br/>AST mutants on<br/>added lines"] --> D["Diversity<br/>code · behaviour<br/>· text"]
     end
 
-    subgraph SH["③ Ship"]
+    subgraph SH["Ship"]
         direction LR
         PK["Harbor package<br/>task.toml · Dockerfile<br/>solution · tests"] --> H["Harbor matrix<br/>nop 0.0 · oracle 1.0"] --> E["Evidence<br/>REPORT · JSON<br/>dashboard"]
     end
@@ -109,11 +109,11 @@ flowchart TD
     M -- no --> HD["harden tests<br/>against survivors"] --> P
     M -- yes --> D{"distinct from<br/>accepted tasks?"}
     D -- no --> X([discarded])
-    D -- yes --> OK([✅ accepted → Harbor package])
+    D -- yes --> OK([accepted → Harbor package])
     style OK fill:#e3f5ea,stroke:#14804a
 ```
 
-## 🧩 The five tasks
+## The five tasks
 
 | Task | Kind of change | Where in click | F2P | Mutation | Clarity |
 |------|----------------|----------------|----:|:-------:|:------:|
@@ -135,7 +135,7 @@ tasks/<id>/
 └── tests/                  test.sh · fail_to_pass.json · pass_to_pass.json · hidden tests · grader
 ```
 
-## 🛡️ Why the tasks can be trusted
+## Why the tasks can be trusted
 
 | Gate | What it guarantees |
 |------|--------------------|
@@ -148,7 +148,7 @@ tasks/<id>/
 | **Diversity** | Three distance signals (code footprint, exercised API, instruction text) reject near-duplicates. |
 | **Anti-tamper verifier** | The repository's own `tests/` and `pyproject.toml` are restored to the base commit before grading, so editing the suite earns nothing. |
 
-## 🚀 Quick start
+## Quick start
 
 Requirements: Python ≥ 3.11, Git, Docker (running), Harbor CLI 0.25.x.
 
@@ -208,7 +208,7 @@ docker run --rm -v /var/run/docker.sock:/var/run/docker.sock \
   -v "$PWD:$PWD" -w "$PWD" forgebench validate
 ```
 
-## 📁 Repository layout
+## Repository layout
 
 ```
 forgebench/              the pipeline (python package, `forge` CLI)
@@ -230,7 +230,7 @@ docs/TECHNICAL.md        design decisions, assumptions, models and tools used
 tests/                   unit tests for ForgeBench itself
 ```
 
-## 🔧 Tools and models
+## Tools and models
 
 - **Harbor 0.25.0** (task format, nop/oracle agents, `harbor lint`), **Docker**, **pytest 8.4.1**.
 - **Claude Opus 5.5** (`claude-opus-5-5`), via Claude Code, was the generator model for the
